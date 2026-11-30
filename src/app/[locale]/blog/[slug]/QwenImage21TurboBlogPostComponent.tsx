@@ -303,8 +303,8 @@ output.images[0].save("turbo_render.png")`;
           </h1>
 
           <p className="text-lg text-slate-300 leading-relaxed max-w-4xl">
-            A complete deployment and benchmark playbook for Alibaba’s distilled 7B DiT model. 
-            Learn how to run <strong>Qwen Image 2.1 Turbo</strong> in ComfyUI, calibrate 8-step <code className="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded border border-cyan-900">linear_quadratic</code> schedulers, 
+            A complete deployment and benchmark playbook for Alibaba’s distilled 7B DiT model.
+            Learn how to run <strong>Qwen Image 2.1 Turbo</strong> in ComfyUI, calibrate 8-step <code className="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded border border-cyan-900">linear_quadratic</code> schedulers,
             bypass VRAM bottlenecks on 8GB GPUs using GGUF quantization, or generate 2K images online with zero local setup.
           </p>
 
@@ -340,8 +340,8 @@ output.images[0].save("turbo_render.png")`;
 
           <div className="text-slate-200 text-sm sm:text-base leading-relaxed space-y-3">
             <p>
-              <strong>Qwen Image 2.1 Turbo</strong> is an accelerated open-weights 7B visual foundation model by Alibaba Tongyi Lab, 
-              delivering 2K native text-to-image and multi-reference image editing in <strong>exactly 8 denoising steps</strong>. 
+              <strong>Qwen Image 2.1 Turbo</strong> is an accelerated open-weights 7B visual foundation model by Alibaba Tongyi Lab,
+              delivering 2K native text-to-image and multi-reference image editing in <strong>exactly 8 denoising steps</strong>.
               Compared to the 40-step base model, this accelerated checkpoint cuts inference latency by ~75% while maintaining sharp bilingual typography and transparent RGBA layer generation.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 text-xs">
@@ -400,11 +400,10 @@ output.images[0].save("turbo_render.png")`;
               <button
                 key={tier}
                 onClick={() => setHardwareTier(tier)}
-                className={`p-3.5 rounded-xl text-left transition-all border ${
-                  hardwareTier === tier
+                className={`p-3.5 rounded-xl text-left transition-all border ${hardwareTier === tier
                     ? 'bg-cyan-950/70 border-cyan-500 shadow-md shadow-cyan-950/50 text-white'
                     : 'bg-slate-950/50 border-slate-800 hover:border-slate-700 text-slate-300'
-                }`}
+                  }`}
               >
                 <div className="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1">
                   {tier === 'cloud' ? 'Zero Local VRAM' : `${tier.toUpperCase()} Tier`}
@@ -482,7 +481,7 @@ output.images[0].save("turbo_render.png")`;
             Qwen Image 2.1 Turbo Hardware Requirements &amp; Benchmark
           </h2>
           <p className="text-slate-300 text-sm mb-6 leading-relaxed">
-            Running local diffusion transformer pipelines requires calculating memory ceilings. 
+            Running local diffusion transformer pipelines requires calculating memory ceilings.
             Below is an empirical benchmark tracking peak memory usage, precision, and latency:
           </p>
 
@@ -562,19 +561,19 @@ output.images[0].save("turbo_render.png")`;
               <h3 className="text-base sm:text-lg">1. Why CFG &gt; 1.0 Destroys Qwen Image 2.1 Turbo Quality</h3>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed mb-3">
-              A common hurdle with distilled diffusion is blown-out contrast or white noise, 
+              A common hurdle with distilled diffusion is blown-out contrast or white noise,
               which occurs when leaving Classifier-Free Guidance at base model values (such as 3.0 or 4.5).
             </p>
             <div className="bg-slate-950/90 border-l-4 border-rose-500 p-4 rounded text-xs text-slate-300 space-y-2">
               <p>
-                <strong>The Cause:</strong> The distilled checkpoint has internalized prompt steering during training. 
+                <strong>The Cause:</strong> The distilled checkpoint has internalized prompt steering during training.
                 Applying external CFG computes duplicate guidance vectors:
               </p>
               <code className="block bg-slate-900 p-2 rounded text-cyan-300 font-mono">
                 Latent_step = Latent_uncond + CFG * (Latent_cond - Latent_uncond)
               </code>
               <p>
-                Multiplying this delta by 3.5 causes numerical clipping, blowing out dynamic range. 
+                Multiplying this delta by 3.5 causes numerical clipping, blowing out dynamic range.
                 <strong>Always keep CFG at exactly 1.0 for this 8-step model.</strong>
               </p>
             </div>
@@ -587,12 +586,12 @@ output.images[0].save("turbo_render.png")`;
               <h3 className="text-base sm:text-lg">2. Qwen Image 2.1 Turbo Schedulers: Why linear_quadratic Succeeds</h3>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed mb-3">
-              Standard schedulers like <code className="text-cyan-300 font-mono">euler simple</code> distribute timesteps too uniformly, 
+              Standard schedulers like <code className="text-cyan-300 font-mono">euler simple</code> distribute timesteps too uniformly,
               leaving residual noise in fine textures across an 8-step budget.
             </p>
             <div className="bg-slate-950/90 border border-slate-800 p-4 rounded text-xs text-slate-300 space-y-2">
               <p>
-                <strong>The Solution:</strong> Use the official <code className="text-cyan-300 font-mono">linear_quadratic</code> scheduler. 
+                <strong>The Solution:</strong> Use the official <code className="text-cyan-300 font-mono">linear_quadratic</code> scheduler.
                 This clusters sampling density toward low-noise sigma ranges, ensuring sharp typography and clean skin tones.
               </p>
             </div>
@@ -605,7 +604,7 @@ output.images[0].save("turbo_render.png")`;
               <h3 className="text-base sm:text-lg">3. Qwen Image 2.1 Turbo VAE: PixelHead vs Stock WanVAE</h3>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed mb-3">
-              The <strong>PixelHead</strong> decoder slashes VAE decoding time down to 5.55ms (a 67x speedup). 
+              The <strong>PixelHead</strong> decoder slashes VAE decoding time down to 5.55ms (a 67x speedup).
               However, community testing reveals trade-offs:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -631,8 +630,8 @@ output.images[0].save("turbo_render.png")`;
               <h3 className="text-base sm:text-lg">4. Fixing Qwen Image 2.1 Turbo Stretched Necks in Tall Aspect Ratios</h3>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed">
-              When rendering tall portrait wallpapers, elongated necks can occur if dimensions are not divisible by 16. 
-              Always use native resolutions such as <code className="text-cyan-300 font-mono">1152x2048</code> or <code className="text-cyan-300 font-mono">2048x1152</code>. 
+              When rendering tall portrait wallpapers, elongated necks can occur if dimensions are not divisible by 16.
+              Always use native resolutions such as <code className="text-cyan-300 font-mono">1152x2048</code> or <code className="text-cyan-300 font-mono">2048x1152</code>.
               In image editing workflows, match latent aspect ratios strictly to the reference input.
             </p>
           </div>
@@ -689,11 +688,10 @@ output.images[0].save("turbo_render.png")`;
                   setSelectedPromptPreset(preset.text);
                   setWorkflowMode(preset.type as any);
                 }}
-                className={`p-3.5 rounded-xl text-left border transition-all ${
-                  selectedPromptPreset === preset.text
+                className={`p-3.5 rounded-xl text-left border transition-all ${selectedPromptPreset === preset.text
                     ? 'bg-cyan-950/70 border-cyan-500 text-white'
                     : 'bg-slate-950/50 border-slate-800 hover:border-slate-700 text-slate-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-bold text-xs text-cyan-300">{preset.label}</span>
@@ -766,9 +764,8 @@ output.images[0].save("turbo_render.png")`;
                 >
                   <span className="text-sm sm:text-base">{item.q}</span>
                   <ChevronDownIcon
-                    className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-200 ${
-                      faqOpen[index] ? 'rotate-180' : ''
-                    }`}
+                    className={`w-5 h-5 text-cyan-400 shrink-0 transition-transform duration-200 ${faqOpen[index] ? 'rotate-180' : ''
+                      }`}
                   />
                 </button>
                 {faqOpen[index] && (
@@ -789,7 +786,7 @@ output.images[0].save("turbo_render.png")`;
             Skip the GPU Headaches. Create with Qwen Image 2.1 Turbo Online.
           </h3>
           <p className="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
-            Zero installation, zero CUDA errors, and zero license ambiguity. 
+            Zero installation, zero CUDA errors, and zero license ambiguity.
             Enjoy lightning-fast 8-step cloud rendering with native transparent background exports and conversational editing.
           </p>
           <div className="pt-2">

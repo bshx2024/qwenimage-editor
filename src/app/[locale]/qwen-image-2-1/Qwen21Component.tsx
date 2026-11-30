@@ -433,11 +433,10 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                         key={item.id}
                         type="button"
                         onClick={() => setAspectRatio(item.id as any)}
-                        className={`py-2 px-2.5 rounded-lg text-xs font-medium border text-center transition-all ${
-                          aspectRatio === item.id
+                        className={`py-2 px-2.5 rounded-lg text-xs font-medium border text-center transition-all ${aspectRatio === item.id
                             ? 'border-indigo-500 bg-indigo-500/20 text-white font-semibold'
                             : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200'
-                        }`}
+                          }`}
                       >
                         {item.label}
                       </button>
@@ -647,11 +646,10 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                     key={scenario.id}
                     type="button"
                     onClick={() => setActiveTab(scenario.id as any)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
-                      isActive
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${isActive
                         ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md'
                         : 'bg-slate-900/80 text-slate-400 hover:text-slate-200 border border-slate-800'
-                    }`}
+                      }`}
                   >
                     <Icon className="w-4 h-4" />
                     <span>{scenario.name}</span>
@@ -1123,9 +1121,8 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                   >
                     <span>{faq.q}</span>
                     <ChevronDownIcon
-                      className={`w-5 h-5 text-slate-400 transition-transform ${
-                        faqOpen[idx] ? 'rotate-180 text-indigo-400' : ''
-                      }`}
+                      className={`w-5 h-5 text-slate-400 transition-transform ${faqOpen[idx] ? 'rotate-180 text-indigo-400' : ''
+                        }`}
                     />
                   </button>
                   {faqOpen[idx] && (

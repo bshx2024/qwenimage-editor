@@ -50,6 +50,12 @@ export default async function LocaleLayout({
           src="https://umami-three-lac.vercel.app/script.js"
           data-website-id="9960b608-c370-4866-a4f9-cfd5f973daed"
         />
+        <Script
+          defer
+          src="https://www.pvuv.ai/f.js"
+          data-site="rPZ8aHiP"
+          data-api="https://in.pvuv.ai"
+        />
       </head>
       <body suppressHydrationWarning={true} className={clsx(inter.className, 'flex flex-col background-div')}>
         <Script
