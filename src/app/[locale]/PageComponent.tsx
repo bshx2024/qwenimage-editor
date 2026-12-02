@@ -1112,6 +1112,7 @@ export default function PageComponent({
                 </div>
               </div>
             </div>
+            </div>
 
               {/* Main Interactive Editor Card */}
             <div id="editor-card" className="rounded-3xl border border-slate-800 bg-slate-900/70 backdrop-blur-xl p-4 sm:p-7 shadow-2xl shadow-indigo-950/40">
@@ -1132,7 +1133,6 @@ export default function PageComponent({
                           {Math.min(userData.available_times ?? 0, 1)}/1
                         </span>
                         {(userData.available_times ?? 0) > 1 && (
-            </div>
                           <span className="text-slate-400 text-[11px] font-mono">
                             ({locale?.startsWith('zh') ? `总可用 ${userData.available_times} 点` : `Total: ${userData.available_times} credits`})
                           </span>
@@ -1388,6 +1388,8 @@ export default function PageComponent({
                           <img
                             src={capsule.before}
                             alt={capsule.title}
+                            width={320}
+                            height={180}
                             className="w-full h-full object-cover group-hover/capsule:scale-105 transition-transform duration-200"
                             loading="lazy"
                           />
@@ -1417,8 +1419,6 @@ export default function PageComponent({
                         </span>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            width={320}
-                            height={180}
                             <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
                               {locale?.startsWith('zh') ? '根据您的问卷偏好推荐' : 'Personalized Workspace Ready'}
                             </span>
@@ -1651,6 +1651,9 @@ export default function PageComponent({
                                   <img
                                     src={demo.before}
                                     alt={demo.label}
+                                    width={240}
+                                    height={180}
+                                    loading="lazy"
                                     className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-200"
                                   />
                                   <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm text-[9px] font-bold text-amber-300">
@@ -1680,9 +1683,6 @@ export default function PageComponent({
                           <strong>{locale?.startsWith('zh') ? `已载入示例（${demoActiveNotice}）` : `Demo Loaded (${demoActiveNotice})`}</strong>: {locale?.startsWith('zh') ? '点击下方「立即生成」即可测试！' : 'Click Apply Edit below to run your free test!'}
                         </span>
                       </div>
-                                    width={240}
-                                    height={180}
-                                    loading="lazy"
                       <button
                         type="button"
                         onClick={() => setDemoActiveNotice(null)}
@@ -2341,6 +2341,8 @@ export default function PageComponent({
                                 <img
                                   src={sourceImage}
                                   alt="Original source input"
+                                  width={400}
+                                  height={400}
                                   className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
                                 />
                                 <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10px] font-bold text-slate-300 border border-white/10">
@@ -2359,6 +2361,8 @@ export default function PageComponent({
                                   key={currentResultImage}
                                   src={currentResultImage}
                                   alt="AI Inpainted output result"
+                                  width={400}
+                                  height={400}
                                   className="w-full h-full object-cover group-hover/img:scale-105 transition-all duration-300 animate-crossfade"
                                 />
                                 <span className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-emerald-500/90 text-[10px] font-extrabold text-white shadow-sm">
@@ -2370,8 +2374,6 @@ export default function PageComponent({
                               <span>Left: Original source</span>
                               <span className="text-emerald-400 font-semibold">Right: Qwen AI Inpainted</span>
                             </div>
-                                  width={400}
-                                  height={400}
                           </div>
                         ) : (
                           <div className="w-full relative group/result">
@@ -2390,8 +2392,6 @@ export default function PageComponent({
                             </div>
 
                             {/* Mobile Tap-to-Hold Compare Button */}
-                                  width={400}
-                                  height={400}
                             {sourceImage && (
                               <button
                                 type="button"
