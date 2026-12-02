@@ -205,32 +205,32 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
 
   const faqList = [
     {
-      q: 'Can Qwen AI make images?',
-      a: "Yes. Qwen-Image 2.1 is Alibaba Cloud Tongyi Lab's multimodal diffusion foundation model, designed for unified photorealistic text-to-image generation and localized conversational inpainting without requiring auxiliary models.",
+      q: 'What is Qwen Image 2 and can it generate and edit images?',
+      a: "Yes. Qwen Image 2 refers to Alibaba Cloud Tongyi Lab's second-generation multimodal visual foundation series (spanning Qwen Image 2.0 and Qwen Image 2.1), unifying photorealistic text-to-image synthesis and maskless conversational photo editing.",
     },
     {
-      q: 'Is Qwen Image 2.1 free to use online?',
-      a: "Yes. Qwen Image Editor provides free daily generation credits to test text-to-image synthesis and conversational photo editing directly in your web browser with no credit card required.",
+      q: 'What changed between Qwen Image 2.0 and Qwen Image 2.1?',
+      a: 'Qwen Image 2.0 established the unified multimodal vision-language backbone and bilingual text rendering, while Qwen Image 2.1 expands multi-reference conditioning (up to 10 reference inputs), native transparent RGBA PNG layering, and 8-step Turbo inference speed.',
     },
     {
-      q: 'How does Qwen Image 2.1 differ from local ComfyUI and GGUF workflows?',
-      a: 'Qwen Image 2.1 online executes serverless cloud inference in ~8–15s with 0 GB local VRAM, whereas local ComfyUI/GGUF setups require 20GB+ model downloads and a 24GB VRAM GPU. For local 8-step setup instructions, see /blog/qwen-image-2-1-turbo-comfyui-workflow-gguf-guide.',
+      q: 'Is Qwen Image 2 free to use online?',
+      a: 'Yes. New visitors receive 2 free guest tries without signing in, and registered accounts get daily complimentary credits to test Qwen Image 2 & 2.1 generation and photo editing directly in the browser.',
     },
     {
-      q: 'Is Qwen Image 2.1 any good compared to Midjourney v6.1 and Flux.1 Dev?',
-      a: 'Yes. Qwen Image 2.1 outperforms Midjourney v6.1 and Flux.1 Dev on bilingual typography (99/100 score) and maskless conversational editing without a $10/month subscription or 24GB local GPU.',
+      q: 'How does Qwen Image 2 online differ from local ComfyUI and GGUF setups?',
+      a: 'Running Qwen Image 2 online executes serverless cloud inference in ~8–15s with 0 GB local VRAM, whereas local ComfyUI/GGUF workflows require 20GB+ checkpoint downloads and a 16GB–24GB VRAM GPU.',
     },
     {
-      q: 'What is Qwen Image Edit and how does conversational inpainting work?',
-      a: 'Qwen Image Edit lets you change outfits, edit text, or swap backgrounds using natural language prompts without manual brush masks, preserving 68+ facial landmarks to prevent identity drift.',
+      q: 'How does Qwen Image 2 compare to Midjourney v6.1 and Flux.1 Dev?',
+      a: 'Qwen Image 2 & 2.1 excel at bilingual English/Chinese typography (99/100 score) and native maskless inpainting without recurring $10/month subscriptions or local 24GB VRAM hardware.',
     },
     {
-      q: 'How much does Qwen image generation cost?',
-      a: 'Qwen Image 2.1 starts free with 2 guest tries and daily sign-in credits, alongside pay-as-you-go $4.99 packs for 100 non-expiring credits ($0.05/credit) with commercial usage rights.',
+      q: 'How much do extra credits cost after the free Qwen Image 2 trials?',
+      a: 'Beyond 2 free guest tries and daily sign-in credits, pay-as-you-go Starter packs cost $4.99 for 100 non-expiring credits ($0.05/credit) with full commercial usage permissions per Terms.',
     },
     {
-      q: 'How do I craft high-converting prompts for Qwen 2.1?',
-      a: 'Use the formula Subject + Lighting + Composition + Camera Specs, and put any exact English or Chinese text inside quotation marks (e.g., "neon sign reading \'ROAST 2026\'") for crisp lettering.',
+      q: 'How do I write effective prompts for Qwen Image 2?',
+      a: 'Combine Subject + Lighting + Composition + Camera Specs, and put exact English or Chinese text in quotation marks (e.g., "neon sign reading \'ROAST 2026\'") for clean typography.',
     },
   ];
 
@@ -240,55 +240,91 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
       {
         '@type': ['WebApplication', 'SoftwareApplication'],
         '@id': 'https://www.qwenimage-editor.com/qwen-image-2-1#software',
-        name: 'Qwen Image 2.1 Online Studio',
+        name: 'Qwen Image 2 & 2.1 Online Studio',
+        alternateName: ['Qwen Image 2', 'Qwen Image 2.0', 'Qwen Image 2.1'],
         applicationCategory: 'DesignApplication',
         operatingSystem: 'All',
         softwareVersion: '2.1',
-        description: 'Interactive cloud visual studio for Qwen Image 2.1. Experience unified generation, conversational inpainting, and transparent PNG exports without ComfyUI.',
+        description:
+          'Interactive cloud studio for the Qwen Image 2 series (2.0 & 2.1). Run 2048px text-to-image generation, conversational inpainting, and transparent PNG exports online without ComfyUI.',
         isAccessibleForFree: true,
         offers: {
-          '@type': 'Offer',
-          price: '0',
+          '@type': 'AggregateOffer',
+          lowPrice: '0',
+          highPrice: '4.99',
           priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
+          offerCount: 2,
+          offers: [
+            {
+              '@type': 'Offer',
+              name: 'Free Guest & Daily Credits',
+              price: '0',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+            },
+            {
+              '@type': 'Offer',
+              name: 'Starter Pack (100 Credits)',
+              price: '4.99',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+            },
+          ],
         },
         about: [
           {
             '@type': 'SoftwareApplication',
-            name: 'Qwen-Image 2.1',
+            name: 'Qwen Image 2 Series (Qwen-Image 2.0 / 2.1)',
             operatingSystem: 'Cross-platform',
             applicationCategory: 'MultimediaApplication',
             url: 'https://www.qwenimage-editor.com/qwen-image-2-1',
             sameAs: [
               'https://huggingface.co/Qwen',
               'https://modelscope.cn/organization/qwen',
-              'https://github.com/QwenLM'
+              'https://github.com/QwenLM',
             ],
           },
         ],
       },
       {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://www.qwenimage-editor.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Qwen Image 2 Online',
+            item: 'https://www.qwenimage-editor.com/qwen-image-2-1',
+          },
+        ],
+      },
+      {
         '@type': 'HowTo',
-        name: 'How to Generate and Edit Images with Qwen Image 2.1 Online',
-        description: '3-step guide to generating high-resolution visuals and localized edits directly in your browser without ComfyUI.',
+        name: 'How to Generate and Edit Images with Qwen Image 2 Online',
+        description: '3-step guide to running Qwen Image 2 and 2.1 generation and edits in your browser without ComfyUI.',
         step: [
           {
             '@type': 'HowToStep',
             position: 1,
             name: 'Enter Prompt or Upload Source Image',
-            text: 'Type a descriptive prompt into the live playground or upload a photo for localized conversational inpainting.',
+            text: 'Type a descriptive prompt into the Qwen Image 2 studio or upload a photo for conversational inpainting.',
           },
           {
             '@type': 'HowToStep',
             position: 2,
             name: 'Select Aspect Ratio and Execute Inference',
-            text: 'Choose square 1:1, widescreen 16:9, or portrait 9:16 and click Generate for ~8–15s neural processing.',
+            text: 'Choose 1:1, 16:9, or 9:16 and click Generate for ~8–15s cloud processing.',
           },
           {
             '@type': 'HowToStep',
             position: 3,
             name: 'Download Lossless 2048px Image',
-            text: 'Save the generated high-resolution PNG or WebP output with commercial usage permissions per Terms.',
+            text: 'Save the generated PNG or WebP asset with commercial rights per Terms.',
           },
         ],
       },
@@ -308,12 +344,12 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
-      {/* High-CTR Meta Title & Description with Strict Character Length Limits */}
+      {/* Title 59 chars (<=60, locks "Qwen Image 2" at start), Description 156 chars */}
       <HeadInfo
         locale={locale}
         page="qwen-image-2-1"
-        title="Qwen Image 2.1 Online: Free AI Generator & Photo Editor"
-        description="Try Qwen Image 2.1 online without 24GB VRAM or ComfyUI. Instant 2048px text-to-image synthesis, conversational inpainting, and photo editing in ~8–15s."
+        title="Qwen Image 2 Online (2.1): Free AI Image Generator & Editor"
+        description="Run Qwen Image 2 & 2.1 online without 24GB VRAM or ComfyUI. Instant 2048px generation, conversational editing, and Qwen Image 2.0-to-2.1 upgrades in ~8–15s."
         image="/images/og-image.jpg"
         schemaData={schemaData}
       />
@@ -332,29 +368,29 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
               </li>
               <li className="flex items-center space-x-2">
                 <span className="text-slate-600">/</span>
-                <span className="text-indigo-400 font-medium">Qwen Image 2.1 Online</span>
+                <span className="text-indigo-400 font-medium">Qwen Image 2 Online</span>
               </li>
             </ol>
           </div>
         </nav>
 
-        {/* Hero Section: Conclusion First & Target Keyword Alignment */}
+        {/* Hero Section: Conclusion First & Target Keyword Alignment ("Qwen Image 2") */}
         <section className="relative overflow-hidden pt-10 pb-12 lg:pt-14 lg:pb-16 border-b border-slate-900">
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[320px] bg-gradient-to-tr from-indigo-600/20 via-purple-600/20 to-pink-600/10 blur-[130px] pointer-events-none rounded-full" />
 
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300 shadow-inner">
               <SparklesIcon className="w-4 h-4 text-indigo-400" />
-              <span>Zero ComfyUI Node Setup • In-Browser 2048px Cloud Inference</span>
+              <span>Qwen Image 2.0 &amp; 2.1 Series • Zero ComfyUI Setup • 2048px Cloud</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Qwen Image 2.1 Online: Free AI Generator &amp; Photo Editor
+              Qwen Image 2 &amp; 2.1 Online: Free AI Generator &amp; Photo Editor
             </h1>
 
             {/* GEO Conclusion First & Quotable Definition */}
             <p className="text-sm sm:text-base text-slate-200 max-w-4xl mx-auto leading-relaxed font-normal">
-              <strong>Qwen Image 2.1 Online</strong> is Alibaba Cloud Tongyi Lab&apos;s multimodal foundation studio. It unifies high-resolution 2048×2048 generation, conversational inpainting, and multi-reference conditioning into a single neural backbone—delivering ~8–15s cloud inference directly in your browser without 24GB VRAM graphics cards, Python drivers, or local ComfyUI installations.
+              <strong>Qwen Image 2</strong> (spanning Alibaba Cloud Tongyi Lab&apos;s <strong>Qwen Image 2.0</strong> foundation and the upgraded <strong>Qwen Image 2.1</strong> release) unifies 2048×2048 text-to-image synthesis, maskless conversational inpainting, bilingual typography, and multi-reference conditioning in ~8–15s directly in your browser—with zero 24GB VRAM or local ComfyUI setup required.
             </p>
 
             {/* Quantitative Feature Chunking */}
@@ -387,10 +423,10 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                 Interactive Cloud Playground
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Interactive AI Playground &amp; Image Studio
+                Interactive Qwen Image 2 Playground &amp; Studio
               </h2>
               <p className="text-xs sm:text-sm text-slate-400">
-                Generate images immediately on this page. No waiting, no external redirects, no software setup.
+                Run Qwen Image 2 &amp; 2.1 synthesis immediately on this page. Zero local downloads or software setup.
               </p>
             </div>
 
@@ -499,7 +535,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                         <span>
                           {!userData
                             ? (guestTrialsRemaining > 0 ? 'Try Free Once (No Login)' : 'Sign In to Generate')
-                            : 'Generate with Qwen 2.1'}
+                            : 'Generate with Qwen Image 2'}
                         </span>
                       </>
                     )}
@@ -517,7 +553,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
               {/* Realtime Output Preview */}
               <div className="lg:col-span-6 flex flex-col items-center justify-center p-4 rounded-2xl border border-slate-800/80 bg-slate-900/40 min-h-[340px] text-center space-y-3">
                 <div className="w-full flex items-center justify-between text-[11px] text-slate-400 px-1">
-                  <span>Output Preview (Qwen-Image 2.1 Engine)</span>
+                  <span>Output Preview (Qwen Image 2 / 2.1 Engine)</span>
                   <span className="text-emerald-400 font-semibold flex items-center gap-1">
                     <CheckCircleIcon className="w-3.5 h-3.5" /> High-Fidelity
                   </span>
@@ -623,11 +659,40 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                 <span>Capability Matrix</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Architectural Workflows &amp; Benchmarks
+                Qwen Image 2 Architecture: 2.0 vs 2.1 Evolution
               </h2>
               <p className="text-xs sm:text-sm text-slate-400">
-                Explore how the unified architecture handles localized inpainting, subject consistency, and alpha channel creation.
+                Explore how Qwen Image 2 evolved from the 2.0 multimodal foundation to 2.1&apos;s localized inpainting, 10-reference consistency, and native alpha RGBA creation.
               </p>
+            </div>
+
+            {/* Qwen Image 2.0 -> 2.1 Series Evolution Summary */}
+            <div className="rounded-2xl border border-indigo-500/30 bg-slate-900/50 p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base sm:text-lg font-bold text-white">
+                  Qwen Image 2 Series Progression (Qwen Image 2.0 &rarr; Qwen Image 2.1)
+                </h3>
+                <span className="text-[11px] font-mono text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-0.5 rounded-full">
+                  Same /qwen-image-2-1 Cloud Hub
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Creators searching for <strong>qwen image 2</strong> are typically looking for Alibaba&apos;s unified vision-language generation family. While <strong>Qwen Image 2.0</strong> introduced unified text-to-image synthesis and bilingual Chinese/English typography in a single transformer, <strong>Qwen Image 2.1</strong> added maskless conversational photo editing, multi-reference subject locking (up to 10 inputs), native transparent PNG layers, and 8-step Turbo inference.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <div className="font-bold text-indigo-300 mb-1">Qwen Image 2.0 Base</div>
+                  <p className="text-slate-400">Unified 7B vision-language DiT backbone with sharp bilingual signage rendering.</p>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <div className="font-bold text-purple-300 mb-1">Qwen Image 2.1 Studio</div>
+                  <p className="text-slate-400">Adds conversational editing, 10-image subject lock, and RGBA transparent cutouts.</p>
+                </div>
+                <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <div className="font-bold text-emerald-300 mb-1">Qwen Image 2.1 Turbo</div>
+                  <p className="text-slate-400">8-step distilled inference cutting cloud turnaround down to ~4–8s per asset.</p>
+                </div>
+              </div>
             </div>
 
             {/* Tab Switcher */}
@@ -906,7 +971,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                   Deployment Architecture Benchmark
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-3">
-                  Qwen Image 2.1 Online Studio vs Local ComfyUI &amp; GGUF
+                  Qwen Image 2 Online Studio vs Local ComfyUI &amp; GGUF
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
                   Compare cloud serverless execution against local ComfyUI node workflows and quantized GGUF inference.
@@ -974,7 +1039,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                   Cross-Entity Quality Benchmark
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-2">
-                  Qwen Image 2.1 vs Midjourney v6.1 vs Flux.1 Dev
+                  Qwen Image 2 &amp; 2.1 vs Midjourney v6.1 vs Flux.1 Dev
                 </h3>
               </div>
 
@@ -1065,7 +1130,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                 Prompt Engineering Formula
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                How to Craft High-Converting Prompts for Qwen 2.1
+                How to Craft High-Converting Prompts for Qwen Image 2
               </h2>
               <p className="text-xs sm:text-sm text-slate-400">
                 Follow this 4-part syntax formula to unlock sharp textures and accurate typography rendering.
@@ -1106,7 +1171,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Frequently Asked Questions
+                Frequently Asked Questions About Qwen Image 2
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2">
                 Verified answers formatted for search engine understanding and AI citation indexers.

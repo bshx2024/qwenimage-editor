@@ -1544,7 +1544,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
                   <span className="text-[10px] text-indigo-400 font-semibold">Free Tier</span>
                 </div>
                 <div className="font-bold text-white text-sm group-hover:text-indigo-300 transition-colors">
-                  Qwen 2.1 AI Face Swap &amp; Inpaint
+                  Qwen Image 2 AI Face Swap &amp; Inpaint
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
                   Swap your friend&apos;s face onto the tuxedo gnome or change backgrounds using natural language prompts.

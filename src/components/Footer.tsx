@@ -121,7 +121,7 @@ export default function Footer({
                   className="text-xs hover:text-indigo-400 transition-colors"
                   onClick={() => checkPageAndLoading('qwen-image-2-1')}
                 >
-                  Qwen Image 2.1 Studio
+                  Qwen Image 2 Studio
                 </Link>
               </li>
               <li>
@@ -364,7 +364,7 @@ export default function Footer({
             </Link>
             <span className="text-slate-700">•</span>
             <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="hover:text-indigo-400 transition-colors">
-              Qwen Image Benchmark Hub
+              Qwen Image 2 &amp; 2.1 Hub
             </Link>
             <span className="text-slate-700">•</span>
             <Link href={getLinkHref(locale, 'blog/strata-qwen-setup-guide')} className="hover:text-indigo-400 transition-colors">

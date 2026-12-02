@@ -168,10 +168,26 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
         headline: 'Qwen Image Edit vs Flux: Full Benchmark & Comparison',
         description:
           'Compare Qwen Image Edit vs Flux. Explore image fidelity, VRAM costs, DiT architecture, and typography. Test live prompts online to choose the best model.',
-        image: '/images/model_compare_demo.jpg',
+        image: 'https://www.qwenimage-editor.com/images/model_compare_demo.jpg',
+        datePublished: '2026-10-15T00:00:00Z',
+        dateModified: '2026-12-02T00:00:00Z',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://www.qwenimage-editor.com/vs-flux',
+        },
         author: {
           '@type': 'Organization',
           name: 'Qwen Image Editor',
+          url: 'https://www.qwenimage-editor.com',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Qwen Image Editor',
+          url: 'https://www.qwenimage-editor.com',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://www.qwenimage-editor.com/appicon.svg',
+          },
         },
       },
       {
@@ -496,7 +512,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Qwen Image 2.1 vs Flux: Executive Specification Matrix
+                Qwen Image Edit vs Flux: Executive Specification Matrix
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
                 Comprehensive hardware, architectural, licensing, and workflow comparison across both leading foundation models.
@@ -732,7 +748,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10 space-y-2">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Qwen Image 2.1 vs Flux: Frequently Asked Questions
+                Qwen Image Edit vs Flux: Frequently Asked Questions
               </h2>
               <p className="text-xs sm:text-sm text-slate-400">
                 Clear answers addressing hardware requirements, licensing terms, and generative image quality.

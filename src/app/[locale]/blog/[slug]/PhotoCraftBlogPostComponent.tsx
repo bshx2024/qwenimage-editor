@@ -447,7 +447,7 @@ export default function PhotoCraftBlogPostComponent({
                     className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-all shadow flex items-center justify-center gap-1.5 text-center"
                   >
                     <BoltIcon className="w-4 h-4" />
-                    <span>Qwen 2.1 Studio</span>
+                    <span>Qwen Image 2 Studio</span>
                   </Link>
                 </div>
               </div>

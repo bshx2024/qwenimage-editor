@@ -288,7 +288,7 @@ START-HERE.bat --model Qwen3.8-Flash-Next-${selectedQuant}.gguf --vram-budget ${
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-95 text-white text-xs font-semibold shadow transition-all"
                 >
                   <BoltIcon className="w-3.5 h-3.5" />
-                  <span>Qwen 2.1 Studio &rarr;</span>
+                  <span>Qwen Image 2 Studio &rarr;</span>
                 </Link>
                 <Link
                   href={getLinkHref(locale, 'generator')}
@@ -600,7 +600,7 @@ START-HERE.bat --model Qwen3.8-Flash-Next-${selectedQuant}.gguf --vram-budget ${
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-95 text-white text-xs font-semibold shadow-lg transition-all"
                 >
                   <BoltIcon className="w-4 h-4" />
-                  <span>Launch Qwen Image 2.1 Online (Free)</span>
+                  <span>Launch Qwen Image 2 Online (Free)</span>
                 </Link>
                 <Link
                   href={getLinkHref(locale, 'generator')}

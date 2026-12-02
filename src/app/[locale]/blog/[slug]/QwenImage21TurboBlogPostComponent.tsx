@@ -369,7 +369,7 @@ output.images[0].save("turbo_render.png")`;
                 href={getLinkHref(locale, 'qwen-image-2-1')}
                 className="text-cyan-400 hover:text-cyan-300 font-semibold underline underline-offset-2 shrink-0"
               >
-                Visit Qwen Image 2.1 Online Studio →
+                Visit Qwen Image 2 Online Studio →
               </Link>
             </div>
           </div>

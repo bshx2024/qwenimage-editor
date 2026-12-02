@@ -61,6 +61,8 @@ export default function LoginButton({
               <img
                 className="h-8 w-8 rounded-full border border-indigo-500/40 object-cover ring-2 ring-indigo-500/20 group-hover:ring-indigo-400 transition-all"
                 src={userImage}
+                width={32}
+                height={32}
                 alt={displayName}
                 onError={() => setImgError(true)}
               />
@@ -90,6 +92,8 @@ export default function LoginButton({
                   <img
                     className="h-9 w-9 rounded-full border border-indigo-500/40 object-cover ring-1 ring-indigo-500/30"
                     src={userImage}
+                    width={36}
+                    height={36}
                     alt={displayName}
                   />
                 ) : (

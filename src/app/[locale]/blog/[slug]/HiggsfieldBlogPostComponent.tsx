@@ -566,7 +566,7 @@ export default function HiggsfieldBlogPostComponent({
                 <strong>Choose Genjutsu</strong> when producing short-form video ads or social reels where camera dynamics and physical choreography drive customer engagement.
               </li>
               <li>
-                <strong>Choose <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-pink-400 underline hover:text-pink-300">Qwen Image 2.1</Link></strong> when updating e-commerce store listings, swapping model outfits, or generating product shots. You eliminate cloud subscription costs and generate high-resolution images in seconds.
+                <strong>Choose <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-pink-400 underline hover:text-pink-300">Qwen Image 2</Link></strong> when updating e-commerce store listings, swapping model outfits, or generating product shots. You eliminate cloud subscription costs and generate high-resolution images in seconds.
               </li>
             </ul>
 
@@ -722,7 +722,7 @@ export default function HiggsfieldBlogPostComponent({
                   className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-indigo-500/50 transition-all text-left block"
                 >
                   <span className="text-xs font-bold text-indigo-300 group-hover:text-indigo-200 block mb-1">
-                    Qwen Image 2.1 Online &rarr;
+                    Qwen Image 2 Online &rarr;
                   </span>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
                     In-browser generative studio with conversational inpainting and 2048px exports.

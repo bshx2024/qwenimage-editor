@@ -58,7 +58,7 @@ Because negative prompts are inactive, users must replace legacy Danbooru tag li
 ---
 
 ## 2. Core Online Tools & Studios
-- [Qwen Image 2.1 Online Studio](https://www.qwenimage-editor.com/qwen-image-2-1): Browser-based conversational inpainting and high-resolution 2048px image editing powered by state-of-the-art vision diffusion foundations.
+- [Qwen Image 2 & 2.1 Online Studio](https://www.qwenimage-editor.com/qwen-image-2-1): Browser-based Qwen Image 2 (2.0 & 2.1 series) studio for conversational inpainting, bilingual typography, and high-resolution 2048px image generation with zero local VRAM.
 - [AI Background Remover](https://www.qwenimage-editor.com/background-remover): One-click edge-clean subject isolation for ecommerce products and real-time video asset preparation with crisp alpha transparency.
 - [AI Product Photo Editor](https://www.qwenimage-editor.com/product-photo-editor): Clean asset generation, studio background synthesis, and localized inpainting without manual masking.
 - [Text to Image Generator](https://www.qwenimage-editor.com/generator): High-fidelity generative visual studio supporting complex bilingual Chinese/English typography rendering.

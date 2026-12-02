@@ -531,7 +531,7 @@ if __name__ == "__main__":
                 <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 space-y-1">
                   <div className="text-xs font-bold text-white">Step 2: Inpainting Touch-Up</div>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Refine eye symmetry, facial contours, and hand anatomy in <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-cyan-400 hover:underline">Qwen Image 2.1 Online</Link> to secure facial geometry.
+                    Refine eye symmetry, facial contours, and hand anatomy in <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-cyan-400 hover:underline">Qwen Image 2 Online</Link> to secure facial geometry.
                   </p>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/80 space-y-1">
@@ -628,7 +628,7 @@ if __name__ == "__main__":
                 className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-indigo-500/50 transition-all text-left block"
               >
                 <span className="text-xs font-bold text-indigo-300 group-hover:text-indigo-200 block mb-1">
-                  Qwen Image 2.1 Online &rarr;
+                  Qwen Image 2 Online &rarr;
                 </span>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
                   Inpaint facial geometry and export high-DPI keyframes directly in the browser.

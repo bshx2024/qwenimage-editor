@@ -155,10 +155,26 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
         headline: 'Qwen Image Edit vs Midjourney: Full Comparison & Differences',
         description:
           'Compare Qwen Image Edit vs Midjourney. Explore key differences in typography, inpainting, and cost. Test live prompts online to choose the best model.',
-        image: '/images/model_compare_demo.jpg',
+        image: 'https://www.qwenimage-editor.com/images/model_compare_demo.jpg',
+        datePublished: '2026-10-15T00:00:00Z',
+        dateModified: '2026-12-02T00:00:00Z',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://www.qwenimage-editor.com/vs-midjourney',
+        },
         author: {
           '@type': 'Organization',
           name: 'Qwen Image Editor',
+          url: 'https://www.qwenimage-editor.com',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Qwen Image Editor',
+          url: 'https://www.qwenimage-editor.com',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://www.qwenimage-editor.com/appicon.svg',
+          },
         },
       },
       {
@@ -428,7 +444,7 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Qwen Image 2.1 vs Midjourney: Executive Summary & Core Differences
+                Qwen Image Edit vs Midjourney: Executive Summary &amp; Core Differences
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
                 Detailed comparison matrix across multimodal architecture, text fidelity, inpainting mechanics, and production budget.
@@ -702,7 +718,7 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Frequently Asked Questions: Qwen Image 2.1 vs Midjourney
+                Frequently Asked Questions: Qwen Image Edit vs Midjourney
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2">
                 Clear answers addressing core architectural differences, pricing, multimodal capabilities, and graphic design use cases.

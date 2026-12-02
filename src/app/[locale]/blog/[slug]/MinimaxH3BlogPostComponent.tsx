@@ -529,7 +529,7 @@ python main.py --preview-method auto ${gpuHardware === '16gb' ? '--lowvram --dis
                   <strong className="text-white">Preserves 100% GPU VRAM for MiniMax H3:</strong> Running a separate inpainting model (like SDXL or Flux Fill) locally in ComfyUI fragments your GPU memory, causing H3 to crash instantly. Preprocessing online keeps your 24GB VRAM clear for video generation.
                 </li>
                 <li>
-                  <strong className="text-white">68+ Facial Landmark Locking:</strong> Unlike basic brush inpainting, <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-indigo-400 hover:underline font-medium">Qwen Image 2.1 Online</Link> uses multimodal cross-attention to swap clothing or remove background objects without distorting facial identity.
+                  <strong className="text-white">68+ Facial Landmark Locking:</strong> Unlike basic brush inpainting, <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-indigo-400 hover:underline font-medium">Qwen Image 2 Online</Link> uses multimodal cross-attention to swap clothing or remove background objects without distorting facial identity.
                 </li>
                 <li>
                   <strong className="text-white">Lossless 2048×2048 Native Resolution:</strong> Upscaling low-res 512px images directly inside video nodes creates temporal blur. Qwen delivers crisp 2K source plates in 2.5 seconds.
@@ -544,7 +544,7 @@ python main.py --preview-method auto ${gpuHardware === '16gb' ? '--lowvram --dis
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-95 text-white text-xs font-semibold shadow-lg transition-all"
                 >
                   <BoltIcon className="w-4 h-4" />
-                  <span>Prepare Free Source Assets on Qwen Image 2.1 &rarr;</span>
+                  <span>Prepare Free Source Assets on Qwen Image 2 &rarr;</span>
                 </Link>
               </div>
             </div>
@@ -718,7 +718,7 @@ python main.py --preview-method auto ${gpuHardware === '16gb' ? '--lowvram --dis
                   className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-indigo-500/50 transition-all text-left block"
                 >
                   <span className="text-xs font-bold text-indigo-300 group-hover:text-indigo-200 block mb-1">
-                    Qwen Image 2.1 Online &rarr;
+                    Qwen Image 2 Online &rarr;
                   </span>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
                     In-browser generative studio with conversational inpainting and 2048px exports.

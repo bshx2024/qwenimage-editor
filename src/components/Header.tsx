@@ -180,7 +180,7 @@ export default function Header({
             onClick={() => checkPageAndLoading('qwen-image-2-1')}
             className={`text-sm font-medium transition-colors ${page === 'qwen-image-2-1' ? 'text-indigo-400 font-semibold' : 'text-slate-200 hover:text-white'}`}
           >
-            Qwen 2.1
+            Qwen Image 2
           </Link>
           <Link
             href={getLinkHref(locale, 'blog')}

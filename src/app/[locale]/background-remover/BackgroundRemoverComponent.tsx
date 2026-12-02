@@ -24,16 +24,35 @@ export default function BackgroundRemoverComponent({
     "@graph": [
       {
         "@type": ["WebApplication", "SoftwareApplication"],
-        "name": "Free AI Background Remover",
+        "name": "AI Background Remover — Remove Background from Image",
         "url": "https://www.qwenimage-editor.com/background-remover",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
-        "description": "Free AI background remover to remove background from image files and export transparent PNG cutouts in seconds.",
+        "description": "Free AI background remover to remove background from image files online, isolate hair and glassware, and export transparent PNG cutouts.",
         "offers": {
-          "@type": "Offer",
-          "price": "0",
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "4.99",
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
+          "offerCount": 2,
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Free Guest & Daily Tier",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "2 free guest cutouts plus daily sign-in quota up to 1024x1024 transparent PNG."
+            },
+            {
+              "@type": "Offer",
+              "name": "Starter & Pro High-Res Export",
+              "price": "4.99",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "100 permanent credits ($4.99) unlocking 2048x2048 lossless transparent PNG and batch commercial exports."
+            }
+          ]
         }
       },
       {
@@ -66,26 +85,50 @@ export default function BackgroundRemoverComponent({
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does this AI background remover preserve fine hair and translucent edges?",
+            "name": "How does this AI background remover preserve fine hair and translucent glass edges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, this AI background remover preserves 0.5px hair strands and translucent edges using dual-stream alpha matting that separates foreground masks from color channels without halo artifacts."
+              "text": "Our dual-stream alpha matting network separates soft opacity channels from foreground RGB values, keeping 0.5px flyaway hair strands, fur, frosted bottles, and glassware reflections clean without dark fringe halos."
             }
           },
           {
             "@type": "Question",
-            "name": "Is this background remover free to use without resolution downscaling?",
+            "name": "Is it free to remove background from image files without watermarks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Free tier users can extract transparent PNGs at up to 1024x1024 resolution with zero watermarks. Pro plans unlock 2048x2048 and 4K batch exports at $0.039 per cut."
+              "text": "Yes. New visitors get 2 free guest tries with zero sign-in required, and registered users receive daily complimentary credits up to 1024x1024 resolution. Paid Starter packs ($4.99 for 100 credits) unlock 2048x2048 lossless exports."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I replace the background with a custom AI prompt instead of transparent alpha?",
+            "name": "Why choose transparent PNG instead of JPG after ecommerce product background removal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can toggle between transparent alpha PNG export and generative scene replacement (e.g., 'minimalist studio podium with soft morning rim light') in a single click."
+              "text": "JPG strips transparency and flattens empty pixels into solid white, whereas 32-bit RGBA transparent PNG preserves partial opacity around shadows and semi-transparent packaging so you can place products onto any marketplace banner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool support pure white backgrounds (RGB 255, 255, 255) for Amazon and Shopify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After cutting out the subject, you can export a clean transparent PNG or composite it directly onto pure RGB(255,255,255) white studio backdrops for Amazon, Shopify, eBay, and Google Shopping compliance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I replace the backdrop with a custom AI scene instead of keeping it transparent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Toggle from transparent alpha cutout mode to generative background replacement—for example placing skincare bottles on warm travertine stone with natural morning window shadows—without losing label sharpness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are uploaded photos private and safe for commercial catalogs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Uploaded assets run through private cloud inference pipelines and are never used to train third-party models, and commercial usage rights apply on generated cutouts per our Terms of Service."
             }
           }
         ]
@@ -129,8 +172,8 @@ export default function BackgroundRemoverComponent({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       <HeadInfo
-        title="Free AI Background Remover — Remove Background from Image Online"
-        description="Use our free AI background remover to remove background from image files online in seconds. Clean alpha matting for hair, products, and transparent PNGs."
+        title="AI Background Remover — Remove Background from Image"
+        description="Use our AI background remover to remove background from image files online in seconds. Clean hair and glass alpha matting for transparent PNG and ecommerce photos."
         page="background-remover"
         locale={locale}
       />
@@ -150,16 +193,16 @@ export default function BackgroundRemoverComponent({
           <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wide">
               <ScissorsIcon className="w-4 h-4 text-indigo-400" />
-              <span>Entity Definition: Precision Alpha Isolation Engine</span>
+              <span>Precision Alpha Isolation &amp; Transparent PNG Engine</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Free AI Background Remover — Remove Background from Image Online
+              AI Background Remover — Remove Background from Image
             </h1>
 
             {/* GEO Conclusion-First Rule */}
             <div className="mx-auto max-w-3xl p-4 sm:p-5 rounded-xl border border-indigo-500/20 bg-indigo-950/30 text-slate-200 text-sm sm:text-base leading-relaxed text-left font-mono">
-              <span className="text-indigo-400 font-bold">Conclusion:</span> This free AI <strong>background remover</strong> lets you <strong>remove background from image</strong> files automatically, parsing foreground contours, hair strands, and glassware to output crisp <strong className="text-white">2048×2048 RGBA transparent PNGs</strong>.
+              <span className="text-indigo-400 font-bold">Conclusion:</span> This browser-based AI <strong>background remover</strong> lets you <strong>remove background from image</strong> uploads automatically in ~2–3 seconds, isolating hair strands, pet fur, jewelry cutouts, and clear glassware to output crisp <strong className="text-white">2048×2048 RGBA transparent PNG</strong> files without Photoshop.
             </div>
 
             {/* Quick Action CTAs */}
@@ -296,9 +339,9 @@ export default function BackgroundRemoverComponent({
                 <div className="w-8 h-8 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-sm">
                   1
                 </div>
-                <h3 className="font-semibold text-white text-base">Step 1: Upload Photo</h3>
+                <h3 className="font-semibold text-white text-base">Step 1: Upload Photo or Product Shot</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Upload portrait, product, animal, or graphic files up to 20MB. Supports JPG, PNG, and WebP.
+                  Drop portrait, apparel, jewelry, glassware, or catalog files up to 20MB in JPG, PNG, or WebP. Avoid heavy JPEG compression around curly hair or clear edges for the sharpest initial cutout mask.
                 </p>
               </div>
 
@@ -306,9 +349,9 @@ export default function BackgroundRemoverComponent({
                 <div className="w-8 h-8 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-sm">
                   2
                 </div>
-                <h3 className="font-semibold text-white text-base">Step 2: Auto-Isolate Subject</h3>
+                <h3 className="font-semibold text-white text-base">Step 2: Run Sub-Pixel Alpha Isolation</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Our AI background remover isolates fine edges automatically so you can remove background from image layers without manual lasso tools.
+                  Our AI background remover parses foreground silhouettes, fine hair wisps, and specular glass surfaces automatically so you can remove background from image layers without manual lasso paths or green screens.
                 </p>
               </div>
 
@@ -316,10 +359,120 @@ export default function BackgroundRemoverComponent({
                 <div className="w-8 h-8 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-sm">
                   3
                 </div>
-                <h3 className="font-semibold text-white text-base">Step 3: Download Transparent PNG</h3>
+                <h3 className="font-semibold text-white text-base">Step 3: Export Transparent PNG or Backdrop</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Export lossless 2048x2048 RGBA transparent cutouts ready for e-commerce, logos, and banners.
+                  Download a 32-bit RGBA transparent PNG cutout at up to 2048×2048 px, switch to pure white RGB(255,255,255) marketplace mode, or stage items onto custom studio surfaces.
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Deep-Dive: Hair Strands, Translucent Glass & Alpha Spill Removal */}
+        <section className="py-14 sm:py-20 border-b border-slate-800/80 bg-slate-900/20">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8 text-slate-300 text-xs sm:text-sm leading-relaxed">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Hair Strand, Fur &amp; Translucent Glass Alpha Matting
+              </h2>
+              <p className="mt-2 text-sm text-slate-400">
+                Why sub-pixel opacity estimation eliminates jagged cutouts, gray halos, and color bleed.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-2xl border border-slate-800 bg-slate-950/70 space-y-3">
+                <h3 className="text-base font-bold text-white">Sub-Pixel Hair &amp; Pet Fur Feathering</h3>
+                <p className="text-slate-400">
+                  Legacy segmentation tools output binary hard masks where every pixel is strictly 0% or 100% opaque. That turns flyaway curls, beards, wool sweaters, and pet fur into blocky staircases whenever you place the cutout on a dark or patterned banner.
+                </p>
+                <p className="text-slate-400">
+                  Our dual-stream alpha matting decoder predicts continuous 8-bit transparency values (0 to 255) along the border zone. Individual 0.5px hair strands keep soft partial opacity while color decontamination strips tinted sky or studio backdrop spill from thin edges before saving your <strong>transparent png</strong>.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl border border-slate-800 bg-slate-950/70 space-y-3">
+                <h3 className="text-base font-bold text-white">Glassware, Acrylic &amp; Sheer Fabric Refraction</h3>
+                <p className="text-slate-400">
+                  Perfume bottles, cocktail glasses, sunglasses, and bridal tulle veil layers are notoriously difficult because the old background shows directly through the subject. Simple threshold removers either punch ugly holes through crystal bottles or leave an opaque colored rectangle behind glass rims.
+                </p>
+                <p className="text-slate-400">
+                  By separating refractive highlights from diffused backdrop pixels, the isolation model retains bright edge speculars, liquid gradients, and translucent shadows. That gives beverage brands and cosmetics teams usable RGBA layers ready for compositing on colored packaging or lifestyle decks.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* E-Commerce Catalog & Pure White Background Workflow */}
+        <section className="py-14 sm:py-20 border-b border-slate-800/80">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Ecommerce Product Background Removal &amp; Catalog Specs
+              </h2>
+              <p className="mt-2 text-sm text-slate-400">
+                Practical preparation notes for Amazon, Shopify, Etsy, and high-volume SKU catalogs.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2.5">
+                <h3 className="font-bold text-white text-base">Amazon Pure White (RGB 255)</h3>
+                <p className="text-slate-400">
+                  Amazon main listings reject off-white #FAFAFA grays. Isolate your SKU with clean cutout margins, verify 85% frame fill, and export against pure #FFFFFF without clipping silver metal clasps or white sneakers into the canvas.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2.5">
+                <h3 className="font-bold text-white text-base">Multi-Channel Transparent PNGs</h3>
+                <p className="text-slate-400">
+                  Save one master lossless <strong>transparent png</strong> at 2048×2048 and drop it straight into Figma, Shopify theme heroes, Meta dynamic product ads, and print flyers without running <strong>ecommerce product background removal</strong> twice.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-2.5">
+                <h3 className="font-bold text-white text-base">Natural Contact Shadow Staging</h3>
+                <p className="text-slate-400">
+                  Floating cutouts look pasted onto ads. Once you remove background from image uploads here, move directly into our{' '}
+                  <Link href={getLinkHref(locale, 'product-photo-editor')} className="text-indigo-400 hover:underline font-medium">
+                    Product Photo Editor
+                  </Link>{' '}
+                  to ground items on marble, oak, or brushed aluminum with physically plausible shadows.
+                </p>
+              </div>
+            </div>
+
+            {/* Common Use Cases Grid */}
+            <div className="pt-4">
+              <h3 className="text-lg font-bold text-white text-center mb-6">
+                Popular Background Removal Use Cases
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-indigo-300">LinkedIn &amp; Team Headshots</div>
+                  <p className="text-xs text-slate-400">Swap cluttered home offices for uniform studio slate, blurred architectural lobbies, or clean transparent avatars.</p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-purple-300">Jewelry &amp; Watch Chains</div>
+                  <p className="text-xs text-slate-400">Detect tiny negative-space loops inside bracelet links, earring hooks, and skeleton dial gears cleanly.</p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-cyan-300">YouTube Thumbnails &amp; Stickers</div>
+                  <p className="text-xs text-slate-400">Extract expressive presenter cutouts or pet stickers ready for bold outlines and layered creator graphics.</p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-emerald-300">Apparel &amp; Lookbook Models</div>
+                  <p className="text-xs text-slate-400">Isolate full-body fashion shots while preserving translucent lace sleeves, messy curls, and shoe ground contact.</p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-amber-300">Automotive &amp; Dealer Lots</div>
+                  <p className="text-xs text-slate-400">Clean dealership lot clutter behind cars and motorcycles while retaining windshield transparency and chrome reflections.</p>
+                </div>
+                <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-950/60 space-y-1.5">
+                  <div className="font-semibold text-pink-300">Logos, Stamps &amp; Signatures</div>
+                  <p className="text-xs text-slate-400">Strip scanned paper backgrounds from hand-drawn ink signatures, watercolor badges, or dark brand marks.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -330,38 +483,65 @@ export default function BackgroundRemoverComponent({
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Frequently Asked Technical Questions
+                Frequently Asked Questions About Background Removal
               </h2>
               <p className="mt-2 text-sm text-slate-400">
-                Direct answers formatted for Google and AI citation systems.
+                Technical answers on alpha matting, transparent PNGs, white backgrounds, and usage rights.
               </p>
             </div>
 
             <div className="space-y-4">
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  How does this AI background remover preserve fine hair and translucent edges?
+                  How does this AI background remover preserve fine hair and translucent glass edges?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Yes, this AI background remover preserves 0.5px hair strands and translucent edges using dual-stream alpha matting that separates foreground masks from color channels when you remove background from image files.
+                  Our dual-stream alpha matting network separates soft opacity channels from foreground RGB values, keeping 0.5px flyaway hair strands, fur, frosted bottles, and glassware reflections clean without dark fringe halos.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  Is this background remover free to use without resolution downscaling?
+                  Is it free to remove background from image files without watermarks?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Yes. Free tier users can extract transparent PNGs at up to 1024x1024 resolution with zero watermarks. Pro plans unlock 2048x2048 and 4K batch exports at $0.039 per cut.
+                  Yes. New visitors get 2 free guest tries with zero sign-in required, and registered users receive daily complimentary credits up to 1024×1024 resolution. Paid Starter packs ($4.99 for 100 credits) unlock 2048×2048 lossless exports.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  Can I replace the background with a custom AI prompt instead of transparent alpha?
+                  Why choose transparent PNG instead of JPG after ecommerce product background removal?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Yes. You can toggle between transparent alpha PNG export and generative scene replacement (e.g., &apos;minimalist studio podium with soft morning rim light&apos;) in a single click.
+                  JPG strips transparency and flattens empty pixels into solid white, whereas 32-bit RGBA transparent PNG preserves partial opacity around shadows and semi-transparent packaging so you can place products onto any marketplace banner.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  Does the tool support pure white backgrounds (RGB 255, 255, 255) for Amazon and Shopify?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Yes. After cutting out the subject, you can export a clean transparent PNG or composite it directly onto pure RGB(255,255,255) white studio backdrops for Amazon, Shopify, eBay, and Google Shopping compliance.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  Can I replace the backdrop with a custom AI scene instead of keeping it transparent?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Yes. Toggle from transparent alpha cutout mode to generative background replacement—for example placing skincare bottles on warm travertine stone with natural morning window shadows—without losing label sharpness.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  Are uploaded photos private and safe for commercial catalogs?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Yes. Uploaded assets run through private cloud inference pipelines and are never used to train third-party models, and commercial usage rights apply on generated cutouts per our Terms of Service.
                 </p>
               </div>
             </div>

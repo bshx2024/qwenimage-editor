@@ -69,7 +69,7 @@ export default function ProductPhotoEditorComponent({
             "name": "Does Qwen Product Photo Editor alter text labels, brand logos, or product dimensions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Qwen Image 2.1 applies precise foreground masking with high structural fidelity, helping protect brand logos, typography, barcode lines, and product dimensions from unintended distortion."
+              "text": "No. Our AI product photo editor applies precise foreground masking with high structural fidelity, helping protect brand logos, typography, barcode lines, and product dimensions from unintended distortion."
             }
           },
           {
@@ -129,7 +129,7 @@ export default function ProductPhotoEditorComponent({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       <HeadInfo
-        title="AI Product Photography & Studio Photo Editor | Qwen Image 2.1"
+        title="AI Product Photo Editor — Free Studio Product Photography"
         description="Transform phone snapshots into studio product photography in ~8–15 seconds. Designed for logo retention, physically accurate shadows, and Amazon/Shopify compliance."
         page="product-photo-editor"
         locale={locale}

@@ -128,12 +128,31 @@ export default function EditTextInImageComponent({
         "url": "https://www.qwenimage-editor.com/edit-text-in-image",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
-        "description": "Edit text in image online with AI in 2.6 seconds. Seamlessly edit text in image signboards, posters, menus, and labels with matching fonts and lighting.",
+        "description": "Edit text in image online with AI in 2.6 seconds. Seamlessly change words on signboards, posters, menus, and labels with matching fonts and lighting.",
         "offers": {
-          "@type": "Offer",
-          "price": "0",
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "4.99",
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
+          "offerCount": 2,
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Free Guest Trial & Daily Credits",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "2 free guest tries with no sign-in required, plus daily complimentary credits on registration."
+            },
+            {
+              "@type": "Offer",
+              "name": "Starter Pack (100 Credits)",
+              "price": "4.99",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "100 non-expiring commercial AI credits starting at $4.99 ($0.05 per credit)."
+            }
+          ]
         }
       },
       {
@@ -145,19 +164,19 @@ export default function EditTextInImageComponent({
             "@type": "HowToStep",
             "position": 1,
             "name": "Upload Photo to Change Text",
-            "text": "Upload any JPG, PNG, or WebP photo where you need to remove and edit text in image layers, such as store signs, posters, or packaging."
+            "text": "Upload any JPG, PNG, or WebP photo where you need to remove and edit words on image layers, such as store signs, posters, or packaging."
           },
           {
             "@type": "HowToStep",
             "position": 2,
             "name": "Specify Target and Replacement Text",
-            "text": "Type the existing target words and specify the new replacement text to edit text with same font style and perspective."
+            "text": "Type the existing target words and specify the new replacement text to edit typography with matched font style and perspective."
           },
           {
             "@type": "HowToStep",
             "position": 3,
             "name": "Synthesize and Export the Edited Image",
-            "text": "Click execute to run AI diffusion inpainting, letting you edit text in image files in 2.6 seconds with full commercial rights."
+            "text": "Click execute to run AI diffusion inpainting, letting you change text in photo files in 2.6 seconds with full commercial rights."
           }
         ]
       },
@@ -169,7 +188,7 @@ export default function EditTextInImageComponent({
             "name": "How can I edit text in image files online without Photoshop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can edit text in image files directly in your web browser using Qwen Image Edit. The AI automatically isolates the text region, identifies original font geometry, and renders replacement characters with matching perspective and shadows."
+              "text": "You can edit words on image files directly in your web browser using Qwen Image Edit. The AI isolates the target label region, detects original font geometry, and renders replacement characters with matching perspective and shadows."
             }
           },
           {
@@ -177,12 +196,12 @@ export default function EditTextInImageComponent({
             "name": "Can I change text in photo files with bilingual Chinese or Japanese characters?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Native bilingual tokenization supports English, Chinese, Japanese, and Korean glyphs so you can edit text with same font quality and accurate typography layout."
+              "text": "Yes. Native bilingual tokenization supports English, Chinese, Japanese, and Korean glyphs so you can replace lettering with matched font quality and accurate typography layout."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the AI remove and edit text in image without blurring the background?",
+            "name": "Does the AI replace text in photos without blurring the background?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Localized bounding attention helps preserve surrounding faces, product contours, and background textures at full resolution when you change text in photo scenes."
@@ -193,12 +212,12 @@ export default function EditTextInImageComponent({
             "name": "Is it free to edit text in image online with Qwen Image Editor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anyone can edit text in image files with free guest trial credits without creating an account. Commercial bulk packages start at $4.99 with full commercial licensing rights."
+              "text": "Yes, anyone can update image wording with 2 free guest trial credits without creating an account. Commercial Starter packages begin from $4.99 for 100 permanent credits."
             }
           },
           {
             "@type": "Question",
-            "name": "Why use AI to edit text in image files instead of manual clone stamping?",
+            "name": "Why use AI to edit words on image files instead of manual clone stamping?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "AI inpainting is faster and cleaner than manual clone stamping because it automatically computes surface grain, perspective tilts, and lighting bounces in seconds."
@@ -218,7 +237,7 @@ export default function EditTextInImageComponent({
       midjourney: "62.0% (Random gibberish symbols)"
     },
     {
-      metric: "Edit Text in Image (Bilingual CJK)",
+      metric: "Bilingual CJK Character Replacement",
       qwen: "98.4% (Native Chinese/Japanese tokens)",
       photoshop: "88.0% (Limited non-Latin font matching)",
       canva: "65.0% (Font distortion on CJK)",
@@ -240,7 +259,7 @@ export default function EditTextInImageComponent({
     },
     {
       metric: "Installation & Cost Barrier",
-      qwen: "Free Trial ($0) / Zero Local Install",
+      qwen: "Free Trial ($0) / Packs from $4.99",
       photoshop: "$22.99 / mo + 16GB RAM hardware",
       canva: "$12.99 / mo (Paid Pro feature)",
       midjourney: "$10.00 – $30.00 / mo subscription"
@@ -299,7 +318,7 @@ export default function EditTextInImageComponent({
 
             {/* GEO Conclusion-First Rule (Direct Answer) */}
             <div className="mx-auto max-w-3xl p-4 sm:p-5 rounded-2xl border border-indigo-500/30 bg-indigo-950/40 text-slate-200 text-xs sm:text-sm leading-relaxed text-left font-mono">
-              <span className="text-indigo-400 font-bold">Conclusion:</span> To <strong>edit text in image</strong> files without Photoshop, our AI tool analyzes surface textures, lighting angles, and typography geometry to replace letters in <strong className="text-white">2.6 seconds</strong>. You can effortlessly <strong>edit text in image</strong> signboards, posters, and packaging while preserving authentic shadows and original image quality.
+              <span className="text-indigo-400 font-bold">Conclusion:</span> To <strong>edit text in image</strong> files without Photoshop, our AI tool analyzes surface textures, lighting angles, and typography geometry to replace words in <strong className="text-white">2.6 seconds</strong>. You can effortlessly <strong>change text in photo</strong> signboards, posters, and packaging while preserving authentic shadows and original image quality.
             </div>
           </div>
         </section>
@@ -317,7 +336,7 @@ export default function EditTextInImageComponent({
                   </div>
                   <div>
                     <h2 className="text-sm font-bold text-white">AI Image Text Inpainting Studio</h2>
-                    <p className="text-[11px] text-slate-400">Directly upload photo, specify words, and edit text in image</p>
+                    <p className="text-[11px] text-slate-400">Directly upload photo, specify words, and change text in photo scenes</p>
                   </div>
                 </div>
 
@@ -602,7 +621,7 @@ export default function EditTextInImageComponent({
                       )}
                     </button>
                     <p className="text-[11px] text-center text-slate-500 mt-2">
-                      Zero software install required · Full commercial usage rights on output
+                      Free trial credits ($0) included · Commercial packs from $4.99
                     </p>
                   </div>
                 </div>
@@ -619,7 +638,7 @@ export default function EditTextInImageComponent({
               Why Users Choose AI to Edit Text in Image Rather Than Traditional Editors
             </h2>
             <p>
-              When graphic designers and marketers attempt to <strong>edit text in image</strong> assets using legacy tools like Photoshop or GIMP, they must perform tedious manual clone stamping, texture recreation, perspective correction, and font identification. In contrast, modern neural diffusion models allow anyone to <strong>change text in photo</strong> documents by simply describing the desired modification.
+              When graphic designers and marketers attempt to <strong>edit words on image</strong> assets using legacy tools like Photoshop or GIMP, they must perform tedious manual clone stamping, texture recreation, perspective correction, and font identification. In contrast, modern neural diffusion models allow anyone to <strong>change text in photo</strong> documents by simply describing the desired modification.
             </p>
             <p>
               Our system is powered by Qwen Image Edit neural architectures. Unlike generic text-to-image models that re-roll the entire composition, our pipeline creates a dynamic semantic mask around the targeted typography. This ensures that when you <strong>edit text with same font</strong> geometry, the underlying facial geometry, product surfaces, and background details remain preserved and uncorrupted.
@@ -642,7 +661,7 @@ export default function EditTextInImageComponent({
                   <span>Ray-Traced Ambient Light Occlusion</span>
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Lighting conditions are critical when you <strong>edit text in image</strong> scenes. The algorithm calculates diffuse ambient shadows, directional highlights, and surface reflections, ensuring replaced words blend seamlessly into neon lights or afternoon sunlight.
+                  Lighting conditions are critical when you <strong>replace text in photos</strong>. The algorithm calculates diffuse ambient shadows, directional highlights, and surface reflections, ensuring replaced words blend seamlessly into neon lights or afternoon sunlight.
                 </p>
               </div>
             </div>
@@ -657,7 +676,7 @@ export default function EditTextInImageComponent({
                 Top Scenarios Where Businesses Edit Text in Image Online
               </h2>
               <p className="mt-2 text-sm text-slate-400">
-                Explore how e-commerce stores, content creators, and agencies edit text in image assets daily.
+                Explore how e-commerce stores, content creators, and agencies update words inside visual assets daily.
               </p>
             </div>
 
@@ -667,10 +686,10 @@ export default function EditTextInImageComponent({
                   Global E-Commerce
                 </span>
                 <h3 className="text-base font-bold text-white">
-                  Translate &amp; Edit Text in Image Packaging
+                  Translate &amp; Edit Words on Product Packaging
                 </h3>
                 <p className="text-slate-400 leading-relaxed">
-                  Cross-border merchants on Amazon and Shopify frequently need to <strong>remove and edit text in image</strong> packaging boxes and product bottles to translate nutritional information, compliance badges, and marketing claims into local languages without expensive reshoots.
+                  Cross-border merchants on Amazon and Shopify frequently need to <strong>modify image typography</strong> on packaging boxes and product bottles to translate nutritional information, compliance badges, and marketing claims into local languages without expensive reshoots.
                 </p>
               </div>
 
@@ -703,7 +722,7 @@ export default function EditTextInImageComponent({
                   Social Media &amp; Memes
                 </span>
                 <h3 className="text-base font-bold text-white">
-                  Edit Text in Image Memes &amp; Social Creatives
+                  Rewrite Text in Memes &amp; Social Creatives
                 </h3>
                 <p className="text-slate-400 leading-relaxed">
                   Creators on TikTok, Twitter, and Reddit can <strong>change text in photo</strong> memes, newspaper clippings, book covers, and whiteboard notes to craft high-engagement posts that maintain authentic photo grain and vintage compression artifacts.
@@ -757,10 +776,10 @@ export default function EditTextInImageComponent({
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Step-by-Step Guide: How to Edit Text in Image in Seconds
+                Step-by-Step Guide: How to Change Text in Photo in Seconds
               </h2>
               <p className="mt-2 text-sm text-slate-400">
-                Follow this simple workflow to change text in photo files right inside your browser.
+                Follow this simple workflow to edit words on image files right inside your browser.
               </p>
             </div>
 
@@ -771,7 +790,7 @@ export default function EditTextInImageComponent({
                 </div>
                 <h3 className="font-semibold text-white text-base">Step 1: Upload Source Photo</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Select and upload any JPG or PNG where you want to <strong>remove and edit text in image</strong> surfaces. Our parser automatically measures resolution and color gamut.
+                  Select and upload any JPG or PNG where you want to <strong>replace text in photos</strong>. Our parser automatically measures resolution and color gamut.
                 </p>
               </div>
 
@@ -791,7 +810,7 @@ export default function EditTextInImageComponent({
                 </div>
                 <h3 className="font-semibold text-white text-base">Step 3: Export HD Image</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Download your high-resolution asset immediately after you <strong>edit text in image</strong> layers, complete with full commercial usage rights.
+                  Download your high-resolution asset immediately after you <strong>update lettering in pictures</strong>, complete with full commercial usage rights.
                 </p>
               </div>
             </div>
@@ -815,7 +834,7 @@ export default function EditTextInImageComponent({
                 <strong className="text-slate-200">Specify Font Attributes if Necessary:</strong> Mention whether the target style is <em>serif, sans-serif, handwritten, neon, 3D extruded, or embossed</em> to help the AI <strong>edit text with same font</strong> fidelity.
               </li>
               <li>
-                <strong className="text-slate-200">Maintain Surface Texture Consistency:</strong> If editing words on wooden signs or rusty metal, instruct the tool to <em>&quot;retain weathered wood grain and peeling paint&quot;</em> so you <strong>remove and edit text in image</strong> scenes without plastic artifacts.
+                <strong className="text-slate-200">Maintain Surface Texture Consistency:</strong> If editing words on wooden signs or rusty metal, instruct the tool to <em>&quot;retain weathered wood grain and peeling paint&quot;</em> so you <strong>remove and edit words on photo</strong> scenes without plastic artifacts.
               </li>
               <li>
                 <strong className="text-slate-200">Avoid Overcrowding Replacement Words:</strong> Replacing a 3-letter word with a 20-letter sentence may force excessive letter compression. Match approximate character counts across your layout.
@@ -829,10 +848,10 @@ export default function EditTextInImageComponent({
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Frequently Asked Questions About How to Edit Text in Image
+                Frequently Asked Questions: Edit Text in Image
               </h2>
               <p className="mt-2 text-sm text-slate-400">
-                Direct answers to common queries on using AI to edit text in image files.
+                Direct answers to common queries on using AI to edit words on image files.
               </p>
             </div>
 
@@ -842,7 +861,7 @@ export default function EditTextInImageComponent({
                   How can I edit text in image files online without Photoshop?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  You can <strong>edit text in image</strong> files directly in your web browser using Qwen Image Edit. The AI automatically isolates the text region, identifies original font geometry, and renders replacement characters with matching perspective and shadows.
+                  You can <strong>edit words on image</strong> files directly in your web browser using Qwen Image Edit. The AI automatically isolates the target region, detects original font geometry, and renders replacement characters with matching perspective and shadows.
                 </p>
               </div>
 
@@ -857,7 +876,7 @@ export default function EditTextInImageComponent({
 
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  Does the AI remove and edit text in image without blurring the background?
+                  Does the AI replace text in photos without blurring the background?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                   Yes. Localized bounding attention helps preserve surrounding faces, product contours, and background textures at full resolution when you <strong>change text in photo</strong> scenes.
@@ -869,13 +888,13 @@ export default function EditTextInImageComponent({
                   Is it free to edit text in image online with Qwen Image Editor?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Yes, anyone can <strong>edit text in image</strong> files with free guest trial credits without creating an account. Commercial bulk packages start at $4.99 with full commercial licensing rights.
+                  Yes, anyone can <strong>update image lettering</strong> with 2 free guest trial credits without creating an account. Commercial Starter packages start from $4.99 (100 credits) with commercial usage rights per Terms.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  Why use AI to edit text in image files instead of manual clone stamping?
+                  Why use AI to edit words on image files instead of manual clone stamping?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                   AI inpainting is faster and cleaner than manual clone stamping because it automatically computes surface grain, perspective tilts, and lighting bounces in seconds.
