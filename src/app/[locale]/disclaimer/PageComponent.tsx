@@ -13,7 +13,7 @@ const DISCLAIMER_CONTENT_EN = `
 
 **Last Updated:** October 7, 2026
 
-Welcome to **Qwen Image Editor** (accessible at [https://qwenimage-editor.com](https://qwenimage-editor.com)). This document sets forth our official brand disclaimer and independent service notice to prevent any confusion regarding our relationship with upstream AI model providers.
+Welcome to **Qwen Image Editor** (accessible at [https://www.qwenimage-editor.com](https://www.qwenimage-editor.com)). This document sets forth our official brand disclaimer and independent service notice to prevent any confusion regarding our relationship with upstream AI model providers.
 
 ---
 
@@ -51,7 +51,7 @@ If you have any questions, trademark inquiries, or compliance notices, please co
 - **Operating Entity:** Astrapix LLC (30 N Gould St Ste R, Sheridan, WY 82801, USA)
 - **Compliance & Legal Contact:** \`legal@qwenimage-editor.com\`
 - **Customer Support:** \`support@qwenimage-editor.com\`
-- **Website:** [https://qwenimage-editor.com](https://qwenimage-editor.com)
+- **Website:** [https://www.qwenimage-editor.com](https://www.qwenimage-editor.com)
 `;
 
 const DISCLAIMER_CONTENT_ZH = `
@@ -59,7 +59,7 @@ const DISCLAIMER_CONTENT_ZH = `
 
 **最近更新：** 2026年10月23日
 
-欢迎访问 **Qwen Image Editor**（网站：[https://qwenimage-editor.com](https://qwenimage-editor.com)）。本声明旨在向所有用户、监管机构与合作伙伴明确本平台的独立服务性质及品牌免责条款，以消除任何品牌混淆风险。
+欢迎访问 **Qwen Image Editor**（网站：[https://www.qwenimage-editor.com](https://www.qwenimage-editor.com)）。本声明旨在向所有用户、监管机构与合作伙伴明确本平台的独立服务性质及品牌免责条款，以消除任何品牌混淆风险。
 
 ---
 
@@ -96,7 +96,7 @@ const DISCLAIMER_CONTENT_ZH = `
 如您对本声明、商标事宜或合规问题有任何疑问，欢迎随时与我们取得联系：
 - **合规法务邮箱：** \`legal@qwenimage-editor.com\`
 - **客户支持邮箱：** \`support@qwenimage-editor.com\`
-- **官方网址：** [https://qwenimage-editor.com](https://qwenimage-editor.com)
+- **官方网址：** [https://www.qwenimage-editor.com](https://www.qwenimage-editor.com)
 `;
 
 export default function DisclaimerPageComponent({
@@ -136,11 +136,11 @@ export default function DisclaimerPageComponent({
         '@type': 'WebPage',
         name: pageTitle,
         description: pageDesc,
-        url: 'https://qwenimage-editor.com/disclaimer',
+        url: 'https://www.qwenimage-editor.com/disclaimer',
         publisher: {
           '@type': 'Organization',
           name: 'Qwen Image Editor',
-          url: 'https://qwenimage-editor.com',
+          url: 'https://www.qwenimage-editor.com',
         },
       },
     ],

@@ -1857,14 +1857,14 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
                             <span>Webhook Callback URL (Add to Waffo / Stripe Dashboard)</span>
                           </span>
                           <div className="font-mono text-xs text-slate-300 break-all select-all bg-slate-950/80 px-2.5 py-1.5 rounded-lg border border-slate-800">
-                            {typeof window !== 'undefined' ? `${window.location.origin}/api/waffo/webhook` : 'https://qwenimage-editor.com/api/waffo/webhook'}
+                            {typeof window !== 'undefined' ? `${window.location.origin}/api/waffo/webhook` : 'https://www.qwenimage-editor.com/api/waffo/webhook'}
                           </div>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => {
-                            const url = `${typeof window !== 'undefined' ? window.location.origin : 'https://qwenimage-editor.com'}/api/waffo/webhook`;
+                            const url = `${typeof window !== 'undefined' ? window.location.origin : 'https://www.qwenimage-editor.com'}/api/waffo/webhook`;
                             navigator.clipboard.writeText(url);
                             setCopiedWebhook(true);
                             showToast('Webhook Callback URL copied to clipboard!');

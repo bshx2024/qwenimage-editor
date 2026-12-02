@@ -159,9 +159,9 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'Qwen Image 2.1 vs Nano Banana — Full Benchmark & Comparison',
+        headline: 'Qwen Image Edit vs Nano Banana: Speed, VRAM & Quality Benchmark',
         description:
-          'Compare Qwen Image 2.1 vs Nano Banana. Explore inference speed, VRAM, and visual fidelity. Test live prompts online to choose the best model.',
+          'Compare Qwen Image Edit vs Nano Banana. Explore inference speed, VRAM, and visual fidelity. Test live prompts online to choose the best model.',
         image: '/images/model_compare_demo.jpg',
         author: {
           '@type': 'Organization',
@@ -180,7 +180,7 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Qwen Image 2.1 vs Nano Banana',
+            name: 'Qwen Image Edit vs Nano Banana',
             item: 'https://www.qwenimage-editor.com/vs-nano-banana',
           },
         ],
@@ -204,8 +204,8 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
       <HeadInfo
         locale={locale}
         page="vs-nano-banana"
-        title="Qwen Image 2.1 vs Nano Banana — Full Benchmark & Comparison"
-        description="Compare Qwen Image 2.1 vs Nano Banana. Explore inference speed, VRAM, and visual fidelity. Test live prompts online to choose the best model."
+        title="Qwen Image Edit vs Nano Banana: Speed & Quality Benchmark"
+        description="Compare Qwen Image Edit vs Nano Banana. Explore inference speed, VRAM, and visual fidelity. Test live prompts online to choose the best model."
         image="/images/model_compare_demo.jpg"
         schemaData={schemaData}
       />
@@ -220,7 +220,7 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
               Home
             </Link>
             <span>/</span>
-            <span className="text-slate-200 font-medium">Qwen Image 2.1 vs Nano Banana Comparison</span>
+            <span className="text-slate-200 font-medium">Qwen Image Edit vs Nano Banana Comparison</span>
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
             </div>
             
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Qwen Image 2.1 vs Nano Banana: Speed, VRAM & Quality Benchmark
+              Qwen Image Edit vs Nano Banana: Speed, VRAM & Quality Benchmark
             </h1>
             
             <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">

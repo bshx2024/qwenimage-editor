@@ -43,7 +43,7 @@ export default function Footer({
 
   return (
     <footer className="border-t border-slate-800/80 bg-slate-950 text-slate-400 py-12" aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">Footer</h2>
+      <span id="footer-heading" className="sr-only">Footer</span>
       
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
@@ -162,18 +162,9 @@ export default function Footer({
               </li>
               <li>
                 <Link
-                  href={getLinkHref(locale, 'prompt')}
+                  href={getLinkHref(locale, 'background-remover')}
                   className="text-xs hover:text-indigo-400 transition-colors"
-                  onClick={() => checkPageAndLoading('prompt')}
-                >
-                  Prompt Guide & Formula
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={getLinkHref(locale, 'transparent')}
-                  className="text-xs hover:text-indigo-400 transition-colors"
-                  onClick={() => checkPageAndLoading('transparent')}
+                  onClick={() => checkPageAndLoading('background-remover')}
                 >
                   Transparent PNG Tool
                 </Link>
@@ -191,7 +182,7 @@ export default function Footer({
                   className="text-xs hover:text-indigo-400 transition-colors"
                   onClick={() => checkPageAndLoading('vs-midjourney')}
                 >
-                  Qwen Image 2.1 vs Midjourney
+                  Qwen Image Edit vs Midjourney
                 </Link>
               </li>
               <li>
@@ -200,7 +191,7 @@ export default function Footer({
                   className="text-xs hover:text-indigo-400 transition-colors"
                   onClick={() => checkPageAndLoading('vs-nano-banana')}
                 >
-                  Qwen Image 2.1 vs Nano Banana
+                  Qwen Image Edit vs Nano Banana
                 </Link>
               </li>
               <li>
@@ -209,16 +200,16 @@ export default function Footer({
                   className="text-xs hover:text-indigo-400 transition-colors"
                   onClick={() => checkPageAndLoading('vs-flux')}
                 >
-                  Qwen Image 2.1 vs Flux
+                  Qwen Image Edit vs Flux
                 </Link>
               </li>
               <li>
                 <Link
-                  href={getLinkHref(locale, 'alternative')}
+                  href={getLinkHref(locale, 'blog/chatgpt-images-2-6-review-limitations-alternative')}
                   className="text-xs hover:text-indigo-400 transition-colors"
-                  onClick={() => checkPageAndLoading('alternative')}
+                  onClick={() => checkPageAndLoading('blog')}
                 >
-                  Best Qwen Image Alternatives
+                  ChatGPT Images 2.6 Alternatives
                 </Link>
               </li>
               <li>

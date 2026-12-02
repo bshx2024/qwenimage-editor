@@ -163,7 +163,7 @@ const PageComponent = ({
               </div>
               <div key={"more"} className={"px-4"}>
                 <Link
-                  href={getLinkHref(locale, 'stickers')}
+                  href={getLinkHref(locale, 'generator')}
                   onClick={() => setShowLoadingModal(true)}
                   className={"flex justify-center items-center text-xl text-red-400 hover:text-blue-600"}>
                 {commonText.exploreMore} {'>>'}

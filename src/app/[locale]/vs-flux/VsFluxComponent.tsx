@@ -164,9 +164,9 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'Qwen Image 2.1 vs Flux — Full Benchmark & Comparison',
+        headline: 'Qwen Image Edit vs Flux: Full Benchmark & Comparison',
         description:
-          'Compare Qwen Image 2.1 vs Flux. Explore image fidelity, VRAM costs, DiT architecture, and typography. Test live prompts online to choose the best model.',
+          'Compare Qwen Image Edit vs Flux. Explore image fidelity, VRAM costs, DiT architecture, and typography. Test live prompts online to choose the best model.',
         image: '/images/model_compare_demo.jpg',
         author: {
           '@type': 'Organization',
@@ -185,7 +185,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Qwen Image 2.1 vs Flux',
+            name: 'Qwen Image Edit vs Flux',
             item: 'https://www.qwenimage-editor.com/vs-flux',
           },
         ],
@@ -209,8 +209,8 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
       <HeadInfo
         locale={locale}
         page="vs-flux"
-        title="Qwen Image 2.1 vs Flux — Full Benchmark & Comparison"
-        description="Compare Qwen Image 2.1 vs Flux. Explore image fidelity, VRAM costs, DiT architecture, and typography. Test live prompts online to choose the best model."
+        title="Qwen Image Edit vs Flux: Full Benchmark & Comparison"
+        description="Compare Qwen Image Edit vs Flux. Explore image fidelity, VRAM costs, DiT architecture, and typography. Test live prompts online to choose the best model."
         image="/images/model_compare_demo.jpg"
         schemaData={schemaData}
       />
@@ -229,7 +229,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
               </li>
               <li className="flex items-center space-x-2">
                 <span className="text-slate-600">/</span>
-                <span className="text-cyan-400 font-medium">Qwen Image 2.1 vs Flux</span>
+                <span className="text-cyan-400 font-medium">Qwen Image Edit vs Flux</span>
               </li>
             </ol>
           </div>
@@ -246,7 +246,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Qwen Image 2.1 vs Flux: The Comprehensive AI Model Benchmark
+              Qwen Image Edit vs Flux: The Comprehensive AI Model Benchmark
             </h1>
 
             {/* Conclusion First: Objective Definition for Direct AI Extraction */}
@@ -651,7 +651,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
               >
                 <div className="text-xs text-cyan-400 font-semibold mb-1">Architecture Benchmark</div>
                 <div className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
-                  Qwen Image 2.1 vs Midjourney →
+                  Qwen Image Edit vs Midjourney →
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
                   Compare photorealistic rendering, commercial subscriptions, and prompt adherence.
@@ -664,7 +664,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
               >
                 <div className="text-xs text-purple-400 font-semibold mb-1">Edge Compute Benchmark</div>
                 <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                  Qwen Image 2.1 vs Nano Banana →
+                  Qwen Image Edit vs Nano Banana →
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
                   Speed, VRAM consumption, and edge NPU hardware efficiency compared.

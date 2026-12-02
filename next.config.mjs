@@ -61,11 +61,13 @@ const nextConfig = {
     },
     async redirects() {
         return [
-            {source: '/en', destination: '/', permanent: true},
-            {source: '/stickers/1', destination: '/stickers', permanent: true},
-            {source: '/stickers/0', destination: '/stickers', permanent: true},
-            {source: '/:locale/stickers/1', destination: '/:locale/stickers', permanent: true},
-            {source: '/:locale/stickers/0', destination: '/:locale/stickers', permanent: true},
+            {source: '/en', destination: '/', statusCode: 301},
+            {source: '/en/stickers', destination: '/generator', statusCode: 301},
+            {source: '/en/stickers/:path*', destination: '/generator', statusCode: 301},
+            {source: '/stickers', destination: '/generator', statusCode: 301},
+            {source: '/stickers/:path*', destination: '/generator', statusCode: 301},
+            {source: '/:locale/stickers', destination: '/:locale/generator', statusCode: 301},
+            {source: '/:locale/stickers/:path*', destination: '/:locale/generator', statusCode: 301},
         ];
     },
     async rewrites() {

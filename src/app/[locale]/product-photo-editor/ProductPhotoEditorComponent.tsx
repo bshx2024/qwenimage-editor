@@ -34,12 +34,6 @@ export default function ProductPhotoEditorComponent({
           "price": "0",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "820",
-          "bestRating": "5"
         }
       },
       {

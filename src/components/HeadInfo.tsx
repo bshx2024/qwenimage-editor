@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { languages } from "~/i18n/config";
 
 interface HeadInfoProps {
@@ -19,7 +20,7 @@ const HeadInfo = ({
 }: HeadInfoProps) => {
   const siteUrl =
     (process.env.NEXT_PUBLIC_SITE_URL && process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '')) ||
-    'http://localhost';
+    'https://www.qwenimage-editor.com';
 
   // Normalize siteUrl and paths
   const cleanSiteUrl = siteUrl.replace(/\/+$/, '');
@@ -68,12 +69,19 @@ const HeadInfo = ({
 
       {/* Alternate Language Links */}
       {languages.map((item) => {
-        const hrefLang = item.lang === 'en' ? 'x-default' : item.code;
         const localizedPath = cleanPage
           ? (item.lang === 'en' ? cleanPage : `${item.lang}/${cleanPage}`)
           : (item.lang === 'en' ? '' : `${item.lang}/`);
         const href = `${cleanSiteUrl}/${localizedPath}`;
-        return <link key={`${hrefLang}-${href}`} rel="alternate" hrefLang={hrefLang} href={href} />;
+        if (item.lang === 'en') {
+          return (
+            <Fragment key={`alt-group-${href}`}>
+              <link rel="alternate" hrefLang="en" href={href} />
+              <link rel="alternate" hrefLang="x-default" href={href} />
+            </Fragment>
+          );
+        }
+        return <link key={`${item.code}-${href}`} rel="alternate" hrefLang={item.code} href={href} />;
       })}
 
       {/* Structured Data (JSON-LD) */}

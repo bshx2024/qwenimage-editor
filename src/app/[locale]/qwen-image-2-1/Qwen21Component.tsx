@@ -252,12 +252,6 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          ratingCount: '1150',
-          bestRating: '5',
-        },
         about: [
           {
             '@type': 'SoftwareApplication',

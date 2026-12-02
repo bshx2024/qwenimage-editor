@@ -555,7 +555,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
           }
         ],
         "mentions": [
-          { "@type": "SoftwareApplication", "name": "Qwen-Image", "url": "https://qwenimage-editor.com" }
+          { "@type": "SoftwareApplication", "name": "Qwen-Image", "url": "https://www.qwenimage-editor.com" }
         ],
         "keywords": post.keywords.join(", ")
       },
@@ -1556,9 +1556,9 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
               </div>
             </Link>
 
-            {/* Tool 3: Sticker Maker */}
+            {/* Tool 3: AI Generator */}
             <Link
-              href={getLinkHref('/stickers', locale)}
+              href={getLinkHref(locale, 'generator')}
               className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/60 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-amber-950/30"
             >
               <div className="space-y-2">

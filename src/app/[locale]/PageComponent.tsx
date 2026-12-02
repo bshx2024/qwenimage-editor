@@ -734,51 +734,35 @@ export default function PageComponent({
     return () => clearInterval(timer);
   }, [isAutoPlaying, isHovered, isProcessing, activeTab, activePresetCategory, textStr]);
 
-  // FAQ Items - Comprehensive coverage for search intent, citations, and LLM entity confidence
+  // FAQ Items - Concise, high-signal answers for search intent & GEO
   const faqList = [
     {
-      q: 'What is Qwen Image Editor and how does it work?',
-      a: "Qwen Image Editor is a browser-based AI platform that modifies images through natural language prompts using Alibaba's Qwen-Image-2.1 multimodal foundation models. Rather than regenerating complete canvases from scratch, the system maps multimodal visual tokens directly to prompt instructions, isolating edit boundaries without manual brush masking. It executes localized inpainting on 1024×1024 pixel inputs with typical cloud turnaround in 8 to 15 seconds, helping preserve unedited textures and facial features without requiring local GPU hardware.",
+      q: 'What is Qwen Image Edit and how does it work?',
+      a: 'Qwen Image Edit is an online AI photo editor powered by Qwen-Image-2.1 multimodal models. Instead of regenerating an entire image, it maps your natural language prompt to targeted regions so you can swap outfits, edit text, or change backgrounds without manual masks in ~8–15 seconds.',
     },
     {
-      q: 'Can I use Qwen Image Editor for AI clothes changing and virtual try-on?',
-      a: 'Yes. Qwen Image Editor excels at virtual apparel try-on, dress swapping, and ecommerce fashion modeling. By leveraging deep visual grounding, it recognizes body silhouettes and replaces tops, suits, evening dresses, or casual streetwear while helping preserve the model’s face, hairstyle, skin tone, and natural posture. Processing time varies with image resolution and queue load, typically completing in ~8–15s on standard queue (or faster on priority queues).',
+      q: 'Can I use Qwen Image Edit for AI clothes changing and virtual try-on?',
+      a: 'Yes. You can swap dresses, suits, or streetwear from a plain text prompt while keeping the subject’s face, hairstyle, and pose intact. Most virtual try-on edits finish in ~8–15 seconds in the browser.',
     },
     {
-      q: 'How to edit or inpaint photos using text prompts?',
-      a: 'You can edit and inpaint any photo through a three-step conversational workflow directly in your web browser. First, upload a source JPG, PNG, or WebP photo up to 20MB. Second, enter natural language instructions specifying your target change, such as modifying garments or replacing backgrounds. Third, click generate to trigger neural inference. Processing typically completes in ~8–15s depending on model complexity, image resolution, and queue demand, with outputs downloadable in high resolution.',
+      q: 'How do I perform AI inpainting without masks?',
+      a: 'Upload a JPG, PNG, or WebP photo up to 20MB, describe what to change (for example, "change jacket to black leather" or "replace background with a sunny cafe"), and click Apply Edit. No brush masking or local GPU is required.',
     },
     {
-      q: 'How does Qwen Image Editor compare to Midjourney and Flux?',
-      a: 'Qwen Image Editor outperforms Midjourney and Flux in targeted conversational inpainting, native bilingual typography, and per-image operational cost. While Midjourney requires a $10/month Discord subscription and Flux.1 Dev needs 24GB VRAM with external ControlNets, Qwen provides a free tier alongside a $4.99 starter pack. Midjourney often limits localized edits to manual brush regions, whereas Qwen provides native maskless inpainting, rendering crisp English and Chinese text up to 2048×2048 resolution with zero subscription lock-in.',
+      q: 'How does Qwen Image Edit compare to Midjourney and Flux?',
+      a: 'Unlike Midjourney ($10/mo, Discord brush masking) or Flux.1 Dev (24GB VRAM local setup), Qwen Image Edit runs in any browser with maskless conversational editing, native English and Chinese typography, a daily quota, and a $4.99 non-expiring starter pack.',
     },
     {
-      q: 'Are the AI-generated images commercial-use friendly and private?',
-      a: 'Yes, images generated and edited on Qwen Image Editor carry commercial usage permissions in accordance with our Terms of Service and upstream Alibaba Cloud foundation model commercial licensing terms. Users retain exploitation rights to use visual outputs across commercial campaigns, client projects, and marketing collateral without royalty obligations. Image uploads and generated outputs are transmitted via 256-bit SSL encryption. Paid subscribers can toggle private mode to ensure inputs and outputs remain completely confidential.',
+      q: 'Can Qwen Image Edit change or fix text inside an image?',
+      a: 'Yes. Enclose the target text in quotes (such as "change sign text to \'OPEN 24H\'") to edit text in an image on posters, packaging, or street signs with matched lighting and perspective.',
     },
     {
-      q: 'Which model checkpoints and APIs are supported?',
-      a: 'The online editor executes managed production APIs for Qwen-Image-2.1 (including Qwen-Image-2.1 Image-to-Image for instruction-based inpainting and Qwen-Image-2.1 Text-to-Image 1K/2K for text-to-image synthesis). While open-source research checkpoints from the Qwen-Image family are available on Hugging Face and ModelScope for self-hosted ComfyUI rigs, this website provides a managed serverless cloud environment with no local GPU setup required.',
+      q: 'Are edited images private and cleared for commercial use?',
+      a: 'Uploaded photos and outputs are private by default and never used to train AI models. Paid credits and plans include commercial usage permissions subject to our Terms of Service.',
     },
     {
-      q: 'Can I try this online editor for free without ComfyUI or a high-end GPU?',
-      a: 'Yes. Every user receives a daily trial quota upon signing in to test image editing and text-to-image directly in their browser—no 24GB VRAM GPU or ComfyUI setup required. For larger production batches and zero-wait GPU queues, non-expiring credit packs start at $4.99 for 100 credits ($0.05 per edit).',
-    },
-    {
-      q: 'How does Qwen Image Edit help maintain face and character consistency?',
-      a: 'Qwen Image Edit pairs deep multimodal visual tokens with spatial cross-attention layers. This architecture is designed to preserve primary facial landmark points, gaze orientation, and skin texture while applying modifications strictly to requested regions such as clothing, hairstyle, or background.',
-    },
-    {
-      q: 'Is Qwen Image Edit censored, and what are the content policies?',
-      a: 'Qwen Image Edit incorporates safety filters designed to block harmful, hateful, and illegal material while providing creative freedom for portrait editing, design mockups, art direction, and digital marketing. Safe artistic expressions, photorealistic portraits, and creative styling are fully supported.',
-    },
-    {
-      q: 'Can Qwen Image render clean English and bilingual text inside images?',
-      a: 'Yes. Thanks to its multimodal vocabulary tokenizer, Qwen significantly improves typography rendering across English words, brand typography, and Chinese characters on street signage, packaging, and posters, helping reduce the distorted pseudo-glyphs typical of older diffusion engines.',
-    },
-    {
-      q: 'What resolutions and export formats are supported for download?',
-      a: 'Users can preview in real-time in the browser and export full-resolution images in PNG or optimized WebP format with sharp edge fidelity and clean details.',
+      q: 'Can I use this online editor without ComfyUI or a local GPU?',
+      a: 'Yes. Everything runs on managed cloud GPUs directly in your browser. Sign in to activate your daily trial credit, or get 100 non-expiring credits for $4.99.',
     },
   ];
 
@@ -788,23 +772,19 @@ export default function PageComponent({
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://qwenimage-editor.com/#organization',
+        '@id': 'https://www.qwenimage-editor.com/#organization',
         name: 'Qwen Image Editor',
-        url: 'https://qwenimage-editor.com',
-        logo: 'https://qwenimage-editor.com/appicon.svg',
-        sameAs: [
-          'https://github.com/QwenLM/Qwen-Image',
-          'https://huggingface.co/Qwen'
-        ],
+        url: 'https://www.qwenimage-editor.com',
+        logo: 'https://www.qwenimage-editor.com/appicon.svg',
         description: 'Online AI vision & generative image editing platform built on Qwen visual foundation models.'
       },
       {
         '@type': ['WebApplication', 'SoftwareApplication'],
-        '@id': 'https://qwenimage-editor.com/#software',
+        '@id': 'https://www.qwenimage-editor.com/#software',
         name: 'Qwen Image Editor',
-        alternateName: 'Qwen-Image-Edit Online',
-        url: 'https://qwenimage-editor.com',
-        image: 'https://qwenimage-editor.com/images/og-image.jpg',
+        alternateName: 'Qwen Image Edit Online',
+        url: 'https://www.qwenimage-editor.com',
+        image: 'https://www.qwenimage-editor.com/images/og-image.jpg',
         applicationCategory: 'DesignApplication',
         applicationSubCategory: 'MultimediaApplication, AI Image Inpainting & Generation Software',
         operatingSystem: 'Web Browser (Chrome, Safari, Firefox, Edge, iOS, Android)',
@@ -820,23 +800,15 @@ export default function PageComponent({
           url: 'https://github.com/QwenLM/Qwen-Image',
         },
         description:
-          'Professional online AI image editing tool powered by Alibaba Cloud Bailian and Qwen-Image 2.1 models. Features conversational inpainting, background removal, bilingual typography rendering, and high-fidelity text-to-image synthesis directly in browser without ComfyUI.',
+          'Online AI photo editor powered by Alibaba Cloud Bailian and Qwen-Image 2.1 models. Features maskless inpainting, background replacement, text editing, and text-to-image synthesis in browser without ComfyUI.',
         featureList: [
-          'AI Fashion Virtual Try-On: Swap clothing, dresses, and suits while preserving face identity and body proportions',
-          'AI Inpainting: Conversational instruction-guided photo modifications without manual brush masking',
-          'Background Removal & Replacement: Subject isolation, cyberpunk relighting, and studio backdrop swap',
-          'Bilingual Typography Rendering: Crisp English and Chinese typography embedded in images without distorted pseudo-glyphs',
+          'AI Fashion Virtual Try-On: Swap clothing, dresses, and suits while preserving face identity and posture',
+          'AI Inpainting Without Masks: Conversational instruction-guided photo modifications',
+          'Background Removal & Replacement: Subject isolation, relighting, and studio backdrop swap',
+          'Bilingual Typography Editing: Edit English and Chinese text in images with matched lighting',
           'Ecommerce Product Photo Enhancer: Studio lighting, podium placement, and commercial asset rendering',
           'Text to Image: High-fidelity generation across 1:1, 16:9, 9:16, 3:4, and 4:3 aspect ratios',
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          bestRating: '5.0',
-          worstRating: '1.0',
-          ratingCount: '1280',
-          reviewCount: '1280',
-        },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Qwen Image Editor Pricing Plans',
@@ -938,8 +910,8 @@ export default function PageComponent({
       <HeadInfo
         locale={locale}
         page=""
-        title={indexText?.title || "Qwen Image Editor — AI Photo Editor & Conversational Inpainting"}
-        description={indexText?.description || "High-precision AI photo editor powered by Qwen-Image 2.1 foundation models. Inpaint, change clothing, swap backgrounds, and modify text without ComfyUI."}
+        title={indexText?.title || "Qwen Image Edit: AI Photo Editor & Conversational Inpainting"}
+        description={indexText?.description || "Edit photos, swap outfits, inpaint objects, and retain character consistency with Qwen Image Edit 2.1. Fast in-browser workflow with zero local GPU setup."}
         image="/images/og-image.jpg"
         schemaData={schemaData}
       />
@@ -966,9 +938,9 @@ export default function PageComponent({
                       </span>
                       <span className="text-xs text-slate-400 font-mono">Qwen Image 2.1 Online</span>
                     </div>
-                    <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                    <div className="text-base sm:text-lg font-bold text-white tracking-tight">
                       Welcome ChatGPT Explorer! Your AI Photo Canvas is Ready
-                    </h2>
+                    </div>
                     <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
                       Alibaba Qwen&apos;s multimodal conversational model is online. Inpaint clothing, modify portraits, or swap backgrounds with natural language. <strong className="text-emerald-300">1 Free instant trial ready — zero sign-in required!</strong>
                     </p>
@@ -1100,9 +1072,9 @@ export default function PageComponent({
                 </div>
               </div>
 
-              {/* Main H1 - ChatGPT Recommended Focus */}
+              {/* Main H1 - Aligned with Title root "Qwen Image Edit" */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Qwen Image Editor Online
+                Qwen Image Edit — Edit Photos With Natural Language
               </h1>
 
               {/* Core Value Proposition - Clean & Direct */}
@@ -1354,6 +1326,128 @@ export default function PageComponent({
                     </button>
                   </div>
                 )}
+              </div>
+
+              {/* 4 Core Intent Quick-Preset Capsules (Zero-Friction PLG Above-the-fold) */}
+              <div className="mb-6 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-950/90 border border-slate-800 shadow-xl shadow-cyan-950/20">
+                <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                      <SparklesIcon className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <span className="text-xs font-bold text-white uppercase tracking-wider block">
+                        {locale?.startsWith('zh') ? '4 大核心高频场景 · 一键载入即测' : '4 Core Creative Presets · 1-Click Instant Playground'}
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        {locale?.startsWith('zh') ? '无需本地找图，点击任意场景立即载入样图与 Prompt' : 'Zero upload required. Hit any capsule to load sample photo & prompt.'}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 shrink-0">
+                    ⚡ {locale?.startsWith('zh') ? '10秒直出效果' : '10s Quick Test'}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                  {[
+                    {
+                      id: 'capsule_fashion',
+                      icon: '👗',
+                      title: locale?.startsWith('zh') ? 'AI 试衣与换装' : 'AI Fashion Try-On',
+                      subtitle: locale?.startsWith('zh') ? '丝绸晚礼服置换' : 'Emerald Gala Dress',
+                      before: '/images/showcase_dress_before.webp',
+                      after: '/images/showcase_dress_after.webp',
+                      prompt: 'Swap clothes to elegant emerald green silk gala evening dress, high slit',
+                      tag: '👗 AI Fashion Try-On',
+                    },
+                    {
+                      id: 'capsule_portrait',
+                      icon: '✨',
+                      title: locale?.startsWith('zh') ? '高端人像精修' : 'Bespoke Tuxedo',
+                      subtitle: locale?.startsWith('zh') ? '黑丝绒西装置换' : 'Velvet Peak Lapels',
+                      before: '/images/showcase_man_suit_before.webp',
+                      after: '/images/showcase_man_suit_after.webp',
+                      prompt: 'Change outfit to a sharp bespoke black velvet tuxedo with satin peak lapels, crisp white dress shirt and black bowtie, preserve face structure, hair and studio lighting',
+                      tag: '🤵 Bespoke Tuxedo',
+                    },
+                    {
+                      id: 'capsule_typo',
+                      icon: '🔤',
+                      title: locale?.startsWith('zh') ? '文字排印修改' : 'Text Inpainting',
+                      subtitle: locale?.startsWith('zh') ? '海报标题无痕替换' : 'Crisp Dual-Language Typo',
+                      before: '/images/showcase_typography_before.webp',
+                      after: '/images/showcase_typography_after.webp',
+                      prompt: 'Inpaint magazine cover title to "QWEN IMAGE 2026", replace subtitle with "NEXT GEN EDITING", perfectly crisp typography, high legibility, clean layout',
+                      tag: '🔤 Clean Typography',
+                    },
+                    {
+                      id: 'capsule_background',
+                      icon: '🏞️',
+                      title: locale?.startsWith('zh') ? '场景背景置换' : 'Background Swap',
+                      subtitle: locale?.startsWith('zh') ? '赛博东京霓虹夜景' : 'Cyberpunk Tokyo Scene',
+                      before: '/images/showcase_cafe_before.webp',
+                      after: '/images/showcase_cyberpunk_after.webp',
+                      prompt: 'Change background to a neon-lit cyberpunk Tokyo street at night, swap jacket to a futuristic holographic iridescent leather biker jacket with neon reflections, maintain face and smile identity',
+                      tag: '🛍️ Background & Scene Swap',
+                    },
+                  ].map((capsule) => {
+                    const isCurrentActive = sourceImage === capsule.before;
+                    return (
+                      <button
+                        key={capsule.id}
+                        type="button"
+                        onClick={() => {
+                          setSourceImage(capsule.before);
+                          setCurrentResultImage(capsule.after);
+                          setTextStr(capsule.prompt);
+                          setActiveTab('edit');
+                          setDemoActiveNotice(capsule.tag);
+                          scrollToSubmitAndHighlight();
+                        }}
+                        className={`group/capsule relative p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                          isCurrentActive
+                            ? 'border-cyan-400 bg-cyan-950/40 ring-2 ring-cyan-400/50 shadow-lg shadow-cyan-950/40'
+                            : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-900/60'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-1.5 mb-2">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="text-base shrink-0">{capsule.icon}</span>
+                            <div className="min-w-0">
+                              <span className="text-xs font-bold text-white block truncate">
+                                {capsule.title}
+                              </span>
+                              <span className="text-[10px] text-slate-400 block truncate">
+                                {capsule.subtitle}
+                              </span>
+                            </div>
+                          </div>
+                          {isCurrentActive && (
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500 text-slate-950 shrink-0">
+                              Active
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-slate-800/80 mt-1">
+                          <img
+                            src={capsule.before}
+                            alt={capsule.title}
+                            className="w-full h-full object-cover group-hover/capsule:scale-105 transition-transform duration-200"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-1.5">
+                            <span className="text-[9px] font-semibold text-cyan-300 group-hover/capsule:underline flex items-center gap-1">
+                              <span>⚡ {locale?.startsWith('zh') ? '点击体验' : 'Try Demo'}</span>
+                              <span>→</span>
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Editor Grid: Left Controls, Right Preview */}
@@ -2275,13 +2369,13 @@ export default function PageComponent({
                           <SparklesIcon className="w-8 h-8 text-indigo-400 absolute animate-pulse" />
                         </div>
 
-                        <h4 className="text-base font-bold text-white mb-1.5 flex items-center gap-2">
+                        <div className="text-base font-bold text-white mb-1.5 flex items-center gap-2">
                           <span>Synthesizing AI Image...</span>
                           <span className="flex h-2 w-2 relative">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
                           </span>
-                        </h4>
+                        </div>
                         <p className="text-xs text-slate-400 max-w-sm mb-4">
                           Running Qwen & Wanx 2.1 neural diffusion. Texture rendering and upscale will automatically display here.
                         </p>
@@ -2571,12 +2665,12 @@ export default function PageComponent({
                           <SparklesIcon className="w-4 h-4" />
                         </span>
                         <div>
-                          <h4 className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                          <div className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-2">
                             <span>Unlock 4K Lossless &amp; Batch AI Fashion Swap</span>
                             <span className="px-1.5 py-0.2 rounded-md bg-amber-500/20 border border-amber-500/40 text-[10px] font-bold text-amber-300">
                               PRO
                             </span>
-                          </h4>
+                          </div>
                           <p className="text-[11px] text-slate-400">
                             Zero queue priority GPU inference · Commercial rights
                           </p>
@@ -2665,6 +2759,131 @@ export default function PageComponent({
                   </div>
                 </div>
               </div>
+
+              {/* Related Tools & Example Templates below Tool Result Area */}
+              <div className="mt-6 pt-5 border-t border-slate-800/80 space-y-4">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                      Example Templates:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleLoadShowcase(
+                          '/images/showcase_text_before.jpg',
+                          "Inpaint poster headline to crisp typography 'AUTUMN ICED COFFEE', fix typos, update bottom promo to 'SPECIAL OFFERS 2026 FRESH BREWED DAILY', preserve illustration layout and color style",
+                          '/images/showcase_text_after.jpg'
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      🔤 Edit Text in Image
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleLoadShowcase(
+                          '/images/showcase_cafe_before.jpg',
+                          'Remove background clutter and replace with a neon-lit cyberpunk street at night, preserve subject face and lighting',
+                          '/images/showcase_cyberpunk_after.jpg'
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      🖼️ Background Replace
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleLoadShowcase(
+                          '/images/showcase_product_before.jpg',
+                          'Place the perfume bottle on a circular white marble pedestal with soft morning sunlight shadows',
+                          '/images/showcase_product_after.jpg'
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      🛍️ Product Studio Shot
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleLoadShowcase(
+                          '/images/showcase_dress_before.jpg',
+                          'Swap outfit to an elegant emerald green silk evening dress with natural fabric drape, preserve subject features',
+                          '/images/showcase_dress_after.jpg'
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-lg border border-pink-500/30 bg-pink-500/10 hover:bg-pink-500/20 text-pink-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      👗 Outfit Swap
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <Link
+                    href={getLinkHref(locale, 'edit-text-in-image')}
+                    className="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-cyan-500/50 hover:bg-slate-900/90 p-3.5 transition-all group flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
+                        Edit Text in Image
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Replace text with matching font
+                      </div>
+                    </div>
+                    <span className="text-cyan-400 text-xs font-semibold shrink-0">→</span>
+                  </Link>
+
+                  <Link
+                    href={getLinkHref(locale, 'background-remover')}
+                    className="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/50 hover:bg-slate-900/90 p-3.5 transition-all group flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
+                        Background Remover
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Cutouts &amp; transparent PNG
+                      </div>
+                    </div>
+                    <span className="text-indigo-400 text-xs font-semibold shrink-0">→</span>
+                  </Link>
+
+                  <Link
+                    href={getLinkHref(locale, 'product-photo-editor')}
+                    className="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-emerald-500/50 hover:bg-slate-900/90 p-3.5 transition-all group flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
+                        Product Photo Editor
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Studio backgrounds &amp; shadows
+                      </div>
+                    </div>
+                    <span className="text-emerald-400 text-xs font-semibold shrink-0">→</span>
+                  </Link>
+
+                  <Link
+                    href={getLinkHref(locale, 'generator')}
+                    className="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-purple-500/50 hover:bg-slate-900/90 p-3.5 transition-all group flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
+                        AI Image Generator
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Create new visuals from text
+                      </div>
+                    </div>
+                    <span className="text-purple-400 text-xs font-semibold shrink-0">→</span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -2720,7 +2939,7 @@ export default function PageComponent({
                         Casual White Tee ➔ Emerald Silk Evening Gown
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        Precision AI clothing replacement with realistic fabric drape and satin sheen, designed to preserve subject identity, posture, and lighting coherence.
+                        Clothing swap with realistic satin drape while preserving face identity and posture.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-pink-400 font-medium group-hover:underline flex items-center gap-1">
@@ -2824,7 +3043,7 @@ export default function PageComponent({
                         Messy Hallway Hoodie ➔ Navy Blazer &amp; Executive Office
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        One prompt achieves &quot;swap hoodie to tailored navy blazer, change background to sunlit office, make lighting natural&quot;, removing clutter while locking face identity.
+                        Swap outfit and replace cluttered background with natural office daylight.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-blue-400 font-medium group-hover:underline flex items-center gap-1">
@@ -2928,7 +3147,7 @@ export default function PageComponent({
                         Raw Smartphone Snapshot ➔ 4K Marble Studio Hero Shot
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        Turn ordinary tabletop product snapshots into high-converting commercial hero shots on Italian white marble with organic botanical shadows.
+                        Turn raw tabletop photos into commercial product shots on white marble.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-emerald-400 font-medium group-hover:underline flex items-center gap-1">
@@ -3032,7 +3251,7 @@ export default function PageComponent({
                         Fix Typo &amp; Outdated Copy ➔ Clean Editorial Typography
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        Correct spelling mistakes (SUMMR ➔ AUTUMN, SPECAIL ➔ SPECIAL) and update promotional copy while seamlessly preserving the original illustration and design layout.
+                        Fix spelling typos and update poster text while keeping original illustration style.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-cyan-400 font-medium group-hover:underline flex items-center gap-1">
@@ -3136,7 +3355,7 @@ export default function PageComponent({
                         Isolated Product on Floor ➔ Sunlit Nordic Cafe Table
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        Designed to preserve item geometry, vintage leather patina, stitching, and brass buckles while naturally adapting the environment to a sunlit Scandinavian cafe.
+                        Preserve product geometry and stitching while relocating to a sunlit cafe scene.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-amber-400 font-medium group-hover:underline flex items-center gap-1">
@@ -3240,7 +3459,7 @@ export default function PageComponent({
                         Real Life Portrait ➔ Makoto Shinkai Anime Illustration
                       </h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        One-click transform everyday candid photos into breathtaking Japanese anime art, preserving coffee pose, facial smile, and olive green sweater with luminous cinematic lighting.
+                        Convert candid portraits into anime style while keeping pose and outfit details.
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-purple-400 font-medium group-hover:underline flex items-center gap-1">
@@ -3327,7 +3546,7 @@ export default function PageComponent({
             <div className="text-center max-w-2xl mx-auto mb-10">
               <h2 className="text-2xl font-bold text-white tracking-tight">Explore Qwen Image Tools</h2>
               <p className="text-sm text-slate-400 mt-2">
-                Discover specialized generators, guides, and comprehensive model benchmarks.
+                Specialized AI editing tools and model comparisons.
               </p>
             </div>
 
@@ -3340,10 +3559,10 @@ export default function PageComponent({
                   <SparklesIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors">
-                  Qwen Image Generator
+                  AI Image Generator
                 </h3>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Generate photorealistic visuals, digital illustrations, and scenes from scratch with AI.
+                  Create high-resolution photos, illustrations, and scenes from text prompts.
                 </p>
                 <span className="mt-4 inline-flex items-center text-xs font-semibold text-indigo-400">
                   Try Generator →
@@ -3351,35 +3570,35 @@ export default function PageComponent({
               </Link>
 
               <Link
-                href={getLinkHref(locale, 'prompt')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-indigo-500/50 hover:bg-slate-900/80 transition-all group"
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-purple-500/50 hover:bg-slate-900/80 transition-all group"
               >
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <BoltIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-purple-400 transition-colors">
-                  Prompt Guide & Library
+                  Edit Text in Image
                 </h3>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Browse over 30 proven prompt formulas, typography recipes, and character consistency tips.
+                  Change wording on signs, posters, and labels while keeping font style and lighting.
                 </p>
                 <span className="mt-4 inline-flex items-center text-xs font-semibold text-purple-400">
-                  Read Formulas →
+                  Edit Text Online →
                 </span>
               </Link>
 
               <Link
                 href={getLinkHref(locale, 'vs-midjourney')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-indigo-500/50 hover:bg-slate-900/80 transition-all group"
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-pink-500/50 hover:bg-slate-900/80 transition-all group"
               >
                 <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <ArrowsRightLeftIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-pink-400 transition-colors">
-                  vs Midjourney Comparison
+                  Qwen Image Edit vs Midjourney
                 </h3>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Detailed benchmark comparing prompt understanding, typography spelling, and inpainting.
+                  Compare maskless inpainting, bilingual typography, and pricing.
                 </p>
                 <span className="mt-4 inline-flex items-center text-xs font-semibold text-pink-400">
                   Compare Models →
@@ -3388,16 +3607,16 @@ export default function PageComponent({
 
               <Link
                 href={getLinkHref(locale, 'vs-flux')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-indigo-500/50 hover:bg-slate-900/80 transition-all group"
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-cyan-500/50 hover:bg-slate-900/80 transition-all group"
               >
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <CpuChipIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
-                  vs Flux Benchmark
+                  Qwen Image Edit vs Flux
                 </h3>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  In-depth analysis of image detail, VRAM requirements, and instruction adherence.
+                  Compare cloud speed, VRAM requirements, and editing precision.
                 </p>
                 <span className="mt-4 inline-flex items-center text-xs font-semibold text-cyan-400">
                   Read Analysis →
@@ -3408,406 +3627,152 @@ export default function PageComponent({
         </section>
 
         {/* How to Use Section (3 Steps) */}
-        <section className="py-16 lg:py-24 border-t border-slate-900">
+        <section className="py-14 lg:py-20 border-t border-slate-900">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl font-extrabold text-white tracking-tight">How to Use the Online AI Editor</h2>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-3xl font-extrabold text-white tracking-tight">
+                AI Inpainting Without Masks: How to Edit Photos in 3 Steps
+              </h2>
               <p className="text-sm sm:text-base text-slate-400 mt-3">
-                Edit and transform any visual in 3 intuitive steps without complex Photoshop layers.
+                Edit any image with natural language in 3 steps—no brush masking or Photoshop layers.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 relative">
-                <div className="text-3xl font-black text-indigo-500/30 mb-2">01</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+                <div className="text-2xl font-black text-indigo-400/60 mb-2">01</div>
                 <h3 className="text-lg font-bold text-white mb-2">Upload or Select Image</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Drag and drop your photo, artwork, or product shot into the editor. You can also pick from ready-made presets to experiment instantly.
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Drop a JPG, PNG, or WebP photo up to 20MB, or click an example template to test instantly.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 relative">
-                <div className="text-3xl font-black text-purple-500/30 mb-2">02</div>
-                <h3 className="text-lg font-bold text-white mb-2">Enter Natural Language Edit Prompt</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Describe what you want to change in simple English or Chinese: replace backgrounds, alter apparel, tweak lighting, or inpaint specific elements.
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+                <div className="text-2xl font-black text-purple-400/60 mb-2">02</div>
+                <h3 className="text-lg font-bold text-white mb-2">Describe Your Edit</h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Type plain English or Chinese instructions to swap clothes, change backgrounds, or edit text.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 relative">
-                <div className="text-3xl font-black text-pink-500/30 mb-2">03</div>
-                <h3 className="text-lg font-bold text-white mb-2">Preview, Compare & Download HD</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  Inspect the Before-and-After results with the side-by-side viewer. Refine prompts with 1-click iterations and download high-resolution PNGs.
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+                <div className="text-2xl font-black text-pink-400/60 mb-2">03</div>
+                <h3 className="text-lg font-bold text-white mb-2">Compare &amp; Download HD</h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Review side-by-side before/after results, iterate in one click, and export in PNG or WebP.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
-        <section className="py-16 lg:py-24 border-t border-slate-900 bg-slate-950/40">
+        {/* Core Capabilities Section */}
+        <section className="py-14 lg:py-20 border-t border-slate-900 bg-slate-950/40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl font-extrabold text-white tracking-tight">Key Features of Qwen Image Editor</h2>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="text-3xl font-extrabold text-white tracking-tight">
+                Remove and Replace Background, Outfits &amp; Objects
+              </h2>
               <p className="text-sm sm:text-base text-slate-400 mt-3">
-                Why creators, visual artists, and marketers choose this platform for next-generation visual manipulation.
+                Powered by Qwen-Image-2.1 managed cloud APIs for fast, maskless editing.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-3">
-                <AdjustmentsHorizontalIcon className="w-8 h-8 text-indigo-400" />
-                <h3 className="text-base font-bold text-white">Instruction Inpainting</h3>
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-2.5">
+                <AdjustmentsHorizontalIcon className="w-7 h-7 text-indigo-400" />
+                <h3 className="text-base font-bold text-white">Maskless Inpainting</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Describe localized modifications with plain text prompts. The model automatically segments edit masks and harmonizes lighting, shadows, and edge grain.
+                  Describe the change in plain text while the model isolates targets and matches lighting and shadows.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-3">
-                <SparklesIcon className="w-8 h-8 text-purple-400" />
-                <h3 className="text-base font-bold text-white">Crisp Text & Typography</h3>
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-2.5">
+                <SparklesIcon className="w-7 h-7 text-purple-400" />
+                <h3 className="text-base font-bold text-white">Background Replacement</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Render photorealistic English and Chinese typography on street banners, apparel, packaging, and digital advertisements with enhanced character fidelity and minimized glyph distortion.
+                  Swap cluttered backdrops for studio lighting, cityscapes, or clean{' '}
+                  <Link href={getLinkHref(locale, 'background-remover')} className="text-indigo-400 underline">
+                    transparent PNG cutouts
+                  </Link>
+                  .
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-3">
-                <ShieldCheckIcon className="w-8 h-8 text-pink-400" />
-                <h3 className="text-base font-bold text-white">Character & Face Consistency</h3>
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-2.5">
+                <ShieldCheckIcon className="w-7 h-7 text-pink-400" />
+                <h3 className="text-base font-bold text-white">Face &amp; Identity Consistency</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Designed to help preserve facial features, posture, and core character identity across sequential background changes, wardrobe replacements, and style shifts.
+                  Designed to preserve facial features, gaze, and posture across outfit swaps and scene relighting.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-3">
-                <BoltIcon className="w-8 h-8 text-cyan-400" />
-                <h3 className="text-base font-bold text-white">Cloud GPU Acceleration</h3>
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 space-y-2.5">
+                <BoltIcon className="w-7 h-7 text-cyan-400" />
+                <h3 className="text-base font-bold text-white">Zero GPU Cloud Studio</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Powered by high-throughput enterprise GPU clusters with FlashAttention, delivering fast rendering turnaround without consuming local computer memory.
+                  Run Qwen-Image-2.1 (1K &amp; 2K) directly in your browser without 24GB VRAM or ComfyUI setup.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Checkpoints & Architecture Section (2511 vs 2512 vs 2509) */}
-        <section className="py-16 lg:py-24 border-t border-slate-900">
+        {/* Prompting Recipes Section */}
+        <section className="py-14 lg:py-20 border-t border-slate-900">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-                Models &amp; Technology
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-4">
-                Supported Foundation Models &amp; APIs
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <h2 className="text-3xl font-extrabold text-white tracking-tight">
+                How to Edit Text in an Image &amp; Keep Face Consistency
               </h2>
               <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
-                This editor uses the image models listed below for editing and generation. Model availability may vary by feature. Qwen-Image checkpoints referenced in our guides are used for comparison and workflow research; they are not necessarily the model serving every request.
+                Proven prompt recipes for typography fixes, relighting, and portrait preservation.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="rounded-2xl border border-indigo-500/30 bg-gradient-to-b from-indigo-950/30 to-slate-900/60 p-7 relative flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono">
-                      Qwen-Image-2.1 (Image-to-Image)
-                    </span>
-                    <span className="text-[11px] text-emerald-400 font-medium">Inpaint &amp; Edit API</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Qwen-Image-2.1 Inpaint &amp; Edit</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                    Our image editing and inpainting pipeline is powered by Alibaba&apos;s Qwen-Image-2.1 architecture (available in 1K and 2K resolutions). Specializes in conversational instruction edits, subject retention, background swaps, and material transformations.
-                  </p>
-                  <ul className="space-y-2 text-xs text-slate-300">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-indigo-400 shrink-0" />
-                      <span>Mode: <code>image-to-image</code> instruction inpainting</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-indigo-400 shrink-0" />
-                      <span>Helps preserve facial features &amp; posture</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-indigo-400 shrink-0" />
-                      <span>Resolution support up to 2048×2048 (2K)</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-b from-purple-950/30 to-slate-900/60 p-7 relative flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">
-                      Qwen-Image-2.1 (Text-to-Image)
-                    </span>
-                    <span className="text-[11px] text-purple-400 font-medium">Text-to-Image API</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Qwen-Image-2.1 Generation</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                    Text-to-image generation is powered by Qwen-Image-2.1 (1K standard for 1 Credit, and 2K high-fidelity for 2 Credits) for high-density textures and crisp bilingual typography.
-                  </p>
-                  <ul className="space-y-2 text-xs text-slate-300">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-purple-400 shrink-0" />
-                      <span>Bilingual English &amp; Chinese typography</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-purple-400 shrink-0" />
-                      <span>Multiple aspect ratios (1:1, 16:9, 9:16, 4:3, 3:4)</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-purple-400 shrink-0" />
-                      <span>1K standard and 2K ultra-sharp resolutions</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-cyan-500/30 bg-gradient-to-b from-cyan-950/30 to-slate-900/60 p-7 relative flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">
-                      Qwen-Image Research Hub
-                    </span>
-                    <span className="text-[11px] text-cyan-400 font-medium">Open Weights &amp; ComfyUI</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Research &amp; Comparative Benchmarks</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                    Open-source checkpoints from the Qwen-Image family referenced in our guides and benchmarks are used for comparative research and community ComfyUI workflows. This website provides managed cloud API access without requiring local GPU installations.
-                  </p>
-                  <ul className="space-y-2 text-xs text-slate-300">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-cyan-400 shrink-0" />
-                      <span>Zero local Python, CUDA, or ComfyUI dependencies</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-cyan-400 shrink-0" />
-                      <span>Cloud GPU clustering with automatic failover</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon className="w-4 h-4 text-cyan-400 shrink-0" />
-                      <span>Compatible with prompt recipes across community nodes</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Online Web Editor vs ComfyUI Workflow Comparison */}
-        <section className="py-16 lg:py-24 border-t border-slate-900 bg-slate-950/50">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-pink-400 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20">
-                Workflow Comparison
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-4">
-                Online Web Studio vs Local ComfyUI Workflow
-              </h2>
-              <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
-                Many creators search for Qwen Image Edit ComfyUI workflows, GGUF quants, or HuggingFace nodes. Here is why using our cloud workspace saves hours of troubleshooting and expensive hardware costs.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              {/* Local ComfyUI Card */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/30 p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-sm">
-                    DIY
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-200">Local ComfyUI / GGUF Workflow</h3>
-                    <p className="text-xs text-slate-500">Self-hosted local installation</p>
-                  </div>
-                </div>
-
-                <ul className="space-y-4 text-xs sm:text-sm text-slate-400">
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-400 font-bold">✕</span>
-                    <span><strong>Massive Hardware Requirement:</strong> Needs high-end GPUs with 16GB–24GB VRAM (e.g. RTX 4090) to prevent CUDA Out Of Memory (OOM) crashes.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-400 font-bold">✕</span>
-                    <span><strong>Complex Setup:</strong> Requires Python virtual environments, PyTorch matching, custom nodes, git submodules, and constant dependency updates.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-400 font-bold">✕</span>
-                    <span><strong>No Mobile Access:</strong> Tied strictly to your local desktop machine; impossible to use on iPads, phones, or thin laptops.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-red-400 font-bold">✕</span>
-                    <span><strong>Large Download Footprint:</strong> 20GB+ checkpoint files consume huge storage and bandwidth.</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Online Web Editor Card */}
-              <div className="rounded-2xl border border-indigo-500/50 bg-gradient-to-b from-indigo-950/20 to-slate-900/70 p-8 shadow-xl shadow-indigo-500/10">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-bold text-sm">
-                    WEB
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">Online Cloud Studio</h3>
-                    <p className="text-xs text-indigo-300">Instant in-browser experience</p>
-                  </div>
-                </div>
-
-                <ul className="space-y-4 text-xs sm:text-sm text-slate-300">
-                  <li className="flex items-start gap-3">
-                    <span className="text-emerald-400 font-bold">✓</span>
-                    <span><strong>Zero Hardware Barrier:</strong> Runs seamlessly on any computer, Chromebook, iPad, or smartphone without local GPU consumption.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-emerald-400 font-bold">✓</span>
-                    <span><strong>Instant Start with 0 Setup:</strong> No drivers, no nodes, no terminal scripts. Upload photo, type prompt, and get results in seconds.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-emerald-400 font-bold">✓</span>
-                    <span><strong>Official Foundation Models:</strong> Cloud integration with Alibaba&apos;s Qwen-Image-2.1 endpoints (image-to-image and text-to-image) with stable GPU cluster availability.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-emerald-400 font-bold">✓</span>
-                    <span><strong>Integrated Comparison & Storage:</strong> Built-in Side-by-Side before/after comparison tool, community showcase, and HD cloud history.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Solving Common Pain Points Section (Face Consistency & Inpainting) */}
-        <section className="py-16 lg:py-24 border-t border-slate-900">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
-                Creative Solutions & Recipes
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-4">
-                Mastering AI Photo Editing & Character Consistency
-              </h2>
-              <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
-                Overcoming common challenges in text-driven image modification with proven prompt structures and intelligent inpainting.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 inline-block"></span>
-                  Fixing Face Drift & Inconsistency
-                </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-3">
+                <h3 className="text-base font-bold text-white">Edit Text in an Image</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  A frequent issue with image generators is facial distortion during edits (&quot;can&apos;t get faces correct&quot;). In our web workspace, avoid broad re-generation prompts. Instead, specify targeted alterations like:
-                </p>
-                <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 text-[11px] font-mono text-indigo-300">
-                  &quot;Keep face identity, facial features and gaze untouched; replace jacket with dark bomber jacket.&quot;
-                </div>
-                <p className="text-xs text-slate-500">
-                  The model cross-references original face landmarks and is designed to help preserve facial features.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>
-                  Atmospheric Relighting & Shadows
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  When changing daylight photos into sunset or neon cyberpunk scenes, legacy editors leave harsh edge artifacts. Qwen-Image-Edit calculates global illumination and accurately projects colored ambient bounce:
-                </p>
-                <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 text-[11px] font-mono text-purple-300">
-                  &quot;Change background to night neon Tokyo, cast subtle purple and blue rim light onto the subject&apos;s shoulders.&quot;
-                </div>
-                <p className="text-xs text-slate-500">
-                  Seamlessly integrates subject and background into a unified photographic composition.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-4">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-pink-400 inline-block"></span>
-                  Improved Graphic Text & Signage (Results May Vary)
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Need to replace text on packaging, posters, or t-shirts? Use explicit quotation marks to instruct the Qwen vision decoder to render exact typography:
+                  Put replacement words in quotation marks to update signs, labels, and posters cleanly:
                 </p>
                 <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 text-[11px] font-mono text-pink-300">
-                  &quot;Inpaint the coffee cup label to read &apos;QWEN BREW&apos; in clean minimalist serif font.&quot;
+                  &quot;Change coffee cup label to &apos;QWEN BREW&apos; in clean serif font.&quot;
                 </div>
-                <p className="text-xs text-slate-500">
-                  Designed to generate sharp lettering with reduced glyph distortion, though complex scripts and unusual fonts may vary.
+              </div>
+
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-3">
+                <h3 className="text-base font-bold text-white">Prevent Face Drift</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Specify what stays unchanged so facial landmarks remain locked during wardrobe edits:
                 </p>
+                <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 text-[11px] font-mono text-indigo-300">
+                  &quot;Keep face identity and gaze untouched; replace jacket with dark bomber jacket.&quot;
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-3">
+                <h3 className="text-base font-bold text-white">Match Scene Relighting</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Mention light direction and bounce color so subjects blend naturally into new backdrops:
+                </p>
+                <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 text-[11px] font-mono text-purple-300">
+                  &quot;Change background to neon Tokyo night, add subtle blue rim light on shoulders.&quot;
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3-Step How-To Workflow Section for GEO & How-To Intent */}
+        {/* Cross-Entity Comparison Matrix & Cloud vs Local Summary */}
         <section className="py-14 border-t border-slate-900 bg-slate-950/70">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                Step-by-Step Workflow
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-3">
-                How to Edit Photos in 3 Simple Steps
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-2">
-                Conversational instruction-driven photo editing without manual brush masking or ComfyUI installation.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-bold flex items-center justify-center text-sm border border-indigo-500/30">
-                  1
-                </div>
-                <h3 className="text-base font-bold text-white">Step 1: Upload Source Image</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Upload any portrait, product, or landscape image in JPG, PNG, or WebP format up to 20MB directly into the workspace canvas.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-sm border border-purple-500/30">
-                  2
-                </div>
-                <h3 className="text-base font-bold text-white">Step 2: Enter Natural Language Edit</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Type your prompt describing desired modifications (e.g. &quot;change jacket to black leather, add warm sunset glow&quot;) with zero manual masking.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 font-bold flex items-center justify-center text-sm border border-pink-500/30">
-                  3
-                </div>
-                <h3 className="text-base font-bold text-white">Step 3: Download in High Resolution</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Receive your neural inpainting results, which aim to maintain subject consistency, and download high-resolution PNG or WebP assets.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Cross-Entity Comparison Matrix for GEO Authority */}
-        <section className="py-14 border-t border-slate-900 bg-slate-950">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
-                Cross-Entity Benchmark
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-3">
-                Objective Model Comparison Matrix
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Qwen Image Edit vs Midjourney, Flux &amp; Local ComfyUI
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2">
-                Side-by-side technical evaluation against Midjourney v6.1 and Flux.1 Dev architectures.
+                Skip 20GB model downloads and 24GB VRAM setups—run managed cloud edits in seconds.
               </p>
             </div>
 
@@ -3816,30 +3781,30 @@ export default function PageComponent({
                 <table className="w-full text-left text-xs sm:text-sm text-slate-300">
                   <thead className="bg-slate-950/80 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
                     <tr>
-                      <th className="py-3.5 px-4 font-semibold">Evaluation Metric</th>
-                      <th className="py-3.5 px-4 font-bold text-indigo-400">Qwen Image Editor</th>
+                      <th className="py-3.5 px-4 font-semibold">Metric</th>
+                      <th className="py-3.5 px-4 font-bold text-indigo-400">Qwen Image Edit (Cloud)</th>
                       <th className="py-3.5 px-4 font-semibold text-slate-300">Midjourney v6.1</th>
-                      <th className="py-3.5 px-4 font-semibold text-slate-300">Flux.1 Dev</th>
+                      <th className="py-3.5 px-4 font-semibold text-slate-300">Flux.1 Dev (Local)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60 font-normal">
                     <tr>
-                      <td className="py-3.5 px-4 font-medium text-white">Inpainting Interaction</td>
-                      <td className="py-3.5 px-4 text-indigo-300 font-medium">Conversational prompt (Maskless)</td>
-                      <td className="py-3.5 px-4 text-slate-400">Discord Vary (Region) brush</td>
-                      <td className="py-3.5 px-4 text-slate-400">Separate Flux Fill pipeline</td>
+                      <td className="py-3.5 px-4 font-medium text-white">Inpainting</td>
+                      <td className="py-3.5 px-4 text-indigo-300 font-medium">Conversational (Maskless)</td>
+                      <td className="py-3.5 px-4 text-slate-400">Manual brush region</td>
+                      <td className="py-3.5 px-4 text-slate-400">Separate Flux Fill nodes</td>
                     </tr>
                     <tr>
-                      <td className="py-3.5 px-4 font-medium text-white">Commercial Rights</td>
-                      <td className="py-3.5 px-4 text-emerald-400 font-medium">Commercial use subject to our Terms and model-provider terms</td>
-                      <td className="py-3.5 px-4 text-slate-400">Paid subscribers only ($10+/mo)</td>
-                      <td className="py-3.5 px-4 text-slate-400">Non-commercial research only</td>
+                      <td className="py-3.5 px-4 font-medium text-white">Hardware &amp; Setup</td>
+                      <td className="py-3.5 px-4 text-emerald-400 font-medium">Any browser (0 local VRAM)</td>
+                      <td className="py-3.5 px-4 text-slate-400">Discord / Web queue</td>
+                      <td className="py-3.5 px-4 text-slate-400">16–24GB VRAM + ComfyUI</td>
                     </tr>
                     <tr>
-                      <td className="py-3.5 px-4 font-medium text-white">Pricing & Entry Cost</td>
-                      <td className="py-3.5 px-4 text-indigo-300 font-medium">Daily available quota (1/1) + $4.99 starter pack (100 credits)</td>
-                      <td className="py-3.5 px-4 text-slate-400">$10/month recurring minimum</td>
-                      <td className="py-3.5 px-4 text-slate-400">Requires 24GB VRAM GPU ($1500+)</td>
+                      <td className="py-3.5 px-4 font-medium text-white">Entry Cost</td>
+                      <td className="py-3.5 px-4 text-indigo-300 font-medium">Daily quota + $4.99 / 100 credits</td>
+                      <td className="py-3.5 px-4 text-slate-400">$10/month minimum</td>
+                      <td className="py-3.5 px-4 text-slate-400">Non-commercial research license</td>
                     </tr>
                   </tbody>
                 </table>
@@ -3849,12 +3814,12 @@ export default function PageComponent({
         </section>
 
         {/* FAQ Section */}
-        <section className="py-16 lg:py-24 border-t border-slate-900">
+        <section className="py-14 lg:py-20 border-t border-slate-900">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
+            <div className="text-center mb-10">
               <h2 className="text-3xl font-extrabold text-white tracking-tight">Frequently Asked Questions</h2>
               <p className="text-sm text-slate-400 mt-2">
-                Everything you need to know about the AI photo editing suite.
+                Answers about Qwen Image Edit workflows, privacy, and credits.
               </p>
             </div>
 

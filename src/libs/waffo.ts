@@ -68,7 +68,7 @@ export async function createWaffoCheckoutSession({
     throw new Error(`Plan "${planId}" not found in Waffo configuration.`);
   }
 
-  const successUrl = redirectUrl || `${process.env.NEXT_PUBLIC_SITE_URL || 'https://qwenimage-editor.com'}/pricing?payment_success=true&provider=waffo`;
+  const successUrl = redirectUrl || `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.qwenimage-editor.com'}/pricing?payment_success=true&provider=waffo`;
   const settings = await getPaymentSettings();
 
   // 1. If merchant configured direct Waffo hosted checkout link in DB or env, use it
@@ -124,7 +124,7 @@ export async function createWaffoCheckoutSession({
   }
 
   // 3. Fallback demo / mock checkout link if credentials are not yet configured in production
-  const mockUrl = new URL(`${process.env.NEXT_PUBLIC_SITE_URL || 'https://qwenimage-editor.com'}/pricing`);
+  const mockUrl = new URL(`${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.qwenimage-editor.com'}/pricing`);
   mockUrl.searchParams.set('waffo_pending', '1');
   mockUrl.searchParams.set('plan', planId);
   mockUrl.searchParams.set('msg', 'Waffo credentials pending configuration in Admin Console');

@@ -457,7 +457,7 @@ print("Job Result:", response.json())`;
             <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
               <SparklesIcon className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <strong className="text-white">Need immediate transparent stickers without enterprise fees?</strong> You can also utilize our specialized <Link href={getLinkHref('/stickers', locale)} className="text-emerald-400 underline font-medium hover:text-emerald-300">AI Sticker Generator</Link> to create clean, isolated sticker assets directly on QwenImage Editor with zero background clutter.
+                <strong className="text-white">Need immediate transparent cutouts without enterprise fees?</strong> You can also utilize our specialized <Link href={getLinkHref(locale, 'background-remover')} className="text-emerald-400 underline font-medium hover:text-emerald-300">AI Background Remover</Link> or <Link href={getLinkHref(locale, 'generator')} className="text-emerald-400 underline font-medium hover:text-emerald-300">AI Image Generator</Link> to create clean, isolated visual assets directly on QwenImage Editor with zero background clutter.
               </div>
             </div>
           </section>

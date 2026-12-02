@@ -24,28 +24,22 @@ export default function BackgroundRemoverComponent({
     "@graph": [
       {
         "@type": ["WebApplication", "SoftwareApplication"],
-        "name": "Qwen AI Background Remover & Transparent PNG Studio",
+        "name": "Free AI Background Remover",
         "url": "https://www.qwenimage-editor.com/background-remover",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
-        "description": "Extract subjects, remove noisy backdrops, and generate crisp transparent PNG cutouts in 2.2 seconds with sub-pixel edge matting powered by Qwen Image 2.1.",
+        "description": "Free AI background remover to remove background from image files and export transparent PNG cutouts in seconds.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "ratingCount": "940",
-          "bestRating": "5"
         }
       },
       {
         "@type": "HowTo",
-        "name": "How to Remove Image Backgrounds and Export Transparent PNGs",
-        "description": "A 3-step high-precision tutorial to strip photo backgrounds using Qwen AI.",
+        "name": "How to Remove Background from Image and Export Transparent PNG",
+        "description": "A 3-step high-precision tutorial to remove background from image files using our free AI background remover.",
         "step": [
           {
             "@type": "HowToStep",
@@ -57,7 +51,7 @@ export default function BackgroundRemoverComponent({
             "@type": "HowToStep",
             "position": 2,
             "name": "Execute AI Alpha Isolation",
-            "text": "Qwen Image 2.1 parses hair strands, jewelry gaps, and complex contours with sub-pixel alpha matting in ~8–15 seconds."
+            "text": "The AI background remover parses hair strands, jewelry gaps, and complex contours with sub-pixel alpha matting in seconds."
           },
           {
             "@type": "HowToStep",
@@ -72,15 +66,15 @@ export default function BackgroundRemoverComponent({
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does Qwen Background Remover preserve fine hair and translucent edges?",
+            "name": "How does this AI background remover preserve fine hair and translucent edges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Qwen Image 2.1 employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts or edge clipping."
+              "text": "Our engine employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts when you remove background from image files."
             }
           },
           {
             "@type": "Question",
-            "name": "Is Qwen AI Background Remover free to use without resolution downscaling?",
+            "name": "Is this background remover free to use without resolution downscaling?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Free tier users can extract transparent PNGs at up to 1024x1024 resolution with zero watermarks. Pro plans unlock 2048x2048 and 4K batch exports at $0.039 per cut."
@@ -135,8 +129,8 @@ export default function BackgroundRemoverComponent({
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
       <HeadInfo
-        title="Free AI Background Remover & Transparent PNG Generator | Qwen Image 2.1"
-        description="Remove image backgrounds instantly in 2.2 seconds. Sub-pixel alpha matting for e-commerce, hair strands, and portraits with full commercial rights."
+        title="Free AI Background Remover — Remove Background from Image Online"
+        description="Use our free AI background remover to remove background from image files online in seconds. Clean alpha matting for hair, products, and transparent PNGs."
         page="background-remover"
         locale={locale}
       />
@@ -160,12 +154,12 @@ export default function BackgroundRemoverComponent({
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Qwen Background Remover: Instant AI Alpha Cutouts & Transparent PNGs
+              Free AI Background Remover — Remove Background from Image Online
             </h1>
 
             {/* GEO Conclusion-First Rule */}
             <div className="mx-auto max-w-3xl p-4 sm:p-5 rounded-xl border border-indigo-500/20 bg-indigo-950/30 text-slate-200 text-sm sm:text-base leading-relaxed text-left font-mono">
-              <span className="text-indigo-400 font-bold">Conclusion:</span> Qwen AI Background Remover is an automated subject isolation tool that parses foreground contours, sub-pixel hair strands, and translucent glassware in <strong className="text-white">2.2 seconds</strong>, outputting lossless <strong className="text-white">2048×2048 RGBA transparent PNGs</strong> with full commercial ownership.
+              <span className="text-indigo-400 font-bold">Conclusion:</span> This free AI <strong>background remover</strong> lets you <strong>remove background from image</strong> files automatically, parsing foreground contours, hair strands, and glassware to output crisp <strong className="text-white">2048×2048 RGBA transparent PNGs</strong>.
             </div>
 
             {/* Quick Action CTAs */}
@@ -290,10 +284,10 @@ export default function BackgroundRemoverComponent({
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                How to Strip Backgrounds in 3 Steps
+                How to Remove Background from Image in 3 Steps
               </h2>
               <p className="mt-2 text-sm text-slate-400">
-                Structured workflow formatted for instant execution and search entity reasoning.
+                Use this online background remover to isolate subjects and export clean transparent cutouts.
               </p>
             </div>
 
@@ -314,7 +308,7 @@ export default function BackgroundRemoverComponent({
                 </div>
                 <h3 className="font-semibold text-white text-base">Step 2: Auto-Isolate Subject</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Qwen-Image 2.1 isolates edges in 2.2 seconds. Optionally brush retain/erase masks to touch up intricate contours.
+                  Our AI background remover isolates fine edges automatically so you can remove background from image layers without manual lasso tools.
                 </p>
               </div>
 
@@ -346,16 +340,16 @@ export default function BackgroundRemoverComponent({
             <div className="space-y-4">
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  How does Qwen Background Remover preserve fine hair and translucent edges?
+                  How does this AI background remover preserve fine hair and translucent edges?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Qwen Image 2.1 employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts or edge clipping.
+                  Our engine employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts when you remove background from image files.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
                 <h3 className="text-sm sm:text-base font-semibold text-white">
-                  Is Qwen AI Background Remover free to use without resolution downscaling?
+                  Is this background remover free to use without resolution downscaling?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                   Yes. Free tier users can extract transparent PNGs at up to 1024x1024 resolution with zero watermarks. Pro plans unlock 2048x2048 and 4K batch exports at $0.039 per cut.

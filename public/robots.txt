@@ -1,4 +1,4 @@
-# Robots.txt for Qwen Image Editor (https://qwenimage-editor.com)
+# Robots.txt for Qwen Image Editor (https://www.qwenimage-editor.com)
 # Optimized for Web Browsers and Modern AI Search Engine Crawlers
 
 User-agent: *

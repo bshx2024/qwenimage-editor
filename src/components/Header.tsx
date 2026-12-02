@@ -271,21 +271,21 @@ export default function Header({
                   onClick={() => checkPageAndLoading('vs-midjourney')}
                   className="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900"
                 >
-                  Qwen Image 2.1 vs Midjourney
+                  Qwen Image Edit vs Midjourney
                 </Link>
                 <Link
                   href={getLinkHref(locale, 'vs-nano-banana')}
                   onClick={() => checkPageAndLoading('vs-nano-banana')}
                   className="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900"
                 >
-                  Qwen Image 2.1 vs Nano Banana
+                  Qwen Image Edit vs Nano Banana
                 </Link>
                 <Link
                   href={getLinkHref(locale, 'vs-flux')}
                   onClick={() => checkPageAndLoading('vs-flux')}
                   className="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900"
                 >
-                  Qwen Image 2.1 vs Flux
+                  Qwen Image Edit vs Flux
                 </Link>
                 <Link
                   href={getLinkHref(locale, 'pricing')}
