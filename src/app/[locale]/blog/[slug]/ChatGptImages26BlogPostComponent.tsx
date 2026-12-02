@@ -242,9 +242,9 @@ print("URL:", response.data[0].url)`;
           
           {/* Breadcrumbs */}
           <nav className="flex items-center space-x-2 text-xs font-mono text-slate-400">
-            <Link href={getLinkHref("/", locale)} className="hover:text-emerald-400 transition-colors">Home</Link>
+            <Link href={getLinkHref(locale, "")} className="hover:text-emerald-400 transition-colors">Home</Link>
             <span>/</span>
-            <Link href={getLinkHref("/blog", locale)} className="hover:text-emerald-400 transition-colors">Blog</Link>
+            <Link href={getLinkHref(locale, "blog")} className="hover:text-emerald-400 transition-colors">Blog</Link>
             <span>/</span>
             <span className="text-slate-300 truncate max-w-xs sm:max-w-md">ChatGPT Images 2.6 Review</span>
           </nav>
@@ -483,7 +483,7 @@ print("URL:", response.data[0].url)`;
                       <span>Download HD Asset</span>
                     </button>
                     <Link
-                      href={getLinkHref("/generator", locale)}
+                      href={getLinkHref(locale, "generator")}
                       className="px-3 py-1.5 bg-emerald-600/30 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg font-semibold flex items-center gap-1.5 transition-colors"
                     >
                       <PhotoIcon className="w-3.5 h-3.5" />
@@ -812,7 +812,7 @@ print("URL:", response.data[0].url)`;
             </h2>
             <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
               <li>
-                <strong className="text-white">Launch the Online Studio:</strong> Use the interactive generator above or open the dedicated <Link href={getLinkHref("/generator", locale)} className="text-emerald-400 hover:underline">Text to Image Studio</Link>.
+                <strong className="text-white">Launch the Online Studio:</strong> Use the interactive generator above or open the dedicated <Link href={getLinkHref(locale, "generator")} className="text-emerald-400 hover:underline">Text to Image Studio</Link>.
               </li>
               <li>
                 <strong className="text-white">Enter Creative Instructions:</strong> Provide descriptive text prompts or upload existing photos for background isolation.
@@ -859,14 +859,26 @@ print("URL:", response.data[0].url)`;
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
               Avoid rigid 16-frame ceilings and policy rejections. Test our in-page editor above to create, inpaint, and export high-definition visual assets immediately.
             </p>
-            <div className="pt-2">
-              <a
-                href="#in-page-studio"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href={getLinkHref(locale, '')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20"
               >
                 <SparklesIcon className="w-4 h-4" />
-                <span>Scroll Up to Test In-Page Generator</span>
-              </a>
+                <span>Qwen Image Edit</span>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold text-xs sm:text-sm rounded-xl transition-all"
+              >
+                <span>Edit Text in Image</span>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all"
+              >
+                <span>AI Image Generator</span>
+              </Link>
             </div>
           </div>
 

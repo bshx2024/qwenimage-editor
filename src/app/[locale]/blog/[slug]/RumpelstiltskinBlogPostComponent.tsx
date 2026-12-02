@@ -638,11 +638,11 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Navigation Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <Link href={getLinkHref('/', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, '')} className="hover:text-indigo-400 transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={getLinkHref('/blog', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, 'blog')} className="hover:text-indigo-400 transition-colors">
             Blog
           </Link>
           <span>/</span>
@@ -709,13 +709,13 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
             </div>
             <div className="flex items-center gap-2 flex-wrap shrink-0">
               <Link
-                href={getLinkHref('/background-remover', locale)}
+                href={getLinkHref(locale, 'background-remover')}
                 className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg shadow-md transition-all flex items-center gap-1"
               >
                 <span>🟢 Cutout Meme (Free)</span>
               </Link>
               <Link
-                href={getLinkHref('/qwen-image-2-1', locale)}
+                href={getLinkHref(locale, 'qwen-image-2-1')}
                 className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-lg shadow-md transition-all flex items-center gap-1"
               >
                 <span>✨ AI Face Swap &rarr;</span>
@@ -1508,7 +1508,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Tool 1: AI Background Remover */}
             <Link
-              href={getLinkHref('/background-remover', locale)}
+              href={getLinkHref(locale, 'background-remover')}
               className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/60 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-emerald-950/30"
             >
               <div className="space-y-2">
@@ -1533,7 +1533,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
 
             {/* Tool 2: Qwen 2.1 Inpainting / Face Swap */}
             <Link
-              href={getLinkHref('/qwen-image-2-1', locale)}
+              href={getLinkHref(locale, 'qwen-image-2-1')}
               className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-indigo-500/60 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-indigo-950/30"
             >
               <div className="space-y-2">
@@ -1556,34 +1556,34 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
               </div>
             </Link>
 
-            {/* Tool 3: AI Generator */}
+            {/* Tool 3: Edit Text in Image */}
             <Link
-              href={getLinkHref(locale, 'generator')}
-              className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/60 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-amber-950/30"
+              href={getLinkHref(locale, 'edit-text-in-image')}
+              className="p-4 rounded-xl bg-slate-950/70 border border-cyan-500/30 hover:border-cyan-400 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-cyan-950/30"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                    🔥 Meme Stickers
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    🔤 Meme Captions
                   </span>
-                  <span className="text-[10px] text-amber-400 font-semibold">Instant Export</span>
+                  <span className="text-[10px] text-cyan-400 font-semibold">Instant Edit</span>
                 </div>
-                <div className="font-bold text-white text-sm group-hover:text-amber-300 transition-colors">
-                  AI Viral Meme Sticker Studio
+                <div className="font-bold text-white text-sm group-hover:text-cyan-300 transition-colors">
+                  Edit Text in Image
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Turn dancing Rumpelstiltskin into transparent PNG stickers for Discord, iMessage, and WhatsApp.
+                  Replace retro VHS titles, meme captions, and poster text while keeping vintage film grain.
                 </p>
               </div>
-              <div className="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-amber-400 group-hover:translate-x-0.5 transition-transform">
-                <span>Create Stickers</span>
+              <div className="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-cyan-400 group-hover:translate-x-0.5 transition-transform">
+                <span>Edit Text in Image</span>
                 <span>&rarr;</span>
               </div>
             </Link>
 
             {/* Tool 4: Product Photo & Relighting Studio */}
             <Link
-              href={getLinkHref('/product-photo-editor', locale)}
+              href={getLinkHref(locale, 'product-photo-editor')}
               className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-rose-500/60 transition-all flex flex-col justify-between group hover:shadow-lg hover:shadow-rose-950/30"
             >
               <div className="space-y-2">
@@ -1766,13 +1766,13 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
             </p>
             <ol className="list-decimal pl-6 space-y-3 text-slate-300">
               <li>
-                <strong>Master Character Reference Synthesis:</strong> Generate multi-angle Character Sheets in foundation tools like <Link href={getLinkHref('/generator', locale)} className="text-indigo-400 hover:underline font-semibold">Qwen Text to Image Generator</Link>, locking in front, side, and action poses.
+                <strong>Master Character Reference Synthesis:</strong> Generate multi-angle Character Sheets in foundation tools like <Link href={getLinkHref(locale, 'generator')} className="text-indigo-400 hover:underline font-semibold">Qwen Text to Image Generator</Link>, locking in front, side, and action poses.
               </li>
               <li>
-                <strong>Transparent Alpha Channel Matting:</strong> Isolate character subjects from noisy backgrounds using <Link href={getLinkHref('/background-remover', locale)} className="text-indigo-400 hover:underline font-semibold">AI Background Remover</Link>, ensuring temporal attention layers in Kling or Luma lock strictly onto subject anatomy.
+                <strong>Transparent Alpha Channel Matting:</strong> Isolate character subjects from noisy backgrounds using <Link href={getLinkHref(locale, 'background-remover')} className="text-indigo-400 hover:underline font-semibold">AI Background Remover</Link>, ensuring temporal attention layers in Kling or Luma lock strictly onto subject anatomy.
               </li>
               <li>
-                <strong>Localized Conversational Polishing:</strong> If single frames experience minor anatomical anomalies, creators refine facial textures using the <Link href={getLinkHref('/qwen-image-2-1', locale)} className="text-indigo-400 hover:underline font-semibold">Qwen Inpainting Studio</Link> without regenerating the entire sequence.
+                <strong>Localized Conversational Polishing:</strong> If single frames experience minor anatomical anomalies, creators refine facial textures using the <Link href={getLinkHref(locale, 'qwen-image-2-1')} className="text-indigo-400 hover:underline font-semibold">Qwen Inpainting Studio</Link> without regenerating the entire sequence.
               </li>
             </ol>
             <p className="leading-relaxed">
@@ -1813,7 +1813,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
               </div>
             </div>
             <Link
-              href={getLinkHref('/blog', locale)}
+              href={getLinkHref(locale, 'blog')}
               className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition-colors"
             >
               <span>All Guides</span>
@@ -1824,7 +1824,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Card 1: PhotoCraft Review & Photoshop Alternative */}
             <Link
-              href={getLinkHref('/blog/photocraft-online-ai-review-photoshop-alternative', locale)}
+              href={getLinkHref(locale, 'blog/photocraft-online-ai-review-photoshop-alternative')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -1848,7 +1848,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
 
             {/* Card 2: AI Background Remover Dedicated Tool */}
             <Link
-              href={getLinkHref('/background-remover', locale)}
+              href={getLinkHref(locale, 'background-remover')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -1872,7 +1872,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
 
             {/* Card 3: Ideogram 4.5 Open Source Weights */}
             <Link
-              href={getLinkHref('/blog/ideogram-4-5-open-source-weights-alternatives', locale)}
+              href={getLinkHref(locale, 'blog/ideogram-4-5-open-source-weights-alternatives')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -1902,7 +1902,7 @@ print(f"[Harmonized 35mm Masterplate Ready for I2V]: {harmonized_asset}")`;
             Multimodal Visual Asset Architecture for Video Creators
           </div>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-            From vintage 35mm dark fantasy character sheets to real-time streaming video conditioning, consistent image preparation is essential. Discover our complete toolsuite on the <Link href={getLinkHref('/', locale)} className="text-indigo-400 hover:underline font-semibold">Qwen Image Editor Home</Link>, explore our <Link href={getLinkHref('/blog/vidu-s2-realtime-interactive-video-guide', locale)} className="text-indigo-400 hover:underline font-semibold">Vidu S2 Streaming Video Guide</Link>, or read our <Link href={getLinkHref('/blog/ideogram-4-5-open-source-weights-alternatives', locale)} className="text-indigo-400 hover:underline font-semibold">Ideogram 4.5 Analysis</Link>.
+            From vintage 35mm dark fantasy character sheets to real-time streaming video conditioning, consistent image preparation is essential. Discover our complete toolsuite on the <Link href={getLinkHref(locale, '')} className="text-indigo-400 hover:underline font-semibold">Qwen Image Editor Home</Link>, explore our <Link href={getLinkHref(locale, 'blog/vidu-s2-realtime-interactive-video-guide')} className="text-indigo-400 hover:underline font-semibold">Vidu S2 Streaming Video Guide</Link>, or read our <Link href={getLinkHref(locale, 'blog/ideogram-4-5-open-source-weights-alternatives')} className="text-indigo-400 hover:underline font-semibold">Ideogram 4.5 Analysis</Link>.
           </p>
         </div>
 

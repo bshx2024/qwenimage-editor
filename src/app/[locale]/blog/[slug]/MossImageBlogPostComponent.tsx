@@ -256,9 +256,9 @@ layout = MossLayoutControl.create_region(
       <main className="min-h-screen bg-neutral-950 text-neutral-100 antialiased selection:bg-brand-500 selection:text-white pb-24">
         {/* Breadcrumb Navigation */}
         <div className="mx-auto max-w-4xl px-4 pt-8 pb-4 text-xs text-neutral-400">
-          <Link href={getLinkHref("/", locale)} className="hover:text-neutral-200 transition-colors">Home</Link>
+          <Link href={getLinkHref(locale, "")} className="hover:text-neutral-200 transition-colors">Home</Link>
           <span className="mx-2 text-neutral-600">/</span>
-          <Link href={getLinkHref("/blog", locale)} className="hover:text-neutral-200 transition-colors">Blog</Link>
+          <Link href={getLinkHref(locale, "blog")} className="hover:text-neutral-200 transition-colors">Blog</Link>
           <span className="mx-2 text-neutral-600">/</span>
           <span className="text-neutral-300 truncate">MOSS Image Guide & Workflows</span>
         </div>
@@ -323,7 +323,7 @@ layout = MossLayoutControl.create_region(
               Bottom Line Up Front (BLUF) Overview
             </div>
             <p className="text-sm leading-relaxed text-neutral-200">
-              <strong>MOSS Image</strong> is an open-weights, 5-billion parameter Diffusion Transformer (DiT) model developed by the OpenMOSS Team (Fudan University & Shanghai Innovation Institute) under Apache 2.0. Operating on an advanced multilingual text encoder, MOSS Image excels at English and Chinese typography rendering and structured JSON layout control. While local ComfyUI inference requires 10GB–24GB VRAM, creators seeking zero-install visual inpainting, conversational text editing, and instant refinement can utilize <Link href={getLinkHref("/generator", locale)} className="text-brand-400 underline hover:text-brand-300 font-semibold">Qwen Image Editor</Link> directly in any modern browser without local setup.
+              <strong>MOSS Image</strong> is an open-weights, 5-billion parameter Diffusion Transformer (DiT) model developed by the OpenMOSS Team (Fudan University & Shanghai Innovation Institute) under Apache 2.0. Operating on an advanced multilingual text encoder, MOSS Image excels at English and Chinese typography rendering and structured JSON layout control. While local ComfyUI inference requires 10GB–24GB VRAM, creators seeking zero-install visual inpainting, conversational text editing, and instant refinement can utilize <Link href={getLinkHref(locale, "generator")} className="text-brand-400 underline hover:text-brand-300 font-semibold">Qwen Image Editor</Link> directly in any modern browser without local setup.
             </p>
           </div>
 
@@ -333,7 +333,7 @@ layout = MossLayoutControl.create_region(
               What is MOSS Image? Base vs SFT Models Explained
             </h2>
             <p className="text-base leading-relaxed text-neutral-300">
-              While models like <Link href={getLinkHref("/vs-flux", locale)} className="text-brand-400 underline hover:text-brand-300">FLUX.1</Link> and <Link href={getLinkHref("/vs-midjourney", locale)} className="text-brand-400 underline hover:text-brand-300">Midjourney v6</Link> generate striking visuals, rendering legible bilingual typography has remained a challenge. <strong>MOSS Image</strong> tackles this bottleneck through a unified 5B Diffusion Transformer backbone with deep multilingual character modeling.
+              While models like <Link href={getLinkHref(locale, "vs-flux")} className="text-brand-400 underline hover:text-brand-300">FLUX.1</Link> and <Link href={getLinkHref(locale, "vs-midjourney")} className="text-brand-400 underline hover:text-brand-300">Midjourney v6</Link> generate striking visuals, rendering legible bilingual typography has remained a challenge. <strong>MOSS Image</strong> tackles this bottleneck through a unified 5B Diffusion Transformer backbone with deep multilingual character modeling.
             </p>
             <p className="text-base leading-relaxed text-neutral-300">
               When accessing the model on HuggingFace (<code className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs text-brand-300">OpenMOSS-Team/MOSS-Image</code>), creators encounter two primary checkpoints:
@@ -700,11 +700,11 @@ layout = MossLayoutControl.create_region(
                     Edit, Inpaint & Refine MOSS Image Creations in Your Browser
                   </div>
                   <p className="text-xs text-neutral-300 max-w-xl leading-relaxed">
-                    Take your generations and refine them with zero VRAM hardware requirements. Use conversational inpainting to replace text, modify visual elements, or isolate product backgrounds with our <Link href={getLinkHref("/background-remover", locale)} className="text-brand-400 underline hover:text-brand-300">AI Background Remover</Link>.
+                    Take your generations and refine them with zero VRAM hardware requirements. Use conversational inpainting to replace text, modify visual elements, or isolate product backgrounds with our <Link href={getLinkHref(locale, "background-remover")} className="text-brand-400 underline hover:text-brand-300">AI Background Remover</Link>.
                   </p>
                 </div>
                 <Link
-                  href={getLinkHref("/generator", locale)}
+                  href={getLinkHref(locale, "generator")}
                   className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-xs font-semibold text-white shadow-lg hover:bg-brand-500 transition-all hover:scale-105"
                 >
                   Open Online Studio Free
@@ -730,7 +730,7 @@ layout = MossLayoutControl.create_region(
                     <th className="p-3.5">Evaluation Dimension</th>
                     <th className="p-3.5 text-brand-400">MOSS Image (5B DiT)</th>
                     <th className="p-3.5 text-emerald-400">Qwen Image (Online)</th>
-                    <th className="p-3.5 text-neutral-400"><Link href={getLinkHref("/vs-flux", locale)} className="underline hover:text-white">FLUX.1 (Dev/Schnell)</Link></th>
+                    <th className="p-3.5 text-neutral-400"><Link href={getLinkHref(locale, "vs-flux")} className="underline hover:text-white">FLUX.1 (Dev/Schnell)</Link></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-800/80">
@@ -834,14 +834,14 @@ layout = MossLayoutControl.create_region(
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href={getLinkHref("/generator", locale)}
+                href={getLinkHref(locale, "generator")}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-xs font-semibold text-white shadow-xl hover:bg-brand-500 transition-all hover:scale-105"
               >
                 Launch Free AI Visual Studio
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <Link
-                href={getLinkHref("/edit-text-in-image", locale)}
+                href={getLinkHref(locale, "edit-text-in-image")}
                 className="inline-flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-800 px-6 py-3 text-xs font-semibold text-neutral-200 hover:bg-neutral-700 transition-all"
               >
                 Explore Edit Text in Image

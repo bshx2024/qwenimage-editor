@@ -109,6 +109,72 @@ export default function Header({
           >
             AI Generator
           </Link>
+
+          {/* AI Tools Dropdown (Explicit Core Tools Matrix) */}
+          <Menu as="div" className="relative inline-block text-left">
+            <Menu.Button
+              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors focus:outline-none ${
+                ['edit-text-in-image', 'background-remover', 'product-photo-editor'].includes(page)
+                  ? 'text-indigo-400 font-semibold'
+                  : 'text-slate-200 hover:text-white'
+              }`}
+            >
+              <span>AI Tools</span>
+              <ChevronDownIcon className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </Menu.Button>
+            <Transition
+              as={Fragment}
+              enter="transition ease-out duration-100"
+              enterFrom="transform opacity-0 scale-95"
+              enterTo="transform opacity-100 scale-100"
+              leave="transition ease-in duration-75"
+              leaveFrom="transform opacity-100 scale-100"
+              leaveTo="transform opacity-0 scale-95"
+            >
+              <Menu.Items className="absolute left-0 mt-2 w-60 origin-top-left rounded-xl bg-slate-900 border border-slate-800 p-1.5 shadow-2xl focus:outline-none z-50">
+                <Menu.Item>
+                  {({ active }) => (
+                    <Link
+                      href={getLinkHref(locale, 'edit-text-in-image')}
+                      onClick={() => checkPageAndLoading('edit-text-in-image')}
+                      className={`block rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                        active || page === 'edit-text-in-image' ? 'bg-indigo-600 text-white' : 'text-cyan-300'
+                      }`}
+                    >
+                      Edit Text in Image
+                    </Link>
+                  )}
+                </Menu.Item>
+                <Menu.Item>
+                  {({ active }) => (
+                    <Link
+                      href={getLinkHref(locale, 'background-remover')}
+                      onClick={() => checkPageAndLoading('background-remover')}
+                      className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                        active || page === 'background-remover' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+                      }`}
+                    >
+                      AI Background Remover
+                    </Link>
+                  )}
+                </Menu.Item>
+                <Menu.Item>
+                  {({ active }) => (
+                    <Link
+                      href={getLinkHref(locale, 'product-photo-editor')}
+                      onClick={() => checkPageAndLoading('product-photo-editor')}
+                      className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                        active || page === 'product-photo-editor' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+                      }`}
+                    >
+                      Product Photo Editor
+                    </Link>
+                  )}
+                </Menu.Item>
+              </Menu.Items>
+            </Transition>
+          </Menu>
+
           <Link
             href={getLinkHref(locale, 'qwen-image-2-1')}
             onClick={() => checkPageAndLoading('qwen-image-2-1')}
@@ -262,6 +328,30 @@ export default function Header({
                   className="block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-slate-900"
                 >
                   AI Generator
+                </Link>
+                <div className="pt-2 pb-1 pl-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                  AI Tools
+                </div>
+                <Link
+                  href={getLinkHref(locale, 'edit-text-in-image')}
+                  onClick={() => checkPageAndLoading('edit-text-in-image')}
+                  className="block rounded-lg px-3 py-2 text-sm text-cyan-300 font-medium hover:bg-slate-900"
+                >
+                  Edit Text in Image
+                </Link>
+                <Link
+                  href={getLinkHref(locale, 'background-remover')}
+                  onClick={() => checkPageAndLoading('background-remover')}
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900"
+                >
+                  AI Background Remover
+                </Link>
+                <Link
+                  href={getLinkHref(locale, 'product-photo-editor')}
+                  onClick={() => checkPageAndLoading('product-photo-editor')}
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900"
+                >
+                  Product Photo Editor
                 </Link>
                 <div className="pt-2 pb-1 pl-3 text-xs uppercase tracking-wider text-slate-500 font-semibold">
                   Comparisons

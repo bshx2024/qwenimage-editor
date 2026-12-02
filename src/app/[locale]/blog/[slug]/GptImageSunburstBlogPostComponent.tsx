@@ -247,9 +247,9 @@ print("Sunburst Result URL:", response.data[0].url)`;
         <article className="max-w-4xl mx-auto space-y-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="text-xs font-mono text-slate-400 flex items-center gap-2">
-            <Link href={getLinkHref('/', locale)} className="hover:text-emerald-400 transition-colors">Home</Link>
+            <Link href={getLinkHref(locale, '')} className="hover:text-emerald-400 transition-colors">Home</Link>
             <span>/</span>
-            <Link href={getLinkHref('/blog', locale)} className="hover:text-emerald-400 transition-colors">Blog</Link>
+            <Link href={getLinkHref(locale, 'blog')} className="hover:text-emerald-400 transition-colors">Blog</Link>
             <span>/</span>
             <span className="text-slate-200 truncate">{post.slug}</span>
           </nav>

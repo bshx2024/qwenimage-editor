@@ -280,11 +280,11 @@ output.images[0].save("turbo_render.png")`;
       <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center space-x-2 text-xs text-slate-400">
-          <Link href={getLinkHref('/', locale)} className="hover:text-cyan-400 transition-colors">
+          <Link href={getLinkHref(locale, '')} className="hover:text-cyan-400 transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={getLinkHref('/blog', locale)} className="hover:text-cyan-400 transition-colors">
+          <Link href={getLinkHref(locale, 'blog')} className="hover:text-cyan-400 transition-colors">
             Blog
           </Link>
           <span>/</span>
@@ -366,7 +366,7 @@ output.images[0].save("turbo_render.png")`;
             <div className="mt-4 pt-3 border-t border-cyan-900/40 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span>Prefer zero-installation access to the uncompressed base foundation model?</span>
               <Link
-                href={getLinkHref('/qwen-image-2-1', locale)}
+                href={getLinkHref(locale, 'qwen-image-2-1')}
                 className="text-cyan-400 hover:text-cyan-300 font-semibold underline underline-offset-2 shrink-0"
               >
                 Visit Qwen Image 2.1 Online Studio →
@@ -464,7 +464,7 @@ output.images[0].save("turbo_render.png")`;
                 <span>Want instant 2K generation without local GPU installation or CUDA errors?</span>
               </div>
               <Link
-                href={getLinkHref('/', locale)}
+                href={getLinkHref(locale, '')}
                 className="whitespace-nowrap px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-all shadow-md shadow-cyan-500/20"
               >
                 Run Cloud Generator Online →
@@ -735,7 +735,7 @@ output.images[0].save("turbo_render.png")`;
               </span>
             </div>
             <Link
-              href={getLinkHref('/', locale)}
+              href={getLinkHref(locale, '')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all"
             >
               <span>Run in Cloud Studio</span>
@@ -791,7 +791,7 @@ output.images[0].save("turbo_render.png")`;
           </p>
           <div className="pt-2">
             <Link
-              href={getLinkHref('/', locale)}
+              href={getLinkHref(locale, '')}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-base shadow-lg shadow-cyan-400/25 transition-all transform hover:-translate-y-0.5"
             >
               <span>Launch Studio Free</span>

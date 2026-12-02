@@ -220,11 +220,11 @@ print(f"Generated Typography URL: {output[0]}")`;
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Navigation Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <Link href={getLinkHref('/', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, '')} className="hover:text-indigo-400 transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={getLinkHref('/blog', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, 'blog')} className="hover:text-indigo-400 transition-colors">
             Blog
           </Link>
           <span>/</span>
@@ -483,7 +483,7 @@ print(f"Generated Typography URL: {output[0]}")`;
                   </button>
 
                   <Link
-                    href={getLinkHref('/generator', locale)}
+                    href={getLinkHref(locale, 'generator')}
                     className="inline-flex items-center gap-1 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold transition-all"
                   >
                     <span>Open Generator</span>
@@ -703,17 +703,24 @@ print(f"Generated Typography URL: {output[0]}")`;
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
-              href={getLinkHref('/generator', locale)}
-              className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2"
+              href={getLinkHref(locale, 'edit-text-in-image')}
+              className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-cyan-600/30 flex items-center gap-2"
             >
-              <span>Launch Typography Generator</span>
+              <span>Edit Text in Image</span>
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
             <Link
-              href={getLinkHref('/qwen-image-2-1', locale)}
+              href={getLinkHref(locale, 'generator')}
+              className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2"
+            >
+              <span>AI Image Generator</span>
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+            <Link
+              href={getLinkHref(locale, '')}
               className="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition-all"
             >
-              <span>Explore Inpainting Studio</span>
+              <span>Qwen Image Edit</span>
             </Link>
           </div>
         </div>

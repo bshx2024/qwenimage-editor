@@ -69,7 +69,7 @@ export default function BackgroundRemoverComponent({
             "name": "How does this AI background remover preserve fine hair and translucent edges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Our engine employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts when you remove background from image files."
+              "text": "Yes, this AI background remover preserves 0.5px hair strands and translucent edges using dual-stream alpha matting that separates foreground masks from color channels without halo artifacts."
             }
           },
           {
@@ -343,7 +343,7 @@ export default function BackgroundRemoverComponent({
                   How does this AI background remover preserve fine hair and translucent edges?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Our engine employs dual-stream alpha matting that separates foreground boundary masks from color channels, preserving 0.5px hair strands and translucent textiles without halo artifacts when you remove background from image files.
+                  Yes, this AI background remover preserves 0.5px hair strands and translucent edges using dual-stream alpha matting that separates foreground masks from color channels when you remove background from image files.
                 </p>
               </div>
 
@@ -364,6 +364,80 @@ export default function BackgroundRemoverComponent({
                   Yes. You can toggle between transparent alpha PNG export and generative scene replacement (e.g., &apos;minimalist studio podium with soft morning rim light&apos;) in a single click.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Tools Interlinking Module */}
+        <section className="py-12 border-t border-slate-800/80 bg-slate-950/60">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Related Tools</h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Pair your transparent cutouts with in-image text editing, product staging, and scene generation.
+                </p>
+              </div>
+              <Link
+                href={getLinkHref(locale, '')}
+                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+              >
+                Back to Qwen Image Editor →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Link
+                href={getLinkHref(locale, '')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-indigo-400 mb-1">Main Editor</div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  Qwen Image Editor →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Maskless conversational photo editing, outfit swaps, and scene relighting.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-2xl border border-cyan-500/30 bg-slate-900/60 p-4 hover:border-cyan-400 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-cyan-400 mb-1">Typography Inpaint</div>
+                <div className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
+                  Edit Text in Image →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Change text on product labels, posters, and signs with matched fonts.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'product-photo-editor')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-purple-400 mb-1">E-Commerce</div>
+                <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  Product Photo Editor →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Place isolated cutouts onto marble, wood, or sunlit studio scenes.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-emerald-400 mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  AI Image Generator →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Create custom backgrounds and high-res assets from natural prompts.
+                </p>
+              </Link>
             </div>
           </div>
         </section>

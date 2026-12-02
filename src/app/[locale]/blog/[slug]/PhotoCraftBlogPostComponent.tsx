@@ -218,11 +218,11 @@ export default function PhotoCraftBlogPostComponent({
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Navigation Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <Link href={getLinkHref('/', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, '')} className="hover:text-indigo-400 transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={getLinkHref('/blog', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, 'blog')} className="hover:text-indigo-400 transition-colors">
             Blog
           </Link>
           <span>/</span>
@@ -257,7 +257,7 @@ export default function PhotoCraftBlogPostComponent({
             </p>
 
             <p>
-              <strong>Can it replace Photoshop?</strong> PhotoCraft delivers classic manual brushes and layer blending without subscriptions. However, <em>it contains no generative AI or Generative Fill</em>. For prompt-driven inpainting and clothing changes, creators pair it with cloud tools like <Link href={getLinkHref('/', locale)} className="text-emerald-400 font-semibold underline hover:text-emerald-300">Qwen Image Editor</Link> or the <Link href={getLinkHref('/generator', locale)} className="text-indigo-400 font-semibold underline hover:text-indigo-300">Free AI Generator</Link>.
+              <strong>Can it replace Photoshop?</strong> PhotoCraft delivers classic manual brushes and layer blending without subscriptions. However, <em>it contains no generative AI or Generative Fill</em>. For prompt-driven inpainting and clothing changes, creators pair it with cloud tools like <Link href={getLinkHref(locale, '')} className="text-emerald-400 font-semibold underline hover:text-emerald-300">Qwen Image Editor</Link> or the <Link href={getLinkHref(locale, 'generator')} className="text-indigo-400 font-semibold underline hover:text-indigo-300">Free AI Generator</Link>.
             </p>
           </div>
 
@@ -357,7 +357,7 @@ export default function PhotoCraftBlogPostComponent({
                   <span>Simulation Notice &amp; Scope</span>
                 </div>
                 <p>
-                  <strong>How this demo works:</strong> This interactive sandbox demonstrates neural inpainting workflows using pre-rendered diffusion presets to illustrate the user experience contrast against PhotoCraft&apos;s manual clone-stamp brushes without consuming your cloud GPU quota. To run live API inference on your own photos, use the <Link href={getLinkHref('/', locale)} className="text-cyan-400 underline font-semibold">main cloud editor</Link>.
+                  <strong>How this demo works:</strong> This interactive sandbox demonstrates neural inpainting workflows using pre-rendered diffusion presets to illustrate the user experience contrast against PhotoCraft&apos;s manual clone-stamp brushes without consuming your cloud GPU quota. To run live API inference on your own photos, use the <Link href={getLinkHref(locale, '')} className="text-cyan-400 underline font-semibold">main cloud editor</Link>.
                 </p>
               </div>
 
@@ -436,14 +436,14 @@ export default function PhotoCraftBlogPostComponent({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                   <Link
-                    href={getLinkHref('/generator', locale)}
+                    href={getLinkHref(locale, 'generator')}
                     className="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white rounded-lg text-xs font-bold transition-all shadow flex items-center justify-center gap-1.5 text-center"
                   >
                     <SparklesIcon className="w-4 h-4 text-cyan-300" />
                     <span>Free AI Generator</span>
                   </Link>
                   <Link
-                    href={getLinkHref('/qwen-image-2-1', locale)}
+                    href={getLinkHref(locale, 'qwen-image-2-1')}
                     className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-all shadow flex items-center justify-center gap-1.5 text-center"
                   >
                     <BoltIcon className="w-4 h-4" />
@@ -611,7 +611,7 @@ export default function PhotoCraftBlogPostComponent({
               </li>
             </ul>
             <p className="leading-relaxed text-sm">
-              If your workflow requires natural language modifications—such as swapping clothing or erasing objects automatically—cloud diffusion editors provide the necessary automation. For offline open-source model evaluations, inspect our <Link href={getLinkHref('/blog/ideogram-4-5-open-source-weights-alternatives', locale)} className="text-indigo-400 underline hover:text-indigo-300">Ideogram 4.5 open-source weights guide</Link>.
+              If your workflow requires natural language modifications—such as swapping clothing or erasing objects automatically—cloud diffusion editors provide the necessary automation. For offline open-source model evaluations, inspect our <Link href={getLinkHref(locale, 'blog/ideogram-4-5-open-source-weights-alternatives')} className="text-indigo-400 underline hover:text-indigo-300">Ideogram 4.5 open-source weights guide</Link>.
             </p>
           </section>
 
@@ -723,7 +723,7 @@ export default function PhotoCraftBlogPostComponent({
                 <div className="p-2.5 bg-slate-950/70 rounded-lg border border-slate-800">
                   <span className="text-slate-400 font-bold block mb-0.5">PhotoCraft / Photoshop (Manual):</span>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
-                    Requires manual lasso path selection around hair, finding a background plate, and painting adjustment curve masks. (~30 minutes). For automated zero-brush cutouts, test our <Link href={getLinkHref('/background-remover', locale)} className="text-emerald-400 underline hover:text-emerald-300">AI Background Remover</Link>.
+                    Requires manual lasso path selection around hair, finding a background plate, and painting adjustment curve masks. (~30 minutes). For automated zero-brush cutouts, test our <Link href={getLinkHref(locale, 'background-remover')} className="text-emerald-400 underline hover:text-emerald-300">AI Background Remover</Link>.
                   </p>
                 </div>
                 <div className="p-2.5 bg-indigo-950/30 rounded-lg border border-indigo-500/30">
@@ -771,7 +771,7 @@ export default function PhotoCraftBlogPostComponent({
                 <div className="p-2.5 bg-indigo-950/30 rounded-lg border border-indigo-500/30">
                   <span className="text-indigo-300 font-bold block mb-0.5">Multimodal Typography (AI):</span>
                   <p className="text-slate-200 text-[11px] leading-relaxed">
-                    Renders legible bilingual text directly on images without font installations. Learn more in our <Link href={getLinkHref('/blog/ai-font-generator-from-image-guide', locale)} className="text-indigo-400 underline hover:text-indigo-300">AI Font Generator guide</Link>.
+                    Renders legible bilingual text directly on images without font installations. Learn more in our <Link href={getLinkHref(locale, 'blog/ai-font-generator-from-image-guide')} className="text-indigo-400 underline hover:text-indigo-300">AI Font Generator guide</Link>.
                   </p>
                 </div>
               </div>
@@ -809,7 +809,7 @@ export default function PhotoCraftBlogPostComponent({
                 </ul>
                 <div className="pt-1">
                   <Link
-                    href={getLinkHref('/', locale)}
+                    href={getLinkHref(locale, '')}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline"
                   >
                     <span>Try Online AI Inpainting Studio</span>
@@ -874,7 +874,7 @@ export default function PhotoCraftBlogPostComponent({
               </div>
             </div>
             <Link
-              href={getLinkHref('/blog', locale)}
+              href={getLinkHref(locale, 'blog')}
               className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition-colors"
             >
               <span>All Guides</span>
@@ -885,7 +885,7 @@ export default function PhotoCraftBlogPostComponent({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Card 1: Ideogram 4.5 Open Source Weights */}
             <Link
-              href={getLinkHref('/blog/ideogram-4-5-open-source-weights-alternatives', locale)}
+              href={getLinkHref(locale, 'blog/ideogram-4-5-open-source-weights-alternatives')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -909,7 +909,7 @@ export default function PhotoCraftBlogPostComponent({
 
             {/* Card 2: AI Font Generator from Image */}
             <Link
-              href={getLinkHref('/blog/ai-font-generator-from-image-guide', locale)}
+              href={getLinkHref(locale, 'blog/ai-font-generator-from-image-guide')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -933,7 +933,7 @@ export default function PhotoCraftBlogPostComponent({
 
             {/* Card 3: AI Background Remover & Changer Tool Page */}
             <Link
-              href={getLinkHref('/background-remover', locale)}
+              href={getLinkHref(locale, 'background-remover')}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between group"
             >
               <div className="space-y-1.5">
@@ -971,17 +971,23 @@ export default function PhotoCraftBlogPostComponent({
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href={getLinkHref('/', locale)}
+              href={getLinkHref(locale, '')}
               className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-xs sm:text-sm transition-all shadow flex items-center gap-2"
             >
-              <span>Try Qwen Image Editor Free (1 Guest Credit)</span>
+              <span>Qwen Image Edit (2 Free Guest Tries)</span>
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
             <Link
-              href={getLinkHref('/pricing', locale)}
+              href={getLinkHref(locale, 'edit-text-in-image')}
+              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 rounded-xl font-semibold text-xs sm:text-sm transition-all"
+            >
+              <span>Edit Text in Image</span>
+            </Link>
+            <Link
+              href={getLinkHref(locale, 'generator')}
               className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl font-semibold text-xs sm:text-sm transition-all"
             >
-              <span>View Pricing ($4.99 Starter Pack)</span>
+              <span>AI Image Generator</span>
             </Link>
           </div>
         </section>

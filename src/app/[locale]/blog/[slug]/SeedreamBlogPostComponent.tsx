@@ -244,9 +244,9 @@ print("Job Result:", response.json())`;
           {/* ARTICLE BREADCRUMB & METADATA HEADER */}
           <header className="space-y-4 border-b border-slate-800 pb-8">
             <nav className="flex items-center gap-2 text-xs font-mono text-slate-400">
-              <Link href={getLinkHref('/', locale)} className="hover:text-emerald-400 transition-colors">Home</Link>
+              <Link href={getLinkHref(locale, '')} className="hover:text-emerald-400 transition-colors">Home</Link>
               <span>/</span>
-              <Link href={getLinkHref('/blog', locale)} className="hover:text-emerald-400 transition-colors">Blog</Link>
+              <Link href={getLinkHref(locale, 'blog')} className="hover:text-emerald-400 transition-colors">Blog</Link>
               <span>/</span>
               <span className="text-slate-200 truncate">Seedream 5.5 Benchmark</span>
             </nav>
@@ -641,7 +641,7 @@ print("Job Result:", response.json())`;
                 </button>
 
                 <Link
-                  href={getLinkHref('/', locale)}
+                  href={getLinkHref(locale, '')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02]"
                 >
                   <SparklesIcon className="w-4 h-4" />
@@ -723,17 +723,17 @@ print("Job Result:", response.json())`;
               </div>
               <ul className="text-xs sm:text-sm text-slate-300 space-y-2 pl-4 list-disc marker:text-emerald-500">
                 <li>
-                  <Link href={getLinkHref('/blog/gpt-image-2-6-sunburst-vs-qwen-image-benchmark', locale)} className="text-emerald-400 hover:underline font-medium">
+                  <Link href={getLinkHref(locale, 'blog/gpt-image-2-6-sunburst-vs-qwen-image-benchmark')} className="text-emerald-400 hover:underline font-medium">
                     GPT Image 2.6 Sunburst vs Qwen Image: Edit Arena Guide
                   </Link> &ndash; Compare OpenAI&apos;s latest inpainting engine against Qwen across markup comprehension and pricing.
                 </li>
                 <li>
-                  <Link href={getLinkHref('/blog/z-image-turbo-guide-comfyui-workflows-prompting-online', locale)} className="text-emerald-400 hover:underline font-medium">
+                  <Link href={getLinkHref(locale, 'blog/z-image-turbo-guide-comfyui-workflows-prompting-online')} className="text-emerald-400 hover:underline font-medium">
                     Z-Image Turbo Guide: ComfyUI Workflows &amp; Online Inpainting
                   </Link> &ndash; Master 4-step ultra-fast generative image editing with negative-free prompting.
                 </li>
                 <li>
-                  <Link href={getLinkHref('/blog/chatgpt-images-2-6-review-limitations-alternative', locale)} className="text-emerald-400 hover:underline font-medium">
+                  <Link href={getLinkHref(locale, 'blog/chatgpt-images-2-6-review-limitations-alternative')} className="text-emerald-400 hover:underline font-medium">
                     ChatGPT Images 2.6 Review: Limitations &amp; Free Online Alternatives
                   </Link> &ndash; Analyze GIF constraints, safety refusals, and top free alternatives.
                 </li>
@@ -792,7 +792,7 @@ print("Job Result:", response.json())`;
               <div className="text-xs text-slate-400">Launch the full web canvas with 5 free credits &bull; Zero credit card required</div>
             </div>
             <Link
-              href={getLinkHref('/', locale)}
+              href={getLinkHref(locale, '')}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 shrink-0"
             >
               <SparklesIcon className="w-4 h-4" />

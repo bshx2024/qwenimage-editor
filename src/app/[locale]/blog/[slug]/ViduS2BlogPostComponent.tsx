@@ -648,14 +648,26 @@ if __name__ == "__main__":
               </Link>
 
               <Link
-                href={getLinkHref(locale, 'blog/minimax-h3-comfyui-guide-vram-workflow')}
-                className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-amber-500/50 transition-all text-left block"
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="group p-4 rounded-xl border border-cyan-500/30 bg-slate-900/60 hover:bg-slate-900/90 hover:border-cyan-400 transition-all text-left block"
               >
-                <span className="text-xs font-bold text-amber-300 group-hover:text-amber-200 block mb-1">
-                  MiniMax H3 ComfyUI Guide &rarr;
+                <span className="text-xs font-bold text-cyan-300 group-hover:text-cyan-200 block mb-1">
+                  Edit Text in Image &rarr;
                 </span>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Video workflows, SageAttention VRAM patch, and synchronized native audio synthesis.
+                  Modify overlay titles, props, and banners in keyframes with matching fonts.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-purple-500/50 transition-all text-left block"
+              >
+                <span className="text-xs font-bold text-purple-300 group-hover:text-purple-200 block mb-1">
+                  AI Image Generator &rarr;
+                </span>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Generate high-resolution avatars and reference keyframes from text prompts.
                 </p>
               </Link>
             </div>

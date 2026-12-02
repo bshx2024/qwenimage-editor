@@ -653,9 +653,9 @@ export default function GtaMemeTemplateBlogPostComponent({
         {/* Compact Breadcrumb & Verified Status */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <nav className="flex items-center space-x-2 text-xs text-slate-400">
-            <Link href={getLinkHref('/', locale)} className="hover:text-emerald-400 transition-colors">Home</Link>
+            <Link href={getLinkHref(locale, '')} className="hover:text-emerald-400 transition-colors">Home</Link>
             <span>/</span>
-            <Link href={getLinkHref('/blog', locale)} className="hover:text-emerald-400 transition-colors">Blog</Link>
+            <Link href={getLinkHref(locale, 'blog')} className="hover:text-emerald-400 transition-colors">Blog</Link>
             <span>/</span>
             <span className="text-slate-300 truncate">GTA 5 vs GTA 6 Meme Template</span>
           </nav>
@@ -1021,7 +1021,7 @@ export default function GtaMemeTemplateBlogPostComponent({
                   Turn your selfies, car pictures, or street photos into Rockstar comic illustrations with AI.
                 </p>
                 <Link
-                  href={getLinkHref('/generator', locale)}
+                  href={getLinkHref(locale, 'generator')}
                   className="inline-flex items-center gap-1.5 text-pink-400 font-bold hover:text-pink-300 transition-colors"
                 >
                   Open AI Art Generator
@@ -1060,7 +1060,7 @@ export default function GtaMemeTemplateBlogPostComponent({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Link
-              href={getLinkHref('/background-remover', locale)}
+              href={getLinkHref(locale, 'background-remover')}
               className="p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 transition-all group"
             >
               <div className="font-bold text-xs text-white group-hover:text-emerald-400 flex items-center justify-between">
@@ -1070,7 +1070,7 @@ export default function GtaMemeTemplateBlogPostComponent({
               <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">Isolate characters or faces with 1-click clean alpha transparency.</p>
             </Link>
             <Link
-              href={getLinkHref('/edit-text-in-image', locale)}
+              href={getLinkHref(locale, 'edit-text-in-image')}
               className="p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 transition-all group"
             >
               <div className="font-bold text-xs text-white group-hover:text-emerald-400 flex items-center justify-between">
@@ -1080,7 +1080,7 @@ export default function GtaMemeTemplateBlogPostComponent({
               <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">Erase or modify text in meme images without re-generating.</p>
             </Link>
             <Link
-              href={getLinkHref('/generator', locale)}
+              href={getLinkHref(locale, 'generator')}
               className="p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 transition-all group"
             >
               <div className="font-bold text-xs text-white group-hover:text-emerald-400 flex items-center justify-between">
@@ -1090,7 +1090,7 @@ export default function GtaMemeTemplateBlogPostComponent({
               <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">Generate Rockstar-style illustrations and 4K wallpapers.</p>
             </Link>
             <Link
-              href={getLinkHref('/product-photo-editor', locale)}
+              href={getLinkHref(locale, 'product-photo-editor')}
               className="p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 transition-all group"
             >
               <div className="font-bold text-xs text-white group-hover:text-emerald-400 flex items-center justify-between">
@@ -1342,13 +1342,13 @@ export default function GtaMemeTemplateBlogPostComponent({
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                href={getLinkHref('/', locale)}
+                href={getLinkHref(locale, '')}
                 className="px-8 py-3.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm hover:bg-slate-100 transition-all shadow-lg hover:scale-105"
               >
                 Launch Qwen Image Editor Free
               </Link>
               <Link
-                href={getLinkHref('/generator', locale)}
+                href={getLinkHref(locale, 'generator')}
                 className="px-6 py-3.5 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 text-white font-bold text-sm border border-white/20 transition-all"
               >
                 Explore AI Image Generator
@@ -1397,7 +1397,7 @@ export default function GtaMemeTemplateBlogPostComponent({
 
             <div className="flex flex-col gap-2.5">
               <Link
-                href={getLinkHref('/', locale)}
+                href={getLinkHref(locale, '')}
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-pink-500 hover:from-emerald-400 hover:to-pink-400 text-white font-bold text-sm transition-all text-center"
               >
                 Try Qwen Image Editor Free (5 Credits)

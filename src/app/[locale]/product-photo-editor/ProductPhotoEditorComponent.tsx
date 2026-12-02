@@ -85,7 +85,7 @@ export default function ProductPhotoEditorComponent({
             "name": "How does Qwen handle complex contact shadows and reflections?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Qwen 2.1 calculates environmental light bounce and computes physically plausible diffuse contact shadows and surface specular reflections onto wood, marble, or glass pedestals."
+              "text": "Yes, Qwen Image Edit automatically computes physically plausible diffuse contact shadows and surface reflections onto wood, marble, or glass pedestals by analyzing environmental light bounce."
             }
           }
         ]
@@ -361,9 +361,83 @@ export default function ProductPhotoEditorComponent({
                   How does Qwen handle complex contact shadows and reflections?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Qwen 2.1 calculates environmental light bounce and computes physically plausible diffuse contact shadows and surface specular reflections onto wood, marble, or glass pedestals.
+                  Yes, Qwen Image Edit automatically computes physically plausible diffuse contact shadows and surface reflections onto wood, marble, or glass pedestals by analyzing environmental light bounce.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Tools Interlinking Module */}
+        <section className="py-12 border-t border-slate-800/80 bg-slate-950/60">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Related Tools</h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Combine studio product staging with transparent cutouts and packaging text edits.
+                </p>
+              </div>
+              <Link
+                href={getLinkHref(locale, '')}
+                className="text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                Open Qwen Image Edit →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Link
+                href={getLinkHref(locale, '')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-purple-400 mb-1">Main Editor</div>
+                <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  Qwen Image Edit →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Conversational inpainting, relighting, and model try-on in your browser.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-2xl border border-cyan-500/30 bg-slate-900/60 p-4 hover:border-cyan-400 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-cyan-400 mb-1">Label &amp; Copy</div>
+                <div className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
+                  Edit Text in Image →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Localize or fix text on product packaging, bottles, and ad banners.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-indigo-400 mb-1">White Background</div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  AI Background Remover →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Isolate SKUs to pure white or transparent RGBA PNGs for Amazon &amp; Shopify.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-emerald-400 mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  AI Image Generator →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Generate custom lifestyle backdrops and campaign visuals from text.
+                </p>
+              </Link>
             </div>
           </div>
         </section>

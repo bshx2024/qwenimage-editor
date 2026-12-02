@@ -50,7 +50,7 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
 
   const [faqOpen, setFaqOpen] = useState<{ [key: number]: boolean }>({ 0: true, 1: true, 2: false, 3: false, 4: false, 5: false });
   const [activeTab, setActiveTab] = useState<'generation' | 'inpainting' | 'multiref' | 'transparent'>('generation');
-  const [guestTrialsRemaining, setGuestTrialsRemaining] = useState<number>(1);
+  const [guestTrialsRemaining, setGuestTrialsRemaining] = useState<number>(GUEST_TRIAL_LIMIT);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -214,23 +214,23 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
     },
     {
       q: 'How does Qwen Image 2.1 differ from local ComfyUI and GGUF workflows?',
-      a: 'Local ComfyUI and GGUF deployments require downloading 20GB+ checkpoint weights, configuring Python environments, and running a dedicated 24GB VRAM GPU (like NVIDIA RTX 3090/4090). This online platform executes serverless cloud inference in ~8 to 15 seconds across any device with zero hardware overhead. If you want to configure accelerated 8-step workflows locally, see our Qwen Image 2.1 Turbo ComfyUI & GGUF Guide at /blog/qwen-image-2-1-turbo-comfyui-workflow-gguf-guide.',
+      a: 'Qwen Image 2.1 online executes serverless cloud inference in ~8–15s with 0 GB local VRAM, whereas local ComfyUI/GGUF setups require 20GB+ model downloads and a 24GB VRAM GPU. For local 8-step setup instructions, see /blog/qwen-image-2-1-turbo-comfyui-workflow-gguf-guide.',
     },
     {
       q: 'Is Qwen Image 2.1 any good compared to Midjourney v6.1 and Flux.1 Dev?',
-      a: 'Independent benchmarks demonstrate that the foundation model achieves industry-leading bilingual English and Chinese text rendering (99/100 typography score) and native conversational inpainting. Midjourney requires a $10/month Discord subscription with manual brush controls, while Flux.1 requires heavy local compute and external IP-Adapter nodes.',
+      a: 'Yes. Qwen Image 2.1 outperforms Midjourney v6.1 and Flux.1 Dev on bilingual typography (99/100 score) and maskless conversational editing without a $10/month subscription or 24GB local GPU.',
     },
     {
       q: 'What is Qwen Image Edit and how does conversational inpainting work?',
-      a: 'Qwen Image Edit allows users to alter garments, swap backgrounds, and remove objects using natural language prompts without manual brush masks. By leveraging multimodal cross-attention tokens, the model preserves 68+ facial landmarks to prevent identity distortion.',
+      a: 'Qwen Image Edit lets you change outfits, edit text, or swap backgrounds using natural language prompts without manual brush masks, preserving 68+ facial landmarks to prevent identity drift.',
     },
     {
       q: 'How much does Qwen image generation cost?',
-      a: 'Qwen Image Editor offers a free daily tier for testing alongside affordable pay-as-you-go lifetime credit packages ($4.99) with full commercial usage rights, providing a flexible alternative to expensive cloud GPU hosting subscriptions.',
+      a: 'Qwen Image 2.1 starts free with 2 guest tries and daily sign-in credits, alongside pay-as-you-go $4.99 packs for 100 non-expiring credits ($0.05/credit) with commercial usage rights.',
     },
     {
       q: 'How do I craft high-converting prompts for Qwen 2.1?',
-      a: 'Structure your prompt using Subject + Environmental Lighting + Composition Angle + Camera Specs. For exact typography or signage, enclose desired English or Chinese words inside quotation marks (e.g., "text reading \'ROAST 2026\' on neon sign") for crisp letter synthesis.',
+      a: 'Use the formula Subject + Lighting + Composition + Camera Specs, and put any exact English or Chinese text inside quotation marks (e.g., "neon sign reading \'ROAST 2026\'") for crisp lettering.',
     },
   ];
 
@@ -846,7 +846,29 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                   Explore More AI Tools &amp; Resources
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Link
+                  href={getLinkHref(locale, '')}
+                  className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-indigo-500/50 transition-all text-left block"
+                >
+                  <span className="text-xs font-bold text-indigo-300 group-hover:text-indigo-200 block mb-1">
+                    Qwen Image Edit &rarr;
+                  </span>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Maskless conversational inpainting, outfit swap, and relighting in browser.
+                  </p>
+                </Link>
+                <Link
+                  href={getLinkHref(locale, 'edit-text-in-image')}
+                  className="group p-4 rounded-xl border border-cyan-500/30 bg-slate-900/60 hover:bg-slate-900/90 hover:border-cyan-400 transition-all text-left block"
+                >
+                  <span className="text-xs font-bold text-cyan-300 group-hover:text-cyan-200 block mb-1">
+                    Edit Text in Image &rarr;
+                  </span>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Replace wording on signs, posters, and packaging with matched font style.
+                  </p>
+                </Link>
                 <Link
                   href={getLinkHref(locale, 'background-remover')}
                   className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-indigo-500/50 transition-all text-left block"
@@ -867,17 +889,6 @@ export default function Qwen21Component({ locale = 'en' }: { locale?: string }) 
                   </span>
                   <p className="text-[11px] text-slate-400 leading-relaxed">
                     Transform plain item photos into high-converting commercial studio scenes.
-                  </p>
-                </Link>
-                <Link
-                  href={getLinkHref(locale, 'blog/strata-qwen-setup-guide')}
-                  className="group p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-pink-500/50 transition-all text-left block"
-                >
-                  <span className="text-xs font-bold text-pink-300 group-hover:text-pink-200 block mb-1">
-                    Strata Qwen Setup Guide &rarr;
-                  </span>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Technical benchmark guide to running Qwen 3.8 on local RTX 3090/4090 GPUs.
                   </p>
                 </Link>
               </div>

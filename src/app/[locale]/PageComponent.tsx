@@ -734,35 +734,35 @@ export default function PageComponent({
     return () => clearInterval(timer);
   }, [isAutoPlaying, isHovered, isProcessing, activeTab, activePresetCategory, textStr]);
 
-  // FAQ Items - Concise, high-signal answers for search intent & GEO
+  // FAQ Items - Answer-First high-signal answers for search intent & GEO
   const faqList = [
     {
       q: 'What is Qwen Image Edit and how does it work?',
-      a: 'Qwen Image Edit is an online AI photo editor powered by Qwen-Image-2.1 multimodal models. Instead of regenerating an entire image, it maps your natural language prompt to targeted regions so you can swap outfits, edit text, or change backgrounds without manual masks in ~8–15 seconds.',
+      a: 'Qwen Image Edit is a browser-based AI photo editor powered by Qwen-Image-2.1 multimodal models. Instead of regenerating an entire image, it maps your natural language prompt to targeted regions so you can swap outfits, edit text, or change backgrounds without masks in ~8–15s.',
     },
     {
       q: 'Can I use Qwen Image Edit for AI clothes changing and virtual try-on?',
-      a: 'Yes. You can swap dresses, suits, or streetwear from a plain text prompt while keeping the subject’s face, hairstyle, and pose intact. Most virtual try-on edits finish in ~8–15 seconds in the browser.',
+      a: 'Yes. You can swap dresses, suits, or streetwear from a plain text prompt while keeping the subject’s face, hairstyle, and pose intact in ~8–15s directly in your browser.',
     },
     {
       q: 'How do I perform AI inpainting without masks?',
-      a: 'Upload a JPG, PNG, or WebP photo up to 20MB, describe what to change (for example, "change jacket to black leather" or "replace background with a sunny cafe"), and click Apply Edit. No brush masking or local GPU is required.',
+      a: 'You can edit photos without masks in three steps: upload a JPG, PNG, or WebP photo (or pick a sample), type what to change in plain English, and click Apply Edit. First-time visitors get 2 free guest tries without signing in.',
     },
     {
       q: 'How does Qwen Image Edit compare to Midjourney and Flux?',
-      a: 'Unlike Midjourney ($10/mo, Discord brush masking) or Flux.1 Dev (24GB VRAM local setup), Qwen Image Edit runs in any browser with maskless conversational editing, native English and Chinese typography, a daily quota, and a $4.99 non-expiring starter pack.',
+      a: 'Qwen Image Edit beats Midjourney and Flux on maskless editing, bilingual typography, and flexible cost ($0.05/credit vs $10/month recurring on Midjourney or 24GB VRAM local setup on Flux.1 Dev).',
     },
     {
       q: 'Can Qwen Image Edit change or fix text inside an image?',
-      a: 'Yes. Enclose the target text in quotes (such as "change sign text to \'OPEN 24H\'") to edit text in an image on posters, packaging, or street signs with matched lighting and perspective.',
+      a: 'Yes. Enclose replacement text in quotation marks (such as "change sign text to \'OPEN 24H\'") to edit text in an image on posters, packaging, or signs with matched font style and lighting.',
     },
     {
       q: 'Are edited images private and cleared for commercial use?',
-      a: 'Uploaded photos and outputs are private by default and never used to train AI models. Paid credits and plans include commercial usage permissions subject to our Terms of Service.',
+      a: 'Yes. Uploaded photos and outputs are private by default and never used for AI training, and paid credits ($4.99 / 100 credits) include commercial usage rights per our Terms of Service.',
     },
     {
       q: 'Can I use this online editor without ComfyUI or a local GPU?',
-      a: 'Yes. Everything runs on managed cloud GPUs directly in your browser. Sign in to activate your daily trial credit, or get 100 non-expiring credits for $4.99.',
+      a: 'Yes. All inference runs on managed cloud GPUs directly in your browser with zero setup. Try 2 guest edits right away, then sign in anytime for daily free credits or HD watermark-free exports.',
     },
   ];
 
@@ -1107,33 +1107,33 @@ export default function PageComponent({
                 <span>⏱️ Measured latency (p50–p90): Inpaint ~8–15s · Turbo T2I ~4–8s · Plus T2I ~12–20s</span>
               </div>
 
-              {/* Explicit Credit Quota & Login Requirement Disclosure Banner (Gefei Checklist Aligned) */}
+              {/* Explicit PLG Guest Trial & Credit Quota Disclosure Banner */}
               <div className="pt-3 max-w-4xl mx-auto w-full">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 p-3 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-left text-xs shadow-lg backdrop-blur-md">
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-400 shrink-0">
-                      <UserCircleIcon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="font-bold text-white block">
-                        {locale?.startsWith('zh') ? 'Google 一键登录' : 'Google Sign-In'}
-                      </span>
-                      <span className="text-[11px] text-slate-400 block mt-0.5">
-                        {locale?.startsWith('zh') ? '免密登录，激活配额与历史记录' : '1-click sign-in to activate quota'}
-                      </span>
-                    </div>
-                  </div>
-
                   <div className="flex items-start gap-2.5">
                     <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
                       <SparklesIcon className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="font-bold text-white block">
-                        {locale?.startsWith('zh') ? '今日可用额度: 1/1' : "Today's Available Quota: 1/1"}
+                        {locale?.startsWith('zh') ? '免登录直接试用' : 'Try Free, No Sign-In'}
                       </span>
                       <span className="text-[11px] text-slate-400 block mt-0.5">
-                        {locale?.startsWith('zh') ? '每天 00:00 UTC 自动刷新' : '1 daily edit, resets at 00:00 UTC'}
+                        {locale?.startsWith('zh') ? '上传图片或选样图即可首测' : `Upload photo or pick sample (${GUEST_TRIAL_LIMIT} guest tries)`}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-400 shrink-0">
+                      <UserCircleIcon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="font-bold text-white block">
+                        {locale?.startsWith('zh') ? '登录后享每日免费额度' : 'Daily Credits on Sign-In'}
+                      </span>
+                      <span className="text-[11px] text-slate-400 block mt-0.5">
+                        {locale?.startsWith('zh') ? '二次生成/高清无水印导出解锁' : 'Unlock HD export & daily 00:00 UTC reset'}
                       </span>
                     </div>
                   </div>
@@ -1161,7 +1161,7 @@ export default function PageComponent({
                         {locale?.startsWith('zh') ? '$4.99 / 100 积分' : '$4.99 / 100 Credits'}
                       </span>
                       <span className="text-[11px] text-slate-400 block mt-0.5">
-                        {locale?.startsWith('zh') ? '单次买断永不过期，平均 $0.05/次' : 'Non-expiring lifetime, $0.05/edit'}
+                        {locale?.startsWith('zh') ? '单次买断永不过期，平均 $0.05/次' : 'Non-expiring lifetime, $0.05/credit'}
                       </span>
                     </div>
                   </div>
@@ -1171,10 +1171,12 @@ export default function PageComponent({
 
             {/* Main Interactive Editor Card */}
             <div id="editor-card" className="rounded-3xl border border-slate-800 bg-slate-900/70 backdrop-blur-xl p-4 sm:p-7 shadow-2xl shadow-indigo-950/40">
-              {/* Unified Credit Policy Rule (Gefei Checklist Aligned) */}
+              {/* Unified Guest-First PLG Credit Policy Rule */}
               <div className="mb-4 rounded-xl border border-indigo-500/20 bg-indigo-950/30 p-2.5 text-[11px] text-slate-300 flex items-center gap-2 flex-wrap">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                <span><strong>Free daily credit:</strong> Sign in to receive 1 credit per day. The quota resets at 00:00 UTC. Standard tasks use 1 credit; Plus tasks use 2 credits. Failed tasks are automatically refunded.</span>
+                <span>
+                  <strong>No login needed to start:</strong> Upload your own photo or pick a sample below for {GUEST_TRIAL_LIMIT} free guest edits. Sign in later for extra daily credits (00:00 UTC reset) and HD watermark-free downloads. Failed tasks auto-refund.
+                </span>
               </div>
 
               {/* Credit Status & Usage Rules Header */}
@@ -1204,18 +1206,33 @@ export default function PageComponent({
                         <strong className="text-white font-bold">{resetCountdown}</strong>
                       </span>
                     </div>
+                  ) : guestTrialsRemaining > 0 ? (
+                    <div className="inline-flex items-center gap-2 font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs shadow-sm flex-wrap">
+                      <span className="px-1.5 py-0.5 rounded-lg bg-emerald-400/20 text-emerald-200 font-mono font-bold text-[11px]">
+                        {locale?.startsWith('zh')
+                          ? `免登录试用: ${guestTrialsRemaining}/${GUEST_TRIAL_LIMIT}`
+                          : `Guest Try Ready: ${guestTrialsRemaining}/${GUEST_TRIAL_LIMIT} Free`}
+                      </span>
+                      <span className="text-slate-300 font-normal">
+                        {locale?.startsWith('zh')
+                          ? '直接上传或选样图体验 · 登录后领每日额度 & 高清无水印'
+                          : 'Upload or pick sample now · Sign in later for HD export'}
+                      </span>
+                    </div>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowLoginModal(true)}
                       className="inline-flex items-center gap-2 font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-3 py-1.5 rounded-xl transition-all cursor-pointer text-xs group shadow-sm"
-                      title="Google sign-in required to activate 1 daily credit. Resets daily at 00:00 UTC."
+                      title="Sign in with Google for daily free credits and HD watermark-free downloads."
                     >
                       <span className="px-1.5 py-0.5 rounded-lg bg-amber-400/20 text-amber-200 font-mono font-bold text-[11px]">
-                        {locale?.startsWith('zh') ? '今日可用额度: 1/1' : "Today's Available Quota: 1/1"}
+                        {locale?.startsWith('zh') ? '试用次数已用完' : 'Guest Tries Used'}
                       </span>
                       <span className="group-hover:translate-x-0.5 transition-transform text-slate-300">
-                        {locale?.startsWith('zh') ? '(需登录激活 · 00:00 UTC 刷新) →' : '(Sign in to activate · 00:00 UTC reset) →'}
+                        {locale?.startsWith('zh')
+                          ? '登录领每日免费额度 & 高清无水印导出 →'
+                          : 'Sign in free for daily quota & HD export →'}
                       </span>
                     </button>
                   )}
@@ -2182,10 +2199,10 @@ export default function PageComponent({
                         <div className="flex items-center gap-2 font-medium">
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] uppercase tracking-wider border border-emerald-500/30 shrink-0 animate-pulse">
                             <SparklesIcon className="w-3 h-3 text-emerald-400" />
-                            1 Free Trial Active
+                            {guestTrialsRemaining}/{GUEST_TRIAL_LIMIT} Free Guest Tries
                           </span>
                           <span className="text-slate-200">
-                            No login needed for your 1st generation! Type a prompt or select a preset above to test.
+                            No login needed! Upload a photo or pick a sample to edit now.
                           </span>
                         </div>
                         <button
@@ -2292,7 +2309,7 @@ export default function PageComponent({
                       <div className="flex items-center gap-3 text-slate-300 flex-wrap">
                         <span className="inline-flex items-center gap-1.5">
                           <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 inline-flex items-center justify-center font-bold text-[10px]">✓</span>
-                          <span>Today&apos;s Available <strong>1/1 Quota</strong> on Login</span>
+                          <span><strong>{GUEST_TRIAL_LIMIT} Guest Tries</strong> Free (+1/day on Sign-In)</span>
                         </span>
                         <span className="hidden sm:inline text-slate-700">•</span>
                         <span className="inline-flex items-center gap-1.5">
@@ -2702,7 +2719,11 @@ export default function PageComponent({
                             onClick={() => setShowLoginModal(true)}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-medium text-[11px] hover:bg-emerald-500/20 transition-colors cursor-pointer"
                           >
-                            <span>🎁 {locale?.startsWith('zh') ? '今日可用额度: 1 算力 (登录即领)' : "Today's Available Quota: 1 Credit (Sign in to claim)"}</span>
+                            <span>
+                              🎁 {locale?.startsWith('zh')
+                                ? `免登录试 ${GUEST_TRIAL_LIMIT} 次 · 登录再领每日额度`
+                                : `${GUEST_TRIAL_LIMIT} Guest Tries · Sign in for Daily & HD`}
+                            </span>
                           </button>
                         )}
                       </div>
@@ -2760,12 +2781,12 @@ export default function PageComponent({
                 </div>
               </div>
 
-              {/* Related Tools & Example Templates below Tool Result Area */}
+              {/* Related Tools & Similar Prompt Re-Run Examples below Tool Result Area */}
               <div className="mt-6 pt-5 border-t border-slate-800/80 space-y-4">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-                      Example Templates:
+                      Re-run Similar Prompt Examples:
                     </span>
                     <button
                       type="button"
@@ -2819,16 +2840,29 @@ export default function PageComponent({
                     >
                       👗 Outfit Swap
                     </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleLoadShowcase(
+                          '/images/showcase_photo_before.jpg',
+                          'Swap jacket to a tailored navy blue business blazer, change background to sunlit office, keep face identity untouched',
+                          '/images/showcase_photo_after.jpg'
+                        )
+                      }
+                      className="px-2.5 py-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      💼 Suit &amp; Relight
+                    </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <Link
                     href={getLinkHref(locale, 'edit-text-in-image')}
-                    className="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-cyan-500/50 hover:bg-slate-900/90 p-3.5 transition-all group flex items-center justify-between gap-2"
+                    className="rounded-xl border border-cyan-500/30 bg-slate-950/80 hover:border-cyan-400 hover:bg-slate-900 p-3.5 transition-all group flex items-center justify-between gap-2"
                   >
                     <div>
-                      <div className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
+                      <div className="text-xs font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
                         Edit Text in Image
                       </div>
                       <div className="text-[11px] text-slate-400 mt-0.5">
@@ -2844,7 +2878,7 @@ export default function PageComponent({
                   >
                     <div>
                       <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                        Background Remover
+                        AI Background Remover
                       </div>
                       <div className="text-[11px] text-slate-400 mt-0.5">
                         Cutouts &amp; transparent PNG
@@ -3550,77 +3584,95 @@ export default function PageComponent({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               <Link
-                href={getLinkHref(locale, 'generator')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-indigo-500/50 hover:bg-slate-900/80 transition-all group"
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-2xl border border-cyan-500/30 bg-slate-900/50 p-5 hover:border-cyan-400 hover:bg-slate-900/90 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <SparklesIcon className="w-5 h-5" />
+                <div className="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <BoltIcon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors">
-                  AI Image Generator
+                <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  Edit Text in Image
                 </h3>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Create high-resolution photos, illustrations, and scenes from text prompts.
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Replace text on signs, posters, and labels while matching font style and lighting.
                 </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-indigo-400">
-                  Try Generator →
-                </span>
               </Link>
 
               <Link
-                href={getLinkHref(locale, 'edit-text-in-image')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-purple-500/50 hover:bg-slate-900/80 transition-all group"
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-indigo-500/50 hover:bg-slate-900/80 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <BoltIcon className="w-5 h-5" />
+                <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <PhotoIcon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-indigo-400 transition-colors">
+                  AI Background Remover
+                </h3>
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Remove backgrounds and export lossless 2048px transparent PNG cutouts.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'product-photo-editor')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <ShieldCheckIcon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">
+                  Product Photo Editor
+                </h3>
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Stage ecommerce shots on marble podiums with realistic contact shadows.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-purple-500/50 hover:bg-slate-900/80 transition-all group"
+              >
+                <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <SparklesIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-purple-400 transition-colors">
-                  Edit Text in Image
+                  AI Image Generator
                 </h3>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                  Change wording on signs, posters, and labels while keeping font style and lighting.
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Generate high-resolution photos, illustrations, and banners from text prompts.
                 </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-purple-400">
-                  Edit Text Online →
-                </span>
               </Link>
 
               <Link
                 href={getLinkHref(locale, 'vs-midjourney')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-pink-500/50 hover:bg-slate-900/80 transition-all group"
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-pink-500/50 hover:bg-slate-900/80 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                   <ArrowsRightLeftIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-pink-400 transition-colors">
                   Qwen Image Edit vs Midjourney
                 </h3>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                   Compare maskless inpainting, bilingual typography, and pricing.
                 </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-pink-400">
-                  Compare Models →
-                </span>
               </Link>
 
               <Link
                 href={getLinkHref(locale, 'vs-flux')}
-                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 hover:border-cyan-500/50 hover:bg-slate-900/80 transition-all group"
+                className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-cyan-500/50 hover:bg-slate-900/80 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                   <CpuChipIcon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
                   Qwen Image Edit vs Flux
                 </h3>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                   Compare cloud speed, VRAM requirements, and editing precision.
                 </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-cyan-400">
-                  Read Analysis →
-                </span>
               </Link>
             </div>
           </div>
@@ -3789,21 +3841,33 @@ export default function PageComponent({
                   </thead>
                   <tbody className="divide-y divide-slate-800/60 font-normal">
                     <tr>
-                      <td className="py-3.5 px-4 font-medium text-white">Inpainting</td>
+                      <td className="py-3.5 px-4 font-medium text-white">Inpainting Mode</td>
                       <td className="py-3.5 px-4 text-indigo-300 font-medium">Conversational (Maskless)</td>
                       <td className="py-3.5 px-4 text-slate-400">Manual brush region</td>
                       <td className="py-3.5 px-4 text-slate-400">Separate Flux Fill nodes</td>
                     </tr>
                     <tr>
+                      <td className="py-3.5 px-4 font-medium text-white">Inference Latency</td>
+                      <td className="py-3.5 px-4 text-emerald-400 font-medium">~8–15s (Cloud GPU)</td>
+                      <td className="py-3.5 px-4 text-slate-400">15–40s (Queue)</td>
+                      <td className="py-3.5 px-4 text-slate-400">15–30s (28 steps)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-4 font-medium text-white">Output Resolution</td>
+                      <td className="py-3.5 px-4 text-indigo-300 font-medium">1024×1024 / 2048×2048</td>
+                      <td className="py-3.5 px-4 text-slate-400">1024×1024 base</td>
+                      <td className="py-3.5 px-4 text-slate-400">1024×1024+</td>
+                    </tr>
+                    <tr>
                       <td className="py-3.5 px-4 font-medium text-white">Hardware &amp; Setup</td>
-                      <td className="py-3.5 px-4 text-emerald-400 font-medium">Any browser (0 local VRAM)</td>
-                      <td className="py-3.5 px-4 text-slate-400">Discord / Web queue</td>
+                      <td className="py-3.5 px-4 text-emerald-400 font-medium">0 GB local VRAM (Browser)</td>
+                      <td className="py-3.5 px-4 text-slate-400">Discord / Web subscription</td>
                       <td className="py-3.5 px-4 text-slate-400">16–24GB VRAM + ComfyUI</td>
                     </tr>
                     <tr>
-                      <td className="py-3.5 px-4 font-medium text-white">Entry Cost</td>
-                      <td className="py-3.5 px-4 text-indigo-300 font-medium">Daily quota + $4.99 / 100 credits</td>
-                      <td className="py-3.5 px-4 text-slate-400">$10/month minimum</td>
+                      <td className="py-3.5 px-4 font-medium text-white">Entry &amp; Unit Cost</td>
+                      <td className="py-3.5 px-4 text-indigo-300 font-medium">2 free guest tries · $0.05/credit ($4.99 / 100)</td>
+                      <td className="py-3.5 px-4 text-slate-400">$10/month recurring</td>
                       <td className="py-3.5 px-4 text-slate-400">Non-commercial research license</td>
                     </tr>
                   </tbody>

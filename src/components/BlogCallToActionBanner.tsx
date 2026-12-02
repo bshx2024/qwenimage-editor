@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { getLinkHref } from '~/configs/buildLink';
 import {
   SparklesIcon,
   XMarkIcon,
@@ -62,7 +63,7 @@ export default function BlogCallToActionBanner({
     }
   };
 
-  const homeUrl = `/${locale}`;
+  const homeUrl = getLinkHref(locale, '');
 
   const fashionPresets = [
     { label: '👗 AI Clothes & Dress Swap', prompt: 'Swap clothes to elegant red silk evening dress' },
@@ -93,12 +94,24 @@ export default function BlogCallToActionBanner({
 
             <div className="flex items-center gap-2 shrink-0">
               <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-xs transition-colors whitespace-nowrap"
+              >
+                Edit Text in Image
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-200 font-semibold text-xs transition-colors whitespace-nowrap"
+              >
+                AI Image Generator
+              </Link>
+              <Link
                 href={homeUrl}
                 data-umami-event="blog_top_banner_click"
                 data-umami-event-slug={slug}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-all cursor-pointer whitespace-nowrap"
               >
-                <span>Launch Free Editor</span>
+                <span>Qwen Image Edit</span>
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </Link>
               <button

@@ -198,10 +198,10 @@ export default function EditTextInImageComponent({
           },
           {
             "@type": "Question",
-            "name": "Why use AI to change text in photo instead of manual clone stamping?",
+            "name": "Why use AI to edit text in image files instead of manual clone stamping?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Manual clone stamping requires recreating complex surface grain, perspective tilts, and light gradients. AI inpainting computes optical physics and lighting bounces automatically in seconds."
+              "text": "AI inpainting is faster and cleaner than manual clone stamping because it automatically computes surface grain, perspective tilts, and lighting bounces in seconds."
             }
           }
         ]
@@ -878,9 +878,83 @@ export default function EditTextInImageComponent({
                   Why use AI to edit text in image files instead of manual clone stamping?
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Manual clone stamping requires recreating complex surface grain, perspective tilts, and light gradients. AI inpainting computes optical physics and lighting bounces automatically in seconds.
+                  AI inpainting is faster and cleaner than manual clone stamping because it automatically computes surface grain, perspective tilts, and lighting bounces in seconds.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Tools Interlinking Module */}
+        <section className="py-12 border-t border-slate-800/80 bg-slate-950/60">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Related Tools</h2>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Continue editing with our full suite of browser-based visual AI tools.
+                </p>
+              </div>
+              <Link
+                href={getLinkHref(locale, '')}
+                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+              >
+                Open Qwen Image Edit →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Link
+                href={getLinkHref(locale, '')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-indigo-400 mb-1">Main Studio</div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  Qwen Image Edit →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Full-scene maskless inpainting, outfit swaps, and portrait retouching.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-cyan-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-cyan-400 mb-1">Cutout Tool</div>
+                <div className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  AI Background Remover →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Remove backgrounds and export 2048px transparent PNGs in seconds.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'product-photo-editor')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-emerald-400 mb-1">E-Commerce</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  Product Photo Editor →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Stage products on marble podiums with realistic contact shadows.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 hover:bg-slate-900 transition-all group"
+              >
+                <div className="text-xs font-semibold text-purple-400 mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  AI Image Generator →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Create fresh marketing scenes and bilingual typography posters from text.
+                </p>
+              </Link>
             </div>
           </div>
         </section>

@@ -88,11 +88,13 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
 
   const comparisonTable = [
     { feature: 'Core Architecture', qwen: 'Qwen2 Multimodal Vision-Language Transformer', mj: 'Proprietary Closed Diffusion Pipeline' },
+    { feature: 'Inference Latency', qwen: '~8–15s cloud turnaround (GPU accelerated)', mj: '15s–40s (Discord / Web queue)' },
+    { feature: 'Max Output Resolution', qwen: '1024×1024 / 2048×2048 lossless PNG', mj: '1024×1024 base (upscale extra)' },
     { feature: 'Bilingual Text Rendering', qwen: 'Exceptional (English + Chinese precision glyphs)', mj: 'Moderate (English short phrases only)' },
     { feature: 'Instruction-Based Editing', qwen: 'Native natural language conversational inpainting', mj: 'Discord Vary (Region) brush tool' },
     { feature: 'Img2Prompt / Vision Reasoning', qwen: 'Native Multimodal understanding & prompt extraction', mj: 'Basic CLIP /describe command' },
     { feature: 'Developer Ecosystem & API', qwen: 'Open model weights, REST API & local ComfyUI', mj: 'Walled garden (Discord / Web subscription only)' },
-    { feature: 'Entry Cost & Quota', qwen: 'Daily Quota (1/1) & $4.99 Pack', mj: 'Paid only (Starting at $10/month)' },
+    { feature: 'Entry & Unit Cost', qwen: '2 free guest tries · $0.05/credit ($4.99 / 100)', mj: 'Paid only (Starting at $10/month)' },
     { feature: 'Artistic Stylization', qwen: 'High Commercial Photorealism & Design Accuracy', mj: 'Signature painterly & fantasy aesthetic flair' },
     { feature: 'Image Consistency & Retention', qwen: 'Superior subject & architectural consistency', mj: 'High randomness and variance per generation' },
   ];
@@ -117,31 +119,31 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
   const faqList = [
     {
       q: 'What is the main difference in Qwen Image 2.1 vs Midjourney?',
-      a: 'The foundational difference lies in model architecture and purpose. Qwen is built upon the Qwen2 multimodal vision-language architecture, excelling at legible typography, strict prompt adherence, conversational inpainting, and automated workflows via open APIs. Midjourney is a closed, proprietary text-to-image generator celebrated for atmospheric fantasy styling, but lacks public developer APIs and localized text editing.',
+      a: 'Qwen Image Edit specializes in maskless conversational editing, bilingual typography, and open API workflows, whereas Midjourney is a closed subscription generator focused on painterly aesthetics. Built on Qwen2 multimodal vision-language architecture, Qwen executes targeted edits in ~8–15s without manual brush masks.',
     },
     {
       q: 'Is Qwen2 a multimodal model? How does its architecture work?',
-      a: 'Yes, Qwen2 is a comprehensive multimodal vision-language family developed by Alibaba. Unlike traditional diffusion models that rely strictly on separate text encoders like CLIP or T5, the Qwen engine utilizes unified vision-language transformers. This architecture enables native visual question answering, img2prompt capabilities, bilingual semantic comprehension, and surgical localized image alterations through direct human instructions.',
+      a: 'Yes, Qwen2 is a comprehensive multimodal vision-language family developed by Alibaba. Unlike traditional diffusion models that rely strictly on separate text encoders like CLIP or T5, the Qwen engine utilizes unified vision-language transformers for native img2prompt and localized edits.',
     },
     {
       q: 'How does Qwen handle img2prompt compared to Midjourney describe?',
-      a: 'While Midjourney provides a basic "/describe" command that returns four rough prompt guesses based on standard CLIP embeddings, the Qwen multimodal vision encoder performs deep structural img2prompt decomposition. It can accurately extract camera focal length, lighting setups, color palettes, artistic styles, and text elements from any uploaded image for prompt replication.',
+      a: 'Qwen performs deep structural img2prompt decomposition to extract focal length, lighting, colors, and text, whereas Midjourney /describe only returns four rough CLIP keyword guesses.',
     },
     {
       q: 'Can Qwen replace Midjourney for professional graphic design and typography?',
-      a: 'For commercial graphic design, advertising posters, book covers, and packaging mockups, Qwen frequently outperforms Midjourney. The model correctly spells full words, brand names, and bilingual slogans within the image, avoiding the distorted, garbled glyphs commonly produced by Midjourney. Furthermore, designers can use natural language inpainting to swap backgrounds or edit objects without recreating the entire composition.',
+      a: 'Yes, for commercial graphic design, posters, and packaging, Qwen frequently outperforms Midjourney because it spells English and Chinese text accurately and supports maskless inpainting without recreating the whole image.',
     },
     {
       q: 'What are the pricing and commercial licensing differences between both tools?',
-      a: 'Midjourney requires an active monthly subscription ranging from $10 to $60 per month with no free tier. Qwen Image Editor provides free daily generations directly in the browser, and developers can deploy the open-weights model locally or access pay-as-you-go cloud APIs (e.g., via Replicate) for pennies per hundred images, drastically lowering production overhead.',
+      a: 'Qwen Image Edit starts with 2 free guest tries and $0.05/credit ($4.99 / 100 credits) with no subscription lock-in, whereas Midjourney requires $10–$60/month with no free tier.',
     },
     {
       q: 'Can the Qwen model be self-hosted or integrated into automated production pipelines?',
-      a: 'Yes. Unlike Midjourney, which remains locked inside a proprietary Discord bot and closed web portal without a public API, the Qwen weights are accessible to the community. Developers can self-host the model in ComfyUI, integrate it into automated video-production backends, or connect through standard REST APIs.',
+      a: 'Yes. Unlike Midjourney, which remains locked inside a closed Discord/Web portal without a public API, Qwen weights can be self-hosted in ComfyUI or accessed via cloud REST APIs.',
     },
     {
       q: 'Which tool should I choose in the Qwen Image 2.1 vs Midjourney benchmark?',
-      a: 'If your goal is photorealistic commercial imagery, exact product mockups, or natural lighting without over-stylization, Qwen is the ideal choice. If you are creating high-fantasy concept art, surrealist album covers, or impressionist landscapes where exact compositional precision is secondary to dramatic flair, Midjourney remains exceptionally potent.',
+      a: 'Choose Qwen Image Edit for commercial product mockups, typography, and photorealistic photo editing, and choose Midjourney for painterly fantasy concept art or exploratory moodboards.',
     },
   ];
 
@@ -626,40 +628,70 @@ export default function VsMidjourneyComponent({ locale = 'en' }: { locale?: stri
           </div>
         </section>
 
-        {/* Related Comparisons Module */}
+        {/* Related Comparisons & Tools Module */}
         <section className="py-14 border-b border-slate-900 bg-slate-950/60">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-            <h2 className="text-xl font-bold text-white">Explore Additional Model Benchmarks & Tools</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Link
-                href={getLinkHref(locale, 'vs-nano-banana')}
-                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
-              >
-                <div className="text-xs text-indigo-400 font-semibold mb-1">Benchmark</div>
-                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Qwen vs Nano Banana →
-                </div>
-                <p className="text-xs text-slate-400 mt-1">Compare generation speed, memory footprints, and efficiency.</p>
-              </Link>
+            <h2 className="text-xl font-bold text-white">Related Comparisons &amp; Core Tools</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link
                 href={getLinkHref(locale, 'vs-flux')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
               >
-                <div className="text-xs text-indigo-400 font-semibold mb-1">Benchmark</div>
+                <div className="text-xs text-indigo-400 font-semibold mb-1">Comparison</div>
                 <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Qwen vs Flux →
+                  Qwen Image Edit vs Flux →
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Deep dive into prompt following, VRAM requirements, and photorealism.</p>
+                <p className="text-xs text-slate-400 mt-1">Deep dive into prompt following, 10–24GB VRAM requirements, and speed.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'vs-nano-banana')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
+              >
+                <div className="text-xs text-indigo-400 font-semibold mb-1">Comparison</div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  Qwen Image Edit vs Nano Banana →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Compare generation speed, memory footprints, and micro-detail fidelity.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, '')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 transition-colors group"
+              >
+                <div className="text-xs text-purple-400 font-semibold mb-1">Main Editor</div>
+                <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                  Qwen Image Edit →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Try maskless conversational editing in-browser (~8–15s).</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 hover:border-cyan-400 transition-colors group"
+              >
+                <div className="text-xs text-cyan-400 font-semibold mb-1">Typography Tool</div>
+                <div className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
+                  Edit Text in Image →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Fix or replace text on signs, labels, and posters with matched fonts.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 transition-colors group"
+              >
+                <div className="text-xs text-emerald-400 font-semibold mb-1">Cutout Tool</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  AI Background Remover →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Remove backgrounds and export 2048×2048 transparent PNGs.</p>
               </Link>
               <Link
                 href={getLinkHref(locale, 'generator')}
-                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 transition-colors group"
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-pink-500/50 transition-colors group"
               >
-                <div className="text-xs text-purple-400 font-semibold mb-1">Generator Tool</div>
-                <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                  Qwen Image Generator →
+                <div className="text-xs text-pink-400 font-semibold mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
+                  AI Image Generator →
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Create high-resolution photorealistic images online for free.</p>
+                <p className="text-xs text-slate-400 mt-1">Create high-resolution photorealistic images online.</p>
               </Link>
             </div>
           </div>

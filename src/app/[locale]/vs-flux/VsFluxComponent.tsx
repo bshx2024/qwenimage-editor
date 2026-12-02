@@ -95,13 +95,14 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
 
   const tableData = [
     { metric: 'Foundational Model Architecture', qwen: 'Unified Multimodal Vision-Language Transformer (7B)', flux: 'Flow Matching Diffusion Transformer (DiT 12B)' },
+    { metric: 'Output Resolution', qwen: '1024×1024 / 2048×2048 lossless PNG', flux: '1024×1024 native (higher needs extra VRAM)' },
     { metric: 'Text & Typography Rendering', qwen: 'State-of-the-Art (Bilingual English & Chinese precision)', flux: 'Strong English rendering; limited non-Latin scripts' },
     { metric: 'Instruction-Based Editing', qwen: 'Native zero-shot conversational image-to-image editing', flux: 'Requires separate Flux.1 Fill checkpoint & manual masking' },
-    { metric: 'Inference VRAM Footprint', qwen: '10GB - 12GB VRAM (FP8/INT4 quantization supported)', flux: '16GB - 24GB VRAM (Heavy memory overhead for Dev/Pro)' },
-    { metric: 'Average Generation Latency', qwen: 'Fast (~2.2s - 3.5s per image on cloud GPUs)', flux: 'Moderate (~6s - 12s on standard 28-50 step diffusion)' },
+    { metric: 'Inference VRAM Footprint', qwen: '10GB – 12GB VRAM (0 GB in cloud studio)', flux: '16GB – 24GB VRAM (Heavy memory overhead for Dev/Pro)' },
+    { metric: 'Average Generation Latency', qwen: '~8–15s on cloud GPUs', flux: '15–30s (28–50 step diffusion)' },
     { metric: 'Local Hardware Feasibility', qwen: 'Runs smoothly on consumer Nvidia RTX 4070Ti/4080/4090', flux: 'Requires RTX 3090/4090 or datacenter A100 for native speeds' },
     { metric: 'Commercial Licensing Terms', qwen: 'Permissive open community weights for commercial deployment', flux: 'Flux.1 Schnell (Apache 2.0) vs Dev (Non-Commercial)' },
-    { metric: 'Cloud Scalability Economics', qwen: 'High concurrent batch capacity at budget server rates', flux: 'Higher GPU hourly cost due to 24GB VRAM requirement' },
+    { metric: 'Cloud Entry & Unit Cost', qwen: '2 free guest tries · $0.05/credit ($4.99 / 100)', flux: 'Higher GPU hourly cost due to 24GB VRAM requirement' },
   ];
 
   const handleRunEvaluation = (e: React.FormEvent) => {
@@ -127,35 +128,35 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
   const faqItems = [
     {
       q: 'What are the differences between Flux and Qwen Image Edit for photo modification?',
-      a: 'The key distinction lies in native multimodal architecture versus auxiliary pipelines. Qwen Image Edit natively supports conversational, instruction-guided inpainting—allowing creators to add, remove, or restyle elements using natural language without drawing brush masks. On Flux (including Flux.1 Fill and Klein variants), localized editing requires dedicated secondary checkpoints, separate inpainting pipelines, or intricate ComfyUI masking nodes.',
+      a: 'Qwen Image Edit performs maskless conversational editing natively in a single multimodal model, whereas Flux requires switching to separate checkpoints like Flux.1 Fill and drawing manual masks in ComfyUI.',
     },
     {
       q: 'What is the consensus on Reddit regarding Qwen vs Flux benchmarks?',
-      a: 'In community benchmarks across Reddit (r/StableDiffusion and r/LocalLLaMA), creators emphasize that Flux.1 Dev holds an edge in microscopic photographic skin textures and raw diffusion aesthetics, whereas Qwen is widely acclaimed as the superior model for reliable bilingual typography (English and Chinese), complex multi-clause spatial prompts, and conversational image editing with significantly lower VRAM requirements.',
+      a: 'Reddit communities (r/StableDiffusion and r/LocalLLaMA) favor Qwen for bilingual typography, multi-clause prompt adherence, and conversational editing on 10–12GB VRAM, while Flux.1 Dev excels at raw photographic skin textures on 24GB GPUs.',
     },
     {
       q: 'Is Qwen Image censored, and what are its safety guardrails compared to Flux?',
-      a: 'Both foundation models implement safety alignment at the pretraining and inference stages. Flux applies strict content filters on its commercial API platforms, though open-weights community releases allow custom uncensored inference workflows. Similarly, Qwen includes standard safety guardrails against harmful content, while its open weights provide developers full architectural transparency and commercial deployment freedom under community terms.',
+      a: 'Both models enforce standard safety filters on hosted APIs while offering open-weights flexibility for self-hosted deployments.',
     },
     {
       q: 'How does Flux.1 Dev compare to Qwen Image in ComfyUI and SwarmUI workflows?',
-      a: 'In local interfaces like ComfyUI and SwarmUI, Flux.1 Dev requires 16GB to 24GB of dedicated VRAM, frequently necessitating heavy GGUF offloading on consumer GPUs. Qwen deploys smoothly on 10GB to 12GB GPUs using FP8 or INT4 quantizations, offering streamlined single-node workflows without requiring auxiliary text encoder nodes.',
+      a: 'Qwen deploys cleanly on 10GB–12GB VRAM with single-node workflows (or 0 GB VRAM in our cloud editor), whereas Flux.1 Dev requires 16GB–24GB VRAM and heavy GGUF offloading.',
     },
     {
       q: 'Which model renders written text and typography more accurately?',
-      a: 'While Flux.1 excels at short English typography on billboards and street signs, Qwen delivers strong bilingual accuracy across both Latin alphabets and complex Chinese ideograms. Qwen significantly reduces letter merging and hallucinated spelling mistakes, making it an effective choice for commercial posters, logos, and UI mockups.',
+      a: 'Qwen renders bilingual English and Chinese text more reliably across posters, logos, and packaging, whereas Flux.1 is strong mainly on short English phrases.',
     },
     {
       q: 'Which engine produces higher generation speed and batch throughput?',
-      a: 'Qwen completes high-resolution 1024x1024 generations in approximately 8 to 15 seconds on cloud GPU infrastructure. Flux.1 Dev typically requires 28 to 50 diffusion steps, taking anywhere from 15 to 30 seconds per iteration on equivalent setups. For production applications handling thousands of daily requests, Qwen offers significantly higher generation throughput.',
+      a: 'Qwen completes 1024×1024 cloud generations in ~8–15s, faster than Flux.1 Dev’s 15–30s over 28–50 diffusion steps.',
     },
     {
       q: 'What are the commercial licensing differences between Flux and Qwen?',
-      a: 'Flux is divided into Flux.1 Schnell (Apache 2.0 license) and Flux.1 Dev (strictly non-commercial, requiring expensive commercial licensing for enterprise SaaS). Qwen provides open community weights that permit commercial monetization, giving developers greater freedom to build commercial applications without punitive licensing fees.',
+      a: 'Qwen permits commercial usage on open weights and paid cloud packs ($0.05/credit), whereas Flux.1 Dev is strictly non-commercial without an enterprise license.',
     },
     {
       q: 'How does Flux 2 compare to next-generation multimodal open models?',
-      a: 'As next-generation visual models like Flux 2 emerge, the frontier has shifted from pure aesthetic text-to-image synthesis toward unified multimodal intelligence. While future DiT models aim to optimize rendering efficiency, models like Qwen lead in integrating native conversational editing, fine-grained cross-lingual typography, and cost-effective enterprise scaling.',
+      a: 'Qwen leads in unified conversational editing and cross-lingual typography, while newer DiT models like Flux 2 focus primarily on text-to-image rendering efficiency.',
     },
   ];
 
@@ -634,22 +635,22 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
           </div>
         </section>
 
-        {/* Related Benchmark Sibling Links */}
+        {/* Related Comparisons & Tools Module */}
         <section className="py-14 border-b border-slate-900 bg-slate-950/60">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-lg sm:text-xl font-bold text-white">
-                Related Foundation Model Comparisons
+                Related Comparisons &amp; Core Tools
               </h2>
               <span className="text-xs text-slate-400">Technical Model Evaluations</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link
                 href={getLinkHref(locale, 'vs-midjourney')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-cyan-500/50 transition-colors group"
               >
-                <div className="text-xs text-cyan-400 font-semibold mb-1">Architecture Benchmark</div>
+                <div className="text-xs text-cyan-400 font-semibold mb-1">Comparison</div>
                 <div className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
                   Qwen Image Edit vs Midjourney →
                 </div>
@@ -662,7 +663,7 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
                 href={getLinkHref(locale, 'vs-nano-banana')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 transition-colors group"
               >
-                <div className="text-xs text-purple-400 font-semibold mb-1">Edge Compute Benchmark</div>
+                <div className="text-xs text-purple-400 font-semibold mb-1">Comparison</div>
                 <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
                   Qwen Image Edit vs Nano Banana →
                 </div>
@@ -672,12 +673,51 @@ export default function VsFluxComponent({ locale = 'en' }: { locale?: string }) 
               </Link>
 
               <Link
-                href={getLinkHref(locale, 'generator')}
+                href={getLinkHref(locale, '')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
               >
-                <div className="text-xs text-indigo-400 font-semibold mb-1">Web Tool</div>
+                <div className="text-xs text-indigo-400 font-semibold mb-1">Main Editor</div>
                 <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Qwen Image Generator →
+                  Qwen Image Edit →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Edit photos without masks or local 24GB VRAM in ~8–15s.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 hover:border-cyan-400 transition-colors group"
+              >
+                <div className="text-xs text-cyan-400 font-semibold mb-1">Typography Tool</div>
+                <div className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
+                  Edit Text in Image →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Change wording on signs, posters, and packaging with matched fonts.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 transition-colors group"
+              >
+                <div className="text-xs text-emerald-400 font-semibold mb-1">Cutout Tool</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  AI Background Remover →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Remove backgrounds and export 2048×2048 transparent PNG cutouts.
+                </p>
+              </Link>
+
+              <Link
+                href={getLinkHref(locale, 'generator')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-pink-500/50 transition-colors group"
+              >
+                <div className="text-xs text-pink-400 font-semibold mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
+                  AI Image Generator →
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
                   Generate high-definition visuals from natural language prompts online.

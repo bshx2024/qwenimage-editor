@@ -93,12 +93,13 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
   const tableData = [
     { metric: 'Model Parameter Size', qwen: '7 Billion Unified Vision-Language Transformer', nano: 'Compact Edge Model (~1.2B Parameters)' },
     { metric: 'Optimal Deployment Environment', qwen: 'Cloud GPU Clusters & Consumer GPUs (RTX 4090/3090)', nano: 'Mobile Phones, Edge NPUs & Low-power Devices' },
+    { metric: 'Output Resolution', qwen: '1024×1024 / 2048×2048 lossless PNG', nano: '512×512 / 1024×1024 edge preview' },
     { metric: 'Text & Typography Rendering', qwen: 'Exceptional (Full English & Chinese character accuracy)', nano: 'Basic / Unreliable (Prone to glyph scrambling)' },
     { metric: 'Complex Spatial Prompt Following', qwen: 'Multimodal LLM understanding (prepositions & attributes)', nano: 'Basic CLIP keyword matching (limited syntactic parsing)' },
-    { metric: 'Average Inference Latency', qwen: 'Fast on Cloud GPUs (~2.2s at 1024x1024)', nano: 'Ultra-fast on Edge hardware (<700ms at 512x512)' },
-    { metric: 'Hardware / VRAM Footprint', qwen: '8GB - 16GB VRAM optimal (FP8/INT4 supported)', nano: '2GB - 4GB VRAM (Runs on low-end hardware)' },
+    { metric: 'Average Inference Latency', qwen: '~8–15s cloud turnaround (1024×1024)', nano: 'Ultra-fast on Edge hardware (<700ms at 512×512)' },
+    { metric: 'Hardware / VRAM Footprint', qwen: '0 GB in Cloud Studio (8–16GB VRAM local)', nano: '2GB – 4GB VRAM (Runs on low-end hardware)' },
     { metric: 'Conversational Inpainting & Editing', qwen: 'Native natural language instruction editing', nano: 'Not supported (Generation only)' },
-    { metric: 'Production Commercial Readiness', qwen: 'High (Publication-grade marketing & ad collateral)', nano: 'Experimental / Prototyping & Casual mobile filters' },
+    { metric: 'Entry & Unit Cost', qwen: '2 free guest tries · $0.05/credit ($4.99 / 100)', nano: 'On-device edge inference / prototyping' },
   ];
 
   const handleRunEvaluation = (e: React.FormEvent) => {
@@ -122,35 +123,35 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
   const faqItems = [
     {
       q: 'What is the main difference in Qwen Image 2.1 vs Nano Banana?',
-      a: 'The foundational divergence lies in architectural capacity and deployment focus. Qwen is a full-scale 7-billion-parameter multimodal foundation model engineered for studio-grade image quality, flawless typography, and surgical instruction-based inpainting. Nano Banana is a heavily compressed edge model (~1.2B parameters) built specifically for ultra-low latency on mobile chips and devices with limited VRAM.',
+      a: 'Qwen Image Edit is a 7B multimodal foundation model built for studio-grade 1024×1024–2048×2048 visuals, typography, and maskless editing, whereas Nano Banana is a ~1.2B edge model built for sub-second mobile generation.',
     },
     {
       q: 'Can Nano Banana replace Qwen for commercial graphic design and marketing?',
-      a: 'No. Commercial advertising, product mockups, and packaging design require precise typography, accurate brand logos, and predictable composition. Qwen excels in spelling words correctly and preserving fine textures, whereas Nano Banana lacks the parameter capacity to reliably generate legible text or complex multi-subject interactions.',
+      a: 'No. Commercial packaging and marketing assets require legible typography and maskless editing where Qwen excels, while Nano Banana struggles with small text and multi-object layouts.',
     },
     {
       q: 'What are the hardware and VRAM requirements for running both models locally?',
-      a: 'Nano Banana runs locally on budget mobile hardware requiring only 2GB to 4GB of VRAM. For Qwen, community-quantized weights (including GGUF, FP8, and INT4 formats) enable smooth local deployment on consumer GPUs with 8GB to 12GB of VRAM. Alternatively, creators can use Qwen AI online without any local GPU burden.',
+      a: 'Nano Banana needs 2GB–4GB VRAM locally, while Qwen needs 8GB–12GB VRAM locally—or 0 GB VRAM when used online via Qwen Image Editor.',
     },
     {
       q: 'How does prompt understanding and spatial awareness compare?',
-      a: 'Qwen benefits directly from Alibaba’s extensive vision-language training, allowing it to parse complex instructions involving spatial prepositions (e.g., "place the red vase behind the wooden lamp and to the left of the books"). Nano Banana uses a lightweight CLIP encoder that tends to blend unrelated prompt keywords together.',
+      a: 'Qwen parses complex spatial instructions accurately via its vision-language transformer, whereas Nano Banana relies on a lightweight CLIP encoder that frequently blends unrelated keywords.',
     },
     {
       q: 'Is there a better model than Nano Banana for high-resolution design?',
-      a: 'Yes. While Nano Banana 2 and its predecessor prioritize sub-second edge latency, Qwen is far superior for high-resolution graphics, legible poster typography, and precise localized inpainting. For professional design assets, foundation models provide exponentially better composition fidelity.',
+      a: 'Yes. Qwen Image Edit provides dramatically sharper 1024×1024 and 2048×2048 typography, lighting coherence, and maskless inpainting for production assets.',
     },
     {
       q: 'Does Nano Banana support image-to-image editing or localized inpainting?',
-      a: 'Nano Banana is currently restricted to text-to-image synthesis. Qwen offers comprehensive image-to-image editing, conversational inpainting, and stylistic transfer, enabling creators to modify localized details without regenerating the entire composition.',
+      a: 'No. Nano Banana is limited to text-to-image synthesis, whereas Qwen supports conversational image-to-image editing and localized inpainting.',
     },
     {
       q: 'Which model is better suited for real-time mobile apps or AR filters?',
-      a: 'For real-time on-device applications, interactive gaming avatars, or offline mobile filters where sub-second latency is critical, Nano Banana provides compelling utility. For any web-based platform or enterprise backend where visual fidelity is paramount, Qwen is the superior solution.',
+      a: 'Nano Banana is better for offline mobile AR filters where sub-second edge latency matters, while Qwen is superior for web apps and commercial creative pipelines.',
     },
     {
       q: 'Which model should I choose in this generative AI evaluation?',
-      a: 'Choose Qwen if you prioritize publication-grade image clarity, accurate typography, conversational inpainting, and cloud scalability. Choose Nano Banana if you are developing experimental edge hardware prototypes, mobile utilities, or need offline generation on low-spec devices.',
+      a: 'Choose Qwen Image Edit for publication-grade clarity, legible typography, and maskless editing ($0.05/credit), and choose Nano Banana only for low-VRAM offline edge prototypes.',
     },
   ];
 
@@ -611,18 +612,18 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
           </div>
         </section>
 
-        {/* Related Comparisons Module */}
+        {/* Related Comparisons & Tools Module */}
         <section className="py-14 border-b border-slate-900 bg-slate-950/60">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
-            <h2 className="text-xl font-bold text-white">Explore Additional Model Benchmarks & Tools</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <h2 className="text-xl font-bold text-white">Related Comparisons &amp; Core Tools</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <Link
                 href={getLinkHref(locale, 'vs-midjourney')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 transition-colors group"
               >
-                <div className="text-xs text-purple-400 font-semibold mb-1">Benchmark</div>
+                <div className="text-xs text-purple-400 font-semibold mb-1">Comparison</div>
                 <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                  Qwen vs Midjourney →
+                  Qwen Image Edit vs Midjourney →
                 </div>
                 <p className="text-xs text-slate-400 mt-1">Image quality, text rendering, and pricing breakdown.</p>
               </Link>
@@ -630,21 +631,51 @@ export default function VsNanoBananaComponent({ locale = 'en' }: { locale?: stri
                 href={getLinkHref(locale, 'vs-flux')}
                 className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-purple-500/50 transition-colors group"
               >
-                <div className="text-xs text-purple-400 font-semibold mb-1">Benchmark</div>
+                <div className="text-xs text-purple-400 font-semibold mb-1">Comparison</div>
                 <div className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                  Qwen vs Flux →
+                  Qwen Image Edit vs Flux →
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Quality, VRAM cost, and generation speed.</p>
+                <p className="text-xs text-slate-400 mt-1">Quality, 10–24GB VRAM cost, and generation speed.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, '')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
+              >
+                <div className="text-xs text-indigo-400 font-semibold mb-1">Main Editor</div>
+                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
+                  Qwen Image Edit →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Maskless conversational photo editing in ~8–15s.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'edit-text-in-image')}
+                className="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-4 hover:border-cyan-400 transition-colors group"
+              >
+                <div className="text-xs text-cyan-400 font-semibold mb-1">Typography Tool</div>
+                <div className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">
+                  Edit Text in Image →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Change text on signs, labels, and posters with matched fonts.</p>
+              </Link>
+              <Link
+                href={getLinkHref(locale, 'background-remover')}
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-emerald-500/50 transition-colors group"
+              >
+                <div className="text-xs text-emerald-400 font-semibold mb-1">Cutout Tool</div>
+                <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  AI Background Remover →
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Remove backgrounds and export 2048×2048 transparent PNGs.</p>
               </Link>
               <Link
                 href={getLinkHref(locale, 'generator')}
-                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-indigo-500/50 transition-colors group"
+                className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-pink-500/50 transition-colors group"
               >
-                <div className="text-xs text-indigo-400 font-semibold mb-1">Generator Tool</div>
-                <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Qwen Image Generator →
+                <div className="text-xs text-pink-400 font-semibold mb-1">Text-to-Image</div>
+                <div className="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
+                  AI Image Generator →
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Create high-resolution photorealistic images online for free.</p>
+                <p className="text-xs text-slate-400 mt-1">Create high-resolution photorealistic images online.</p>
               </Link>
             </div>
           </div>

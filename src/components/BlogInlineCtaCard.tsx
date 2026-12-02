@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getLinkHref } from '~/configs/buildLink';
 import {
   SparklesIcon,
   ArrowRightIcon,
@@ -36,7 +37,7 @@ export default function BlogInlineCtaCard({
   customButtonText,
   customPresets,
 }: BlogInlineCtaCardProps) {
-  const homeUrl = `/${locale}`;
+  const homeUrl = getLinkHref(locale, '');
 
   const defaultPresets = [
     {
@@ -85,15 +86,29 @@ export default function BlogInlineCtaCard({
             </p>
           </div>
 
-          <Link
-            href={`${homeUrl}?utm_source=blog_inline_compact`}
-            data-umami-event="blog_inline_compact_click"
-            data-umami-event-context={contextTitle}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-600 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 transition-all whitespace-nowrap self-start sm:self-center"
-          >
-            <span>Launch Web Editor</span>
-            <ArrowRightIcon className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+            <Link
+              href={getLinkHref(locale, 'edit-text-in-image')}
+              className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-xs transition-all whitespace-nowrap"
+            >
+              Edit Text in Image
+            </Link>
+            <Link
+              href={getLinkHref(locale, 'generator')}
+              className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-xs transition-all whitespace-nowrap"
+            >
+              AI Image Generator
+            </Link>
+            <Link
+              href={`${homeUrl}?utm_source=blog_inline_compact`}
+              data-umami-event="blog_inline_compact_click"
+              data-umami-event-context={contextTitle}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-600 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 transition-all whitespace-nowrap"
+            >
+              <span>Qwen Image Edit</span>
+              <ArrowRightIcon className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </aside>
     );
@@ -182,16 +197,30 @@ export default function BlogInlineCtaCard({
             </span>
           </div>
 
-          <Link
-            href={`${homeUrl}?utm_source=blog_inline_btn`}
-            data-umami-event="blog_inline_full_click"
-            data-umami-event-context={contextTitle}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-600 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-indigo-500/25 transition-all text-center"
-          >
-            <BoltIcon className="w-4 h-4" />
-            <span>{customButtonText || 'Open Web Studio (Free)'}</span>
-            <ArrowRightIcon className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={getLinkHref(locale, 'edit-text-in-image')}
+              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-bold text-xs transition-all"
+            >
+              Edit Text in Image
+            </Link>
+            <Link
+              href={getLinkHref(locale, 'generator')}
+              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs transition-all"
+            >
+              AI Image Generator
+            </Link>
+            <Link
+              href={`${homeUrl}?utm_source=blog_inline_btn`}
+              data-umami-event="blog_inline_full_click"
+              data-umami-event-context={contextTitle}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-600 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-indigo-500/25 transition-all text-center"
+            >
+              <BoltIcon className="w-4 h-4" />
+              <span>{customButtonText || 'Qwen Image Edit (Free)'}</span>
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </aside>

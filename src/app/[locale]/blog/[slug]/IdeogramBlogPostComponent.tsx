@@ -226,11 +226,11 @@ print(f"[Qwen Inpainting Complete - Turn {turnCount}]: {output}")`;
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Navigation Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-xs text-slate-400 font-medium">
-          <Link href={getLinkHref('/', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, '')} className="hover:text-indigo-400 transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href={getLinkHref('/blog', locale)} className="hover:text-indigo-400 transition-colors">
+          <Link href={getLinkHref(locale, 'blog')} className="hover:text-indigo-400 transition-colors">
             Blog
           </Link>
           <span>/</span>
@@ -591,7 +591,7 @@ print(f"[Qwen Inpainting Complete - Turn {turnCount}]: {output}")`;
                   Powered by Alibaba&apos;s open Qwen vision foundations. Offers dual-attention conversational inpainting, native Chinese-English bilingual typography, and zero GPU requirement.
                 </p>
                 <div className="text-xs text-slate-400">
-                  Read our full <Link href={getLinkHref('/vs-midjourney', locale)} className="text-indigo-400 hover:underline">Qwen vs Midjourney</Link> and <Link href={getLinkHref('/vs-flux', locale)} className="text-indigo-400 hover:underline">Qwen vs Flux</Link> benchmarks.
+                  Read our full <Link href={getLinkHref(locale, 'vs-midjourney')} className="text-indigo-400 hover:underline">Qwen vs Midjourney</Link> and <Link href={getLinkHref(locale, 'vs-flux')} className="text-indigo-400 hover:underline">Qwen vs Flux</Link> benchmarks.
                 </div>
               </div>
 
@@ -601,7 +601,7 @@ print(f"[Qwen Inpainting Complete - Turn {turnCount}]: {output}")`;
                   For users with 24GB VRAM hardware, local Flux.1 Fill workflows offer offline control, though they lack native dual-language letterform generation.
                 </p>
                 <div className="text-xs text-slate-400">
-                  Explore our architectural guide on <Link href={getLinkHref('/blog/strata-qwen-setup-guide', locale)} className="text-indigo-400 hover:underline">local GPU optimization</Link>.
+                  Explore our architectural guide on <Link href={getLinkHref(locale, 'blog/strata-qwen-setup-guide')} className="text-indigo-400 hover:underline">local GPU optimization</Link>.
                 </div>
               </div>
             </div>
@@ -634,7 +634,7 @@ print(f"[Qwen Inpainting Complete - Turn {turnCount}]: {output}")`;
             Architectural Summary &amp; Recommended Inpainting Workflow
           </div>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-            While Ideogram 4.5 advances multi-turn editing precision, open foundation models like Qwen-Image 2.1 provide an accessible alternative with zero credit burn and full bilingual typography support. You can explore the full model matrix on our <Link href={getLinkHref('/', locale)} className="text-indigo-400 hover:underline font-semibold">Qwen Image Editor Home</Link>, read our <Link href={getLinkHref('/blog/photocraft-online-ai-review-photoshop-alternative', locale)} className="text-indigo-400 hover:underline font-semibold">PhotoCraft Review</Link>, or review our <Link href={getLinkHref('/blog/ai-font-generator-from-image-guide', locale)} className="text-indigo-400 hover:underline font-semibold">AI Font Generation Guide</Link>.
+            While Ideogram 4.5 advances multi-turn editing precision, open foundation models like Qwen-Image 2.1 provide an accessible alternative with full bilingual typography support. Launch <Link href={getLinkHref(locale, '')} className="text-indigo-400 hover:underline font-semibold">Qwen Image Edit</Link>, fix lettering with <Link href={getLinkHref(locale, 'edit-text-in-image')} className="text-cyan-400 hover:underline font-semibold">Edit Text in Image</Link>, or create scenes in our <Link href={getLinkHref(locale, 'generator')} className="text-purple-400 hover:underline font-semibold">AI Image Generator</Link>.
           </p>
         </div>
 
