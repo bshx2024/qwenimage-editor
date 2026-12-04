@@ -2,6 +2,8 @@ import { getDb } from './db';
 import { v4 as uuidv4 } from 'uuid';
 import { R2, r2Bucket, storageURL } from './R2';
 import { countSticker } from '~/servers/keyValue';
+import { scanImageSafety } from '~/servers/contentSafety';
+import { recordSafetyBlock } from '~/servers/moderation';
 
 export interface BailianGenerateParams {
   uid: string;
@@ -207,6 +209,7 @@ export async function processBailianTaskInBackground(
 
         if (rawUrl) {
           let finalUrl = rawUrl;
+          let currentKey = '';
 
           // If R2 is configured, transfer image permanently to Cloudflare R2 bucket
           if (r2Bucket && process.env.R2_ACCOUNT_ID) {
@@ -215,7 +218,7 @@ export async function processBailianTaskInBackground(
                 .then((v) => v.arrayBuffer())
                 .then(Buffer.from);
 
-              const currentKey = `generated/${uuidv4()}.png`;
+              currentKey = `generated/${uuidv4()}.png`;
               await R2.upload({
                 Bucket: r2Bucket,
                 Key: currentKey,
@@ -230,7 +233,31 @@ export async function processBailianTaskInBackground(
           }
 
           const db = getDb();
-          const workRes = await db.query('SELECT is_public FROM works WHERE uid = $1', [uid]);
+          const workRes = await db.query('SELECT is_public, user_id FROM works WHERE uid = $1', [uid]);
+          const workUserId = workRes.rows[0]?.user_id || '';
+
+          // Output Gate: Synchronously verify generated image via SeeAPI (Fail-Closed) before marking status=1
+          const outputSafety = await scanImageSafety(finalUrl);
+          if (!outputSafety.safe) {
+            console.warn(`[ContentSafety] Bailian background output blocked for uid ${uid}: ${outputSafety.categories?.join(', ')}`);
+            await recordSafetyBlock({
+              userId: workUserId,
+              endpoint: 'bailian:background',
+              action: outputSafety.action,
+              categories: outputSafety.categories,
+              taskId: outputSafety.taskId,
+            }).catch(() => {});
+            if (currentKey && r2Bucket && process.env.R2_ACCOUNT_ID) {
+              await R2.deleteObject({ Bucket: r2Bucket, Key: currentKey }).promise().catch(() => {});
+            }
+            const blockMsg = 'The generated image violated content safety guidelines and was blocked.';
+            await db.query(
+              'UPDATE works SET output_url = $1, status = 2, revised_text = $2, updated_at = NOW() WHERE uid = $3',
+              [JSON.stringify([]), blockMsg, uid]
+            );
+            return;
+          }
+
           if (workRes.rows.length > 0 && workRes.rows[0].is_public) {
             await countSticker('countSticker', 1).catch(() => {});
           }

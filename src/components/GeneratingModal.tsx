@@ -67,10 +67,17 @@ export default function GeneratingModal({
   generatingText?: string;
 }) {
   const cancelButtonRef = useRef(null);
-  const { showGeneratingModal, setShowGeneratingModal } = useCommonContext();
+  const { showGeneratingModal, setShowGeneratingModal, generatingQueueInfo, setShowPricingModal } = useCommonContext();
 
   const [elapsed, setElapsed] = useState(0);
   const [tipIndex, setTipIndex] = useState(0);
+
+  const isEcoQueue = Boolean(generatingQueueInfo?.is_eco_queue);
+  const targetSeconds = isEcoQueue ? (generatingQueueInfo?.target_seconds || 25) : 10;
+  const queuePosition = generatingQueueInfo?.queue_position || 1;
+  const remainingSeconds = isEcoQueue
+    ? Math.max(1, Math.round(targetSeconds - elapsed))
+    : Math.max(1, Math.round(10 - elapsed));
 
   // Timer & progress calculation while modal is visible
   useEffect(() => {
@@ -95,11 +102,13 @@ export default function GeneratingModal({
     };
   }, [showGeneratingModal]);
 
-  // Smooth simulated progress from 0% to 92% over 10 seconds
+  // Smooth simulated progress aligned with Eco Queue target duration
   const progressPercent = Math.min(
-    92,
+    95,
     Math.round(
-      elapsed <= 2
+      isEcoQueue
+        ? Math.min(95, (elapsed / targetSeconds) * 92)
+        : elapsed <= 2
         ? elapsed * 18 // 0-36% in 2s
         : elapsed <= 6
         ? 36 + (elapsed - 2) * 10 // 36-76% in 4s
@@ -108,7 +117,17 @@ export default function GeneratingModal({
   );
 
   // Current stage determination
-  const currentStage = elapsed < 2.5 ? 1 : elapsed < 6.5 ? 2 : 3;
+  const currentStage = isEcoQueue
+    ? elapsed < targetSeconds * 0.32
+      ? 1
+      : elapsed < targetSeconds * 0.75
+      ? 2
+      : 3
+    : elapsed < 2.5
+    ? 1
+    : elapsed < 6.5
+    ? 2
+    : 3;
 
   return (
     <Transition.Root show={showGeneratingModal} as={Fragment}>
@@ -154,11 +173,18 @@ export default function GeneratingModal({
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-white tracking-wide">
-                        {generatingText}
+                      <h3 className="text-base font-bold text-white tracking-wide flex items-center gap-2">
+                        <span>{isEcoQueue ? 'Community Eco Queue' : generatingText}</span>
+                        {isEcoQueue && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            Relax Tier
+                          </span>
+                        )}
                       </h3>
                       <p className="text-[11px] text-slate-400">
-                        Alibaba Qwen & Wanx 2.1 Cloud Neural Inference
+                        {isEcoQueue
+                          ? `Shared neural cluster · Position #${queuePosition} in line`
+                          : 'Alibaba Qwen & Wanx 2.1 Cloud Neural Inference'}
                       </p>
                     </div>
                   </div>
@@ -197,7 +223,7 @@ export default function GeneratingModal({
                     </span>
                     <span className="text-slate-600">•</span>
                     <span className="text-slate-400">
-                      {elapsed > 12 ? 'Refining 2K Details...' : 'Est. ~6-10s'}
+                      {isEcoQueue ? `Est. remaining: ~${remainingSeconds}s` : elapsed > 12 ? 'Refining 2K Details...' : 'Est. ~6-10s'}
                     </span>
                     <span className="text-slate-600">•</span>
                     <span className="text-indigo-300 font-bold">{progressPercent}%</span>
@@ -205,12 +231,53 @@ export default function GeneratingModal({
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full bg-slate-950/80 rounded-full h-2 overflow-hidden border border-slate-800 mb-5 relative">
+                <div className="w-full bg-slate-950/80 rounded-full h-2 overflow-hidden border border-slate-800 mb-4 relative">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500 transition-all duration-300 shadow-[0_0_12px_rgba(99,102,241,0.6)]"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
+
+                {/* Fast-Lane Turbo Upsell Card for Eco Queue users */}
+                {isEcoQueue && (
+                  <div className="rounded-xl bg-gradient-to-r from-amber-500/15 via-cyan-500/10 to-indigo-500/15 border border-amber-500/40 p-3 mb-4 text-left shadow-lg">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="p-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-sm shrink-0">⚡</span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-xs font-bold text-white">Need it immediately?</span>
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Turbo</span>
+                          </div>
+                          <p className="text-[10px] text-slate-300 truncate">
+                            Skip the queue for instant 3s dedicated GPU generation.
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try {
+                            fetch('/api/telemetry/funnel', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                step: 'turbo_upsell_click',
+                                source: 'generating_modal_eco_queue',
+                                meta: { remainingSeconds, targetSeconds, progressPercent }
+                              })
+                            }).catch(() => {});
+                          } catch (e) {}
+                          setShowGeneratingModal(false);
+                          setShowPricingModal(true);
+                        }}
+                        className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 shadow-md transition-all cursor-pointer active:scale-95"
+                      >
+                        Fast Lane ($4.99) →
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* Step-by-Step Stage Flow */}
                 <div className="space-y-2 mb-5">
@@ -236,7 +303,7 @@ export default function GeneratingModal({
                       {currentStage > 1 ? <CheckIcon className="w-3.5 h-3.5" /> : '1'}
                     </div>
                     <div className="text-xs font-medium flex-1">
-                      Semantic Prompt & Feature Analysis
+                      {isEcoQueue ? 'GPU Queue Dispatch & Compute Allocation' : 'Semantic Prompt & Feature Analysis'}
                     </div>
                     {currentStage === 1 && (
                       <span className="text-[10px] text-cyan-400 font-mono animate-pulse">Running</span>
@@ -265,7 +332,7 @@ export default function GeneratingModal({
                       {currentStage > 2 ? <CheckIcon className="w-3.5 h-3.5" /> : '2'}
                     </div>
                     <div className="text-xs font-medium flex-1">
-                      Neural Diffusion Latent Sampling
+                      {isEcoQueue ? 'Neural Latent Sampling & Step Diffusion' : 'Neural Diffusion Latent Sampling'}
                     </div>
                     {currentStage === 2 && (
                       <span className="text-[10px] text-cyan-400 font-mono animate-pulse">Running</span>
@@ -288,7 +355,7 @@ export default function GeneratingModal({
                       3
                     </div>
                     <div className="text-xs font-medium flex-1">
-                      Texture Refinement & HD Synthesis
+                      {isEcoQueue ? 'Texture Refinement & Lossless Synthesis' : 'Texture Refinement & HD Synthesis'}
                     </div>
                     {currentStage === 3 && (
                       <span className="text-[10px] text-cyan-400 font-mono animate-pulse">Finalizing</span>

@@ -28,8 +28,10 @@ export async function ensureSurveyTableExist(): Promise<void> {
           use_case VARCHAR(128) NOT NULL,
           priority VARCHAR(128),
           source VARCHAR(64) DEFAULT 'web',
+          voice_prompt TEXT,
           created_at TIMESTAMPTZ DEFAULT NOW()
         );
+        ALTER TABLE user_survey_logs ADD COLUMN IF NOT EXISTS voice_prompt TEXT;
         CREATE INDEX IF NOT EXISTS idx_user_survey_user_id ON user_survey_logs(user_id);
         CREATE INDEX IF NOT EXISTS idx_user_survey_created_at ON user_survey_logs(created_at);
       `);
@@ -49,7 +51,8 @@ export async function recordSurveyResponse(
   userEmail: string = '',
   useCase: string,
   priority: string = '',
-  source: string = 'welcome_modal'
+  source: string = 'welcome_modal',
+  voicePrompt: string = ''
 ): Promise<boolean> {
   if (!userId || !useCase) return false;
 
@@ -67,16 +70,16 @@ export async function recordSurveyResponse(
       // Update the existing record with the latest choices
       await db.query(
         `UPDATE user_survey_logs 
-         SET use_case = $1, priority = $2, user_email = COALESCE(NULLIF($3, ''), user_email), created_at = NOW() 
-         WHERE id = $4`,
-        [useCase, priority, userEmail, checkRes.rows[0].id]
+         SET use_case = $1, priority = $2, user_email = COALESCE(NULLIF($3, ''), user_email), voice_prompt = COALESCE(NULLIF($4, ''), voice_prompt), created_at = NOW() 
+         WHERE id = $5`,
+        [useCase, priority, userEmail, voicePrompt, checkRes.rows[0].id]
       );
     } else {
       // Insert new survey response
       await db.query(
-        `INSERT INTO user_survey_logs (user_id, user_email, use_case, priority, source)
-         VALUES ($1, $2, $3, $4, $5)`,
-        [userId, userEmail || null, useCase, priority || null, source]
+        `INSERT INTO user_survey_logs (user_id, user_email, use_case, priority, source, voice_prompt)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [userId, userEmail || null, useCase, priority || null, source, voicePrompt || null]
       );
     }
 
@@ -114,7 +117,7 @@ export async function getSurveyReports() {
 
   // 4. Latest 50 survey submissions with user detail
   const recentRes = await db.query(`
-    SELECT s.id, s.user_id, s.user_email, s.use_case, s.priority, s.source, s.created_at,
+    SELECT s.id, s.user_id, s.user_email, s.use_case, s.priority, s.source, s.voice_prompt, s.created_at,
            u.register_country, u.first_source, u.first_landing
     FROM user_survey_logs s
     LEFT JOIN user_info u ON s.user_id = u.user_id

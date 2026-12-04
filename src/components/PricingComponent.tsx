@@ -22,6 +22,22 @@ export default function Pricing({
     pricingText
   } = useCommonContext();
 
+  // Track pricing_view on render/mount
+  React.useEffect(() => {
+    try {
+      fetch('/api/telemetry/funnel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          step: 'pricing_view',
+          userId: userData?.user_id || undefined,
+          userEmail: userData?.email || undefined,
+          source: isPricing ? 'pricing_page' : 'landing_pricing_section'
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }, [isPricing, userData?.user_id, userData?.email]);
+
   const handleCheckout = async (price: PriceItem) => {
     trackUmamiEvent('pricing_checkout_click', {
       plan_id: price.id,
@@ -29,6 +45,22 @@ export default function Pricing({
       amount: price.unit_amount ? price.unit_amount / 100 : 0,
       is_logged_in: !!(userData && userData.user_id),
     });
+
+    // Record plan_click in payment telemetry
+    try {
+      fetch('/api/telemetry/funnel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          step: 'plan_click',
+          planId: price.id,
+          amount: price.unit_amount ? price.unit_amount / 100 : 0,
+          userId: userData?.user_id || undefined,
+          userEmail: userData?.email || undefined,
+          source: 'pricing_table'
+        })
+      }).catch(() => {});
+    } catch (e) {}
 
     setPriceIdLoading(price.id);
     if (!userData || !userData.user_id) {
@@ -64,6 +96,22 @@ export default function Pricing({
         });
         const res = await response.json();
         if (res.checkoutUrl) {
+          // Record checkout_redirect
+          try {
+            fetch('/api/telemetry/funnel', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                step: 'checkout_redirect',
+                planId,
+                amount: price.unit_amount ? price.unit_amount / 100 : 0,
+                userId: user_id,
+                userEmail: user_email,
+                source: 'waffo',
+                meta: { checkoutUrl: res.checkoutUrl }
+              })
+            }).catch(() => {});
+          } catch (e) {}
           window.location.href = res.checkoutUrl;
           return;
         } else if (res.error) {

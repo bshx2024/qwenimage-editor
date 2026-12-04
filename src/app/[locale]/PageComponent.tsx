@@ -44,6 +44,7 @@ export default function PageComponent({
     setShowLoginModal,
     setShowPricingModal,
     setShowGeneratingModal,
+    setGeneratingQueueInfo,
     commonText,
     userData,
     refreshUserCredits,
@@ -256,6 +257,24 @@ export default function PageComponent({
       setTextStr(searchParams.prompt);
     }
   }, [searchParams]);
+
+  // Restore active generation task upon browser reload or mobile Safari unlock
+  useEffect(() => {
+    try {
+      const active = localStorage.getItem('qwen_active_generating_task');
+      if (active) {
+        const parsed = JSON.parse(active);
+        if (parsed?.uid && Date.now() - parsed.at < 3 * 60 * 1000) {
+          setUid(parsed.uid);
+          setIsProcessing(true);
+          setShowGeneratingModal(true);
+          setIntervalResultInfo(3000);
+        } else {
+          localStorage.removeItem('qwen_active_generating_task');
+        }
+      }
+    } catch {}
+  }, []);
 
   // Browser-side image optimizer to keep file size within Vercel body limits (~2MB) and accelerate uploads
   const optimizeImageFile = async (file: File): Promise<File | Blob> => {
@@ -505,6 +524,9 @@ export default function PageComponent({
         setUid(result.uid);
         setIntervalResultInfo(3000);
         refreshUserCredits?.();
+        try {
+          localStorage.setItem('qwen_active_generating_task', JSON.stringify({ uid: result.uid, at: Date.now() }));
+        } catch {}
       } else {
         setIsProcessing(false);
         setShowGeneratingModal(false);
@@ -523,8 +545,13 @@ export default function PageComponent({
     try {
       const response = await fetch(`/api/works/getResultInfo?uid=${uid}&userId=${userData?.user_id || 'guest'}`);
       const info = await response.json();
+      if (info.is_eco_queue) {
+        setGeneratingQueueInfo(info);
+      }
       if (info.status === 1) {
         setShowGeneratingModal(false);
+        setGeneratingQueueInfo(null);
+        try { localStorage.removeItem('qwen_active_generating_task'); } catch {}
         setIsProcessing(false);
         setIntervalResultInfo(undefined);
         if (info.output_url && info.output_url.length > 0) {
@@ -534,6 +561,8 @@ export default function PageComponent({
         refreshUserCredits?.();
       } else if (info.status === 2) {
         setShowGeneratingModal(false);
+        setGeneratingQueueInfo(null);
+        try { localStorage.removeItem('qwen_active_generating_task'); } catch {}
         setIsProcessing(false);
         setIntervalResultInfo(undefined);
         refreshUserCredits?.();

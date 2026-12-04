@@ -9,12 +9,23 @@ import { SparklesIcon, XMarkIcon, CheckCircleIcon, ClockIcon, BoltIcon, ShieldCh
 const SURVEY_DONE_KEY = 'qwen_welcome_survey_done';
 const OFFER_DISMISSED_KEY = 'qwen_welcome_offer_dismissed';
 
+const BASE_USE_CASES = [
+  { id: 'portrait', icon: '✨', label: 'Portrait & Face Edit' },
+  { id: 'fashion', icon: '👗', label: 'AI Fashion & Clothes' },
+  { id: 'text_edit', icon: '🔤', label: 'Image Text Inpainting' },
+  { id: 'background', icon: '🏞️', label: 'Background Swap' },
+  { id: 'ecommerce', icon: '🛍️', label: 'E-commerce Photos' },
+  { id: 'social', icon: '🎨', label: 'Social & Visual Art' },
+];
+
 export function WelcomeSurveyModal() {
   const { userData, setShowLoginModal } = useCommonContext();
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
   const [useCase, setUseCase] = useState<string>('');
   const [priority, setPriority] = useState<string>('');
+  const [voicePrompt, setVoicePrompt] = useState<string>('');
+  const [shuffledCases, setShuffledCases] = useState(BASE_USE_CASES);
   const [timeLeft, setTimeLeft] = useState(14 * 60 + 59); // 14:59
   const [isLoading, setIsLoading] = useState(false);
   const [isChatGpt, setIsChatGpt] = useState<boolean>(false);
@@ -31,9 +42,11 @@ export function WelcomeSurveyModal() {
 
     if (utmSource.includes('chatgpt') || ref.includes('chatgpt') || ft.includes('chatgpt')) {
       setIsChatGpt(true);
-      setUseCase((prev) => prev || 'fashion');
-      setPriority((prev) => prev || 'speed');
+      // P0 Anti-bias: NEVER hardcode or pre-select 'fashion' or 'speed'. Let users actively choose.
     }
+
+    // Dynamic anti-bias shuffle on client mount
+    setShuffledCases([...BASE_USE_CASES].sort(() => Math.random() - 0.5));
   }, []);
 
   // Check whether to show the modal automatically
@@ -82,8 +95,8 @@ export function WelcomeSurveyModal() {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const sendSurveyUpdate = (selectedUseCase: string, selectedPriority: string) => {
-    if (!userData?.user_id) return;
+  const sendSurveyUpdate = (selectedUseCase: string, selectedPriority: string, customPrompt: string = '') => {
+    if (!userData?.user_id || !selectedUseCase) return;
     try {
       fetch('/api/user/survey', {
         method: 'POST',
@@ -93,7 +106,8 @@ export function WelcomeSurveyModal() {
           userEmail: userData.email || '',
           useCase: selectedUseCase,
           priority: selectedPriority || '',
-          source: 'welcome_modal',
+          source: isChatGpt ? 'chatgpt_survey' : 'welcome_modal',
+          voicePrompt: customPrompt || voicePrompt || '',
         }),
       }).catch(() => {});
     } catch {}
@@ -101,12 +115,12 @@ export function WelcomeSurveyModal() {
 
   const handleSelectUseCase = (id: string) => {
     setUseCase(id);
-    sendSurveyUpdate(id, priority);
+    sendSurveyUpdate(id, priority, voicePrompt);
   };
 
   const handleSelectPriority = (id: string) => {
     setPriority(id);
-    sendSurveyUpdate(useCase, id);
+    sendSurveyUpdate(useCase, id, voicePrompt);
   };
 
   const dispatchSurveyIntent = (intentUseCase: string, intentPriority: string) => {
@@ -128,14 +142,12 @@ export function WelcomeSurveyModal() {
   };
 
   const handleCompleteSurvey = () => {
-    if (!useCase) return;
-    const finalPriority = priority || 'speed';
-    if (!priority) setPriority('speed');
+    if (!useCase || !priority) return;
     if (userData?.user_id) {
-      localStorage.setItem(`${SURVEY_DONE_KEY}_${userData.user_id}`, JSON.stringify({ useCase, priority: finalPriority, at: Date.now() }));
+      localStorage.setItem(`${SURVEY_DONE_KEY}_${userData.user_id}`, JSON.stringify({ useCase, priority, voicePrompt, at: Date.now() }));
     }
-    sendSurveyUpdate(useCase, finalPriority);
-    dispatchSurveyIntent(useCase, finalPriority);
+    sendSurveyUpdate(useCase, priority, voicePrompt);
+    dispatchSurveyIntent(useCase, priority);
     setStep(2);
   };
 
@@ -155,6 +167,23 @@ export function WelcomeSurveyModal() {
       return;
     }
 
+    // Telemetry: record plan_click from survey offer
+    try {
+      fetch('/api/telemetry/funnel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          step: 'plan_click',
+          planId: 'pack-starter',
+          amount: 4.99,
+          userId: userData.user_id,
+          userEmail: userData.email || '',
+          source: 'welcome_survey_offer',
+          meta: { useCase, priority, voicePrompt }
+        })
+      }).catch(() => {});
+    } catch (e) {}
+
     setIsLoading(true);
     try {
       const paymentProvider = process.env.NEXT_PUBLIC_PAYMENT_GATEWAY || 'waffo';
@@ -173,6 +202,21 @@ export function WelcomeSurveyModal() {
         });
         const res = await response.json();
         if (res.checkoutUrl) {
+          try {
+            fetch('/api/telemetry/funnel', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                step: 'checkout_redirect',
+                planId: 'pack-starter',
+                amount: 4.99,
+                userId: userData.user_id,
+                userEmail: userData.email || '',
+                source: 'welcome_survey_offer',
+                meta: { checkoutUrl: res.checkoutUrl }
+              })
+            }).catch(() => {});
+          } catch (e) {}
           window.location.href = res.checkoutUrl;
           return;
         } else if (res.error) {
@@ -256,18 +300,11 @@ export function WelcomeSurveyModal() {
             {/* Question 1 */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-                <span>1. What is your primary creation goal?</span>
-                <span className="text-[10px] text-cyan-400 font-normal">Click to auto-save</span>
+                <span>1. What is your primary creation goal? <span className="text-cyan-400">*</span></span>
+                <span className="text-[10px] text-slate-400 font-normal">Select one</span>
               </label>
               <div className="grid grid-cols-2 gap-2">
-                {[
-                  { id: 'fashion', icon: '👗', label: 'AI Fashion & Clothes' },
-                  { id: 'ecommerce', icon: '🛍️', label: 'E-commerce Photos' },
-                  { id: 'portrait', icon: '✨', label: 'Portrait & Face Edit' },
-                  { id: 'background', icon: '🏞️', label: 'Background Swap' },
-                  { id: 'social', icon: '🎨', label: 'Social & Visual Art' },
-                  { id: 'design', icon: '💼', label: 'Graphic Design' },
-                ].map((item) => (
+                {shuffledCases.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -288,7 +325,7 @@ export function WelcomeSurveyModal() {
             {/* Question 2 */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300">
-                2. What matters most to you?
+                2. What matters most to you? <span className="text-cyan-400">*</span>
               </label>
               <div className="grid grid-cols-1 gap-2">
                 {[
@@ -313,17 +350,36 @@ export function WelcomeSurveyModal() {
               </div>
             </div>
 
+            {/* Question 3: Voice-of-Customer Prompt */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
+                <span>3. Specific prompt or task? <span className="text-slate-500 font-normal">(Optional)</span></span>
+              </label>
+              <input
+                type="text"
+                value={voicePrompt}
+                onChange={(e) => setVoicePrompt(e.target.value)}
+                placeholder="e.g., change jacket to trench coat, fix text in logo..."
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-800 bg-slate-900/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors"
+              />
+            </div>
+
             {/* CTA */}
             <div className="pt-2">
               <button
                 type="button"
-                disabled={!useCase}
+                disabled={!useCase || !priority}
                 onClick={handleCompleteSurvey}
                 className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 transition-all shadow-lg shadow-cyan-500/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Unlock My Welcome Creator Pass</span>
                 <span>→</span>
               </button>
+              {(!useCase || !priority) && (
+                <p className="text-[11px] text-center text-slate-500 mt-1.5">
+                  Please select your primary goal and priority to continue
+                </p>
+              )}
             </div>
           </div>
         ) : (

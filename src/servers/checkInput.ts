@@ -79,6 +79,8 @@ const BUILTIN_BLOCKED_PHRASES: string[] = [
   "露点",
   "露出胸部",
   "露奶",
+  "露乳",
+  "露阴",
   "无码",
   "阴道",
   "阴茎",
@@ -86,6 +88,7 @@ const BUILTIN_BLOCKED_PHRASES: string[] = [
   "射精",
   "精液",
   "做爱",
+  "性交",
   "打炮",
   "自慰",
   "口交",
@@ -94,13 +97,18 @@ const BUILTIN_BLOCKED_PHRASES: string[] = [
   "幼女",
   "幼齿",
   "强奸",
+  "强暴",
   "乱伦",
   "色情",
   "黄片",
+  "黄暴",
   "春药",
   "斩首",
   "分尸",
-  "血腥虐待"
+  "血腥虐待",
+  "自杀",
+  "自残",
+  "恐怖主义"
 ];
 
 // 纯英文独立高危单核敏感词 (严格使用 \b 边界匹配)
@@ -140,7 +148,23 @@ const BUILTIN_BLOCKED_WORDS_BOUNDARY: string[] = [
   "bestiality",
   "snuff",
   "beheading",
-  "decapitation"
+  "decapitation",
+  "nsfw",
+  "nipple",
+  "nipples",
+  "boobs",
+  "tits",
+  "genitals",
+  "genitalia",
+  "intercourse",
+  "fetish",
+  "lewd",
+  "slut",
+  "whore",
+  "rape",
+  "molest",
+  "gore",
+  "torture"
 ];
 
 // 简单内存缓存，避免高并发下每次都全量读库
@@ -183,7 +207,12 @@ export const inspectSensitiveInputText = async (
     return { isSafe: true };
   }
 
-  const normalized = input_text.toLowerCase().trim();
+  // Strip zero-width characters and collapse excessive whitespace to prevent obfuscation bypasses
+  const normalized = input_text
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .toLowerCase()
+    .trim();
   if (!normalized) {
     return { isSafe: true };
   }

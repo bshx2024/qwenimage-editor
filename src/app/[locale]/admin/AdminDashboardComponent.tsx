@@ -27,6 +27,7 @@ import {
   ClipboardDocumentCheckIcon,
   DocumentDuplicateIcon,
   LinkIcon,
+  BoltIcon,
 } from '@heroicons/react/24/outline';
 import { getCountryFlag } from '~/libs/geoip';
 
@@ -51,7 +52,7 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
 
   // Dashboard Tabs
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'users' | 'works' | 'subscriptions' | 'ai-engine' | 'sensitive' | 'config' | 'bot-monitor' | 'survey'
+    'overview' | 'users' | 'works' | 'subscriptions' | 'funnel' | 'ai-engine' | 'sensitive' | 'config' | 'bot-monitor' | 'survey'
   >('overview');
 
   // Bot & Visitor Monitor Data
@@ -61,6 +62,10 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
   // User Surveys Data
   const [surveyData, setSurveyData] = useState<any>(null);
   const [surveyLoading, setSurveyLoading] = useState<boolean>(false);
+
+  // Payment Funnel Telemetry Data
+  const [funnelData, setFunnelData] = useState<any>(null);
+  const [funnelLoading, setFunnelLoading] = useState<boolean>(false);
 
   // Overview Data
   const [stats, setStats] = useState<any>(null);
@@ -222,7 +227,23 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
     if (activeTab === 'sensitive') fetchSensitiveWords();
     if (activeTab === 'bot-monitor') loadMonitorData();
     if (activeTab === 'survey') fetchSurveyData();
+    if (activeTab === 'funnel') fetchFunnelData();
   }, [activeTab, isAuthenticated]);
+
+  const fetchFunnelData = async () => {
+    setFunnelLoading(true);
+    try {
+      const res = await fetch('/api/admin/funnel');
+      const data = await res.json();
+      if (data.ok && data.data) {
+        setFunnelData(data.data);
+      }
+    } catch (err: any) {
+      console.warn('fetchFunnelData error:', err);
+    } finally {
+      setFunnelLoading(false);
+    }
+  };
 
   const fetchSurveyData = async () => {
     setSurveyLoading(true);
@@ -1116,9 +1137,10 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
                 { id: 'users', name: 'Users & Credits', icon: UsersIcon },
                 { id: 'works', name: 'Works & Gallery', icon: PhotoIcon },
                 { id: 'subscriptions', name: 'Payment & Gateways', icon: CreditCardIcon },
+                { id: 'funnel', name: 'Payment Funnel', icon: ChartBarIcon },
+                { id: 'survey', name: 'User Surveys', icon: ClipboardDocumentCheckIcon },
                 { id: 'ai-engine', name: 'AI Models & Bailian', icon: SparklesIcon },
                 { id: 'bot-monitor', name: 'Crawlers & Visitors', icon: CpuChipIcon },
-                { id: 'survey', name: 'User Surveys', icon: ClipboardDocumentCheckIcon },
                 { id: 'sensitive', name: 'Sensitive Words', icon: ShieldCheckIcon },
                 { id: 'config', name: 'Environment', icon: Cog6ToothIcon },
               ].map((tab) => {
@@ -3033,8 +3055,328 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
             )}
 
             {/* ---------------------------------------------------- */}
-            {/* TAB: USER SURVEYS & INTENT DATA */}
+            {/* TAB: PAYMENT FUNNEL & DROP-OFF TELEMETRY */}
             {/* ---------------------------------------------------- */}
+            {activeTab === 'funnel' && (
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                      <ChartBarIcon className="w-6 h-6 text-cyan-400" />
+                      <span>实锤数据支付转化漏斗 (Payment Funnel &amp; Drop-off Telemetry)</span>
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-1">
+                      全链路物理入库记录用户从定价曝光、方案点击、网关会话创建、跳转收银台到最终出单的转化与弃单实锤。
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={fetchFunnelData}
+                    disabled={funnelLoading}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition-colors cursor-pointer"
+                  >
+                    <ArrowPathIcon className={`w-3.5 h-3.5 ${funnelLoading ? 'animate-spin' : ''}`} />
+                    <span>刷新漏斗数据</span>
+                  </button>
+                </div>
+
+                {/* 5-Step Core Conversion Cards */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                  {/* Step 1: pricing_view */}
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-slate-400 block mb-1">1. 定价页曝光</span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-white block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.pricing_view || 0)}
+                    </strong>
+                    <span className="text-[10px] text-slate-500 block mt-1">基准流量池 (Views)</span>
+                  </div>
+
+                  {/* Step 2: plan_click */}
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-slate-400 block mb-1">2. 点击购买方案</span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-cyan-400 block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.plan_click || 0)}
+                    </strong>
+                    <span className="text-[10px] text-cyan-500/80 block mt-1">
+                      转化率 {funnelData?.funnelRates?.viewToClick || 0}%
+                    </span>
+                  </div>
+
+                  {/* Step 3: session_created */}
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-slate-400 block mb-1">3. 网关会话就绪</span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-indigo-400 block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.session_created || 0)}
+                    </strong>
+                    <span className="text-[10px] text-indigo-400/80 block mt-1">
+                      成功率 {funnelData?.funnelRates?.clickToSession || 0}%
+                    </span>
+                  </div>
+
+                  {/* Step 4: checkout_redirect */}
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-slate-400 block mb-1">4. 跳转收银台</span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-amber-400 block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.checkout_redirect || 0)}
+                    </strong>
+                    <span className="text-[10px] text-amber-400/80 block mt-1">
+                      跳转率 {funnelData?.funnelRates?.sessionToRedirect || 0}%
+                    </span>
+                  </div>
+
+                  {/* Step 5: order_completed */}
+                  <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-emerald-400 block mb-1">5. 最终支付完成</span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-emerald-300 block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.order_completed || 0)}
+                    </strong>
+                    <span className="text-[10px] text-emerald-400/80 block mt-1">
+                      收银成单率 {funnelData?.funnelRates?.redirectToPaid || 0}%
+                    </span>
+                  </div>
+
+                  {/* Extra: Turbo Upsell Click */}
+                  <div className="rounded-2xl border border-purple-500/30 bg-purple-950/20 p-4 backdrop-blur-md">
+                    <span className="text-[11px] text-purple-300 block mb-1 flex items-center gap-1">
+                      <BoltIcon className="w-3.5 h-3.5 text-amber-400" />
+                      <span>慢速极速升级</span>
+                    </span>
+                    <strong className="text-xl sm:text-2xl font-extrabold text-purple-200 block">
+                      {funnelLoading ? '...' : (funnelData?.stepCounts?.turbo_upsell_click || 0)}
+                    </strong>
+                    <span className="text-[10px] text-purple-400/80 block mt-1">排队时点击 $4.99</span>
+                  </div>
+                </div>
+
+                {/* Conversion Flow Pipeline & Country Distribution */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  {/* Pipeline Drop-off Analysis */}
+                  <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+                    <h3 className="text-sm font-bold text-white flex items-center justify-between">
+                      <span>全流程转化与弃单阶段流失率 (Drop-off Bottlenecks)</span>
+                      <span className="text-xs text-emerald-400 font-mono">
+                        总成单转化率: {funnelData?.funnelRates?.overallConversion || 0}%
+                      </span>
+                    </h3>
+
+                    <div className="space-y-3.5 pt-2">
+                      {/* Step 1 -> 2 */}
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-slate-300">定价曝光 → 点击购买意向</span>
+                          <span className="text-cyan-400 font-mono">
+                            {funnelData?.funnelRates?.viewToClick || 0}%
+                            <span className="text-slate-500 ml-1.5">
+                              (流失 {Math.max(0, 100 - (funnelData?.funnelRates?.viewToClick || 0)).toFixed(1)}%)
+                            </span>
+                          </span>
+                        </div>
+                        <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                          <div
+                            className="bg-cyan-500 h-2 rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, funnelData?.funnelRates?.viewToClick || 0)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Step 2 -> 3 */}
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-slate-300">方案点击 → 网关会话创建成功</span>
+                          <span className="text-indigo-400 font-mono">
+                            {funnelData?.funnelRates?.clickToSession || 0}%
+                            <span className="text-slate-500 ml-1.5">
+                              (流失 {Math.max(0, 100 - (funnelData?.funnelRates?.clickToSession || 0)).toFixed(1)}%)
+                            </span>
+                          </span>
+                        </div>
+                        <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                          <div
+                            className="bg-indigo-500 h-2 rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, funnelData?.funnelRates?.clickToSession || 0)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Step 3 -> 4 */}
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-slate-300">会话就绪 → 跳转Waffo收银台</span>
+                          <span className="text-amber-400 font-mono">
+                            {funnelData?.funnelRates?.sessionToRedirect || 0}%
+                            <span className="text-slate-500 ml-1.5">
+                              (流失 {Math.max(0, 100 - (funnelData?.funnelRates?.sessionToRedirect || 0)).toFixed(1)}%)
+                            </span>
+                          </span>
+                        </div>
+                        <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                          <div
+                            className="bg-amber-500 h-2 rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, funnelData?.funnelRates?.sessionToRedirect || 0)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Step 4 -> 5 */}
+                      <div>
+                        <div className="flex justify-between text-xs mb-1">
+                          <span className="text-slate-300 font-bold">跳转收银台 → 最终支付成单 (核心弃单率战场)</span>
+                          <span className="text-emerald-400 font-mono font-bold">
+                            {funnelData?.funnelRates?.redirectToPaid || 0}%
+                            <span className="text-rose-400 ml-1.5">
+                              (弃单率 {Math.max(0, 100 - (funnelData?.funnelRates?.redirectToPaid || 0)).toFixed(1)}%)
+                            </span>
+                          </span>
+                        </div>
+                        <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                          <div
+                            className="bg-emerald-500 h-2 rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, funnelData?.funnelRates?.redirectToPaid || 0)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 text-xs text-slate-400">
+                      💡 <strong>实锤研判标准：</strong>
+                      若“跳转收银台”远大于“最终支付完成”，说明用户已进入 Waffo 收银界面但中途放弃（如缺乏本地钱包、免密失败或卡号验证未过），此时即为实锤弃单；若“方案点击”极少，则说明堵点在首屏信任感与定价套餐设计上。
+                    </div>
+                  </div>
+
+                  {/* Checkout Activity by Country */}
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-3">
+                    <h3 className="text-sm font-bold text-white">支付意向国家分布 (Top Countries)</h3>
+                    <div className="space-y-2 pt-1">
+                      {funnelData?.countryBreakdown && funnelData.countryBreakdown.length > 0 ? (
+                        funnelData.countryBreakdown.map((c: any, idx: number) => (
+                          <div key={idx} className="flex items-center justify-between text-xs py-1 border-b border-slate-800/50">
+                            <span className="flex items-center gap-2 text-slate-300">
+                              <span>{getCountryFlag(c.country_name)}</span>
+                              <span>{c.country_name}</span>
+                            </span>
+                            <span className="font-mono text-cyan-400 font-semibold">{c.count} 次意向</span>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-center py-8 text-xs text-slate-500">
+                          暂无国家支付意向数据
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Real-time Event Stream Table */}
+                <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden backdrop-blur-md">
+                  <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                    <div>
+                      <h3 className="text-sm font-bold text-white">实时支付事件流水 (Recent 40 Events)</h3>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        按时间倒序实时展示最新触发的曝光、点击、网关会话、跳转与出单明细。
+                      </p>
+                    </div>
+                    <span className="text-xs font-mono text-slate-500">
+                      Total: {funnelData?.recentEntries?.length || 0}
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs text-slate-300">
+                      <thead className="bg-slate-950/80 text-[11px] text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                        <tr>
+                          <th className="py-3 px-4">事件阶段</th>
+                          <th className="py-3 px-4">用户 / 邮箱</th>
+                          <th className="py-3 px-4">购买方案</th>
+                          <th className="py-3 px-4">金额</th>
+                          <th className="py-3 px-4">来源渠道</th>
+                          <th className="py-3 px-4">国籍</th>
+                          <th className="py-3 px-4">时间</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/60 font-sans">
+                        {funnelLoading && !funnelData ? (
+                          <tr>
+                            <td colSpan={7} className="py-8 text-center text-slate-500">
+                              正在加载实时漏斗事件...
+                            </td>
+                          </tr>
+                        ) : funnelData?.recentEntries && funnelData.recentEntries.length > 0 ? (
+                          funnelData.recentEntries.map((row: any, idx: number) => (
+                            <tr key={idx} className="hover:bg-slate-800/30 transition-colors">
+                              <td className="py-3 px-4">
+                                {row.step === 'pricing_view' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                                    👁️ 定价曝光
+                                  </span>
+                                )}
+                                {row.step === 'plan_click' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                    🎯 方案点击
+                                  </span>
+                                )}
+                                {row.step === 'session_created' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                    ⚙️ 会话生成
+                                  </span>
+                                )}
+                                {row.step === 'checkout_redirect' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                    🚀 跳转收银
+                                  </span>
+                                )}
+                                {row.step === 'order_completed' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                    ✅ 支付完成
+                                  </span>
+                                )}
+                                {row.step === 'turbo_upsell_click' && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                    ⚡ 极速通道升级
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-3 px-4 font-mono text-[11px] text-slate-200">
+                                {row.user_email || row.user_id ? (
+                                  <div className="truncate max-w-[160px]">
+                                    {row.user_email || row.user_id}
+                                  </div>
+                                ) : (
+                                  <span className="text-slate-600">匿名访客</span>
+                                )}
+                              </td>
+                              <td className="py-3 px-4 text-cyan-300 font-mono text-[11px]">
+                                {row.plan_id || '--'}
+                              </td>
+                              <td className="py-3 px-4 font-mono text-emerald-300 font-bold">
+                                {row.amount > 0 ? `$${Number(row.amount).toFixed(2)}` : '--'}
+                              </td>
+                              <td className="py-3 px-4 text-slate-400">
+                                {row.source || 'web'}
+                              </td>
+                              <td className="py-3 px-4">
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span>{getCountryFlag(row.country)}</span>
+                                  <span className="font-mono text-xs">{row.country || '--'}</span>
+                                </span>
+                              </td>
+                              <td className="py-3 px-4 text-slate-400 font-mono text-[11px]">
+                                {row.created_at ? new Date(row.created_at).toLocaleString() : '--'}
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={7} className="py-8 text-center text-slate-500">
+                              暂无支付流水记录（用户访问定价页或发起结账时将自动在此实时呈现）
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
             {activeTab === 'survey' && (
               <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -3244,6 +3586,11 @@ export default function AdminDashboardComponent({ locale = 'en' }: AdminDashboar
                                   : row.use_case === 'social'
                                   ? '🎨 视觉创意'
                                   : row.use_case}
+                                {row.voice_prompt && (
+                                  <div className="text-[10px] text-slate-400 font-normal italic mt-0.5 truncate max-w-[220px]" title={row.voice_prompt}>
+                                    &ldquo;{row.voice_prompt}&rdquo;
+                                  </div>
+                                )}
                               </td>
                               <td className="py-3 px-4 text-emerald-300">
                                 {row.priority === 'speed'

@@ -11,13 +11,21 @@ import { getAISettings, getSetting, setSetting } from "~/servers/keyValue";
 import { submitBailianTask, processBailianTaskInBackground } from "~/libs/bailian";
 import { submitKieTask } from "~/libs/kieai";
 import { scanPromptSafety, scanImageSafety } from "~/servers/contentSafety";
+import {
+  extractClientIp,
+  isUserOrIpBanned,
+  recordSafetyAllow,
+  recordSafetyBlock,
+} from "~/servers/moderation";
 
 export async function POST(req: Request) {
   try {
     const json = await req.json();
     const textStr = json.textStr || "";
     const user_id = json.user_id || "";
-    let is_public = Boolean(json.is_public);
+    // Enforce strict UGC privacy: All user and guest generations are private by default
+    // Public gallery exposure is strictly restricted to admin-curated works to prevent unmoderated NSFW contamination
+    const is_public = false;
     let imageUrl = json.imageUrl || ""; // Input image for editing
     if (imageUrl && imageUrl.startsWith("/")) {
       const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.qwenimage-editor.com").replace(/\/+$/, "");
@@ -70,88 +78,120 @@ export async function POST(req: Request) {
       requestedModel.includes("3.0");
     const creditCost = isProModel ? 2 : 1;
 
-    const isGuest = !user_id || user_id === "guest";
-    const isRealUser = !isGuest;
-    let checkSubscribeStatus = false;
+    const clientIp = extractClientIp(req) || "127.0.0.1";
 
-    if (isGuest) {
-      const forwarded =
-        req.headers.get("x-forwarded-for") ||
-        req.headers.get("x-real-ip") ||
-        req.headers.get("cf-connecting-ip");
-      const clientIp = forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1";
-      const cleanIp = clientIp.replace(/[^a-zA-Z0-9_.-]/g, "_");
-      const guestUsedCountStr = await getSetting(`guest_trial_${cleanIp}`).catch(() => "0");
-      const guestUsedCount = Number(guestUsedCountStr || 0);
-
-      if (guestUsedCount >= 2) {
-        return Response.json({
-          msg: "You have used your 2 free guest trials. Please sign in with Google to get daily free credits & unlock HD exports!",
+    // 1. Enforce strict authentication (no anonymous / guest generation allowed)
+    if (!user_id || user_id === "guest" || user_id === "undefined" || user_id === "null") {
+      return Response.json(
+        {
+          error: "LOGIN_REQUIRED",
+          msg: "Please sign in to generate or edit images.",
           status: 601,
-          guestLimitReached: true,
-        });
-      }
-    } else {
-      // Authenticated User Verification
-      if (process.env.NEXT_PUBLIC_CHECK_GOOGLE_LOGIN != "0") {
-        const resultsUser = await getUserById(user_id);
-        if (!resultsUser?.email) {
-          return Response.json({ msg: "Login to continue.", status: 601 });
-        }
-      }
+        },
+        { status: 401 }
+      );
+    }
 
-      checkSubscribeStatus = await checkSubscribe(user_id);
-      if (!is_public) {
-        if (!checkSubscribeStatus) {
-          return Response.json({ msg: "Pricing to continue.", status: 602 });
-        }
-      }
+    const resultsUser = await getUserById(user_id);
+    if (!resultsUser?.email) {
+      return Response.json(
+        { error: "LOGIN_REQUIRED", msg: "Login to continue.", status: 601 },
+        { status: 401 }
+      );
+    }
 
-      if (!checkSubscribeStatus) {
-        if (isRealUser || process.env.NEXT_PUBLIC_CHECK_AVAILABLE_TIME != "0") {
-          const check = await checkUserTimes(user_id, creditCost);
-          if (!check) {
-            return Response.json({ msg: "Pricing to continue.", status: 602 });
-          }
-        }
+    // 2. Consecutive Violation Ban Check
+    const banStatus = await isUserOrIpBanned({ userId: user_id, ip: clientIp });
+    if (banStatus.banned) {
+      return Response.json(
+        {
+          error: "ACCOUNT_BANNED",
+          msg: banStatus.reason || "Your account or IP has been suspended due to repeated content safety violations.",
+          status: 403,
+          safetyBlock: true,
+        },
+        { status: 403 }
+      );
+    }
+
+    const checkSubscribeStatus = await checkSubscribe(user_id);
+
+    if (!checkSubscribeStatus) {
+      const check = await checkUserTimes(user_id, creditCost);
+      if (!check) {
+        return Response.json({ msg: "Pricing to continue.", status: 602 });
       }
     }
 
     const checkSensitive = await inspectSensitiveInputText(textStr);
     if (!checkSensitive.isSafe) {
-      return Response.json({
-        msg: "Your prompt contains prohibited, NSFW, or sensitive content and cannot be processed.",
-        status: 400,
-        safetyBlock: true,
-        matchedReason: checkSensitive.reason,
-      });
+      await recordSafetyBlock({
+        userId: user_id,
+        ip: clientIp,
+        endpoint: "/api/generate/handle",
+        action: "block",
+        categories: [checkSensitive.matchedWord || "sensitive_keyword"],
+      }).catch(() => {});
+      return Response.json(
+        {
+          msg: "Your prompt contains prohibited, NSFW, or sensitive content and cannot be processed.",
+          status: 400,
+          safetyBlock: true,
+          matchedReason: checkSensitive.reason,
+        },
+        { status: 400 }
+      );
     }
 
     // Waffo Content Safety Screening API check
     const safetyCheck = await scanPromptSafety(textStr, json.locale || 'en');
     if (!safetyCheck.safe) {
-      return Response.json({
-        msg: safetyCheck.message || "Prompt contains restricted content. Generation aborted.",
-        status: 400,
-        safetyBlock: true,
-        reasonCode: safetyCheck.reasonCode,
-        requestId: safetyCheck.requestId
-      });
-    }
-
-    // SeeAPI Image NSFW Content Screening (for image edit / reference image tasks)
-    if (imageUrl && (imageUrl.startsWith('http://') || imageUrl.startsWith('https://'))) {
-      const imageSafety = await scanImageSafety(imageUrl, json.locale || 'en');
-      if (!imageSafety.safe) {
-        return Response.json({
-          msg: imageSafety.message || "The input/reference image contains NSFW or prohibited content and cannot be processed.",
+      await recordSafetyBlock({
+        userId: user_id,
+        ip: clientIp,
+        endpoint: "/api/generate/handle",
+        action: safetyCheck.action,
+        categories: safetyCheck.matchedCategories || [safetyCheck.reasonCode || "prompt_blocked"],
+        taskId: safetyCheck.requestId,
+      }).catch(() => {});
+      return Response.json(
+        {
+          msg: safetyCheck.message || "Prompt contains restricted content. Generation aborted.",
           status: 400,
           safetyBlock: true,
+          reasonCode: safetyCheck.reasonCode,
+          requestId: safetyCheck.requestId
+        },
+        { status: 400 }
+      );
+    }
+
+    // SeeAPI Image NSFW Content Screening (for image edit / reference image tasks, supporting both URLs and Base64 Data URLs)
+    if (imageUrl) {
+      const imageSafety = await scanImageSafety(imageUrl, json.locale || 'en');
+      if (!imageSafety.safe) {
+        await recordSafetyBlock({
+          userId: user_id,
+          ip: clientIp,
+          endpoint: "/api/generate/handle",
+          action: imageSafety.action,
           categories: imageSafety.categories,
           taskId: imageSafety.taskId,
-        });
+        }).catch(() => {});
+        return Response.json(
+          {
+            msg: imageSafety.message || "The input/reference image contains NSFW or prohibited content and cannot be processed.",
+            status: 400,
+            safetyBlock: true,
+            categories: imageSafety.categories,
+            taskId: imageSafety.taskId,
+          },
+          { status: 400 }
+        );
       }
     }
+
+    await recordSafetyAllow({ userId: user_id, ip: clientIp }).catch(() => {});
 
     const uid = uuidv4();
     const origin_language = await getLanguage(textStr);
@@ -293,24 +333,9 @@ export async function POST(req: Request) {
       console.warn("DB insert error in generate/handle:", dbErr);
     }
 
-    // Track trial for guests or deduct credits for registered users
-    if (isGuest) {
-      const forwarded =
-        req.headers.get("x-forwarded-for") ||
-        req.headers.get("x-real-ip") ||
-        req.headers.get("cf-connecting-ip");
-      const clientIp = forwarded ? forwarded.split(",")[0].trim() : "127.0.0.1";
-      const cleanIp = clientIp.replace(/[^a-zA-Z0-9_.-]/g, "_");
-      const guestUsedCountStr = await getSetting(`guest_trial_${cleanIp}`).catch(() => "0");
-      const nextCount = Number(guestUsedCountStr || 0) + 1;
-      await setSetting(`guest_trial_${cleanIp}`, String(nextCount)).catch(() => {});
-    }
-
-    if (isRealUser) {
-      const checkSubscribeStatus = await checkSubscribe(user_id);
-      if (!checkSubscribeStatus) {
-        await countDownUserTimes(user_id, creditCost).catch(() => {});
-      }
+    // Deduct credits for authenticated user
+    if (!checkSubscribeStatus) {
+      await countDownUserTimes(user_id, creditCost).catch(() => {});
     }
 
     return Response.json({ uid });

@@ -4,6 +4,8 @@ import {getAISettings, getSetting, countSticker} from "~/servers/keyValue";
 import {queryBailianTask} from "~/libs/bailian";
 import {queryKieTask} from "~/libs/kieai";
 import {R2, r2Bucket, storageURL} from "~/libs/R2";
+import {scanImageSafety} from "~/servers/contentSafety";
+import {recordSafetyBlock} from "~/servers/moderation";
 import {v4 as uuidv4} from "uuid";
 
 export const revalidate = 0;
@@ -64,12 +66,13 @@ export const GET = async (req: Request) => {
 
           if (taskData.status === 'success' && taskData.outputUrl) {
             let finalUrl = taskData.outputUrl;
+            let currentKey = '';
             if (r2Bucket && process.env.R2_ACCOUNT_ID) {
               try {
                 const fileContent = await fetch(taskData.outputUrl)
                   .then((v) => v.arrayBuffer())
                   .then(Buffer.from);
-                const currentKey = `generated/${uuidv4()}.png`;
+                currentKey = `generated/${uuidv4()}.png`;
                 await R2.upload({
                   Bucket: r2Bucket,
                   Key: currentKey,
@@ -80,6 +83,31 @@ export const GET = async (req: Request) => {
               } catch (r2Err) {
                 console.warn('[KIE AI] R2 upload error, keeping source URL:', r2Err);
               }
+            }
+
+            // Output Gate: Content Safety scan on generated image (Fail-Closed)
+            const outputSafety = await scanImageSafety(finalUrl);
+            if (!outputSafety.safe) {
+              console.warn(`[ContentSafety] Output blocked for uid ${uid}: ${outputSafety.categories?.join(', ')}`);
+              await recordSafetyBlock({
+                userId: data.user_id,
+                endpoint: '/api/works/getResultInfo',
+                action: outputSafety.action,
+                categories: outputSafety.categories,
+                taskId: outputSafety.taskId,
+              }).catch(() => {});
+              if (currentKey && r2Bucket && process.env.R2_ACCOUNT_ID) {
+                await R2.deleteObject({ Bucket: r2Bucket, Key: currentKey }).promise().catch(() => {});
+              }
+              const blockMsg = "The generated image violated content safety guidelines and was blocked.";
+              await db.query(
+                'UPDATE works SET output_url = $1, status = 2, revised_text = $2, updated_at = NOW() WHERE uid = $3',
+                [JSON.stringify([]), blockMsg, uid]
+              );
+              data.status = 2;
+              data.message = blockMsg;
+              data.output_url = JSON.stringify([]);
+              return Response.json(result);
             }
 
             if (data.is_public) {
@@ -130,12 +158,13 @@ export const GET = async (req: Request) => {
             const rawUrl = taskData?.output?.results?.[0]?.url || '';
             if (rawUrl) {
               let finalUrl = rawUrl;
+              let currentKey = '';
               if (r2Bucket && process.env.R2_ACCOUNT_ID) {
                 try {
                   const fileContent = await fetch(rawUrl)
                     .then((v) => v.arrayBuffer())
                     .then(Buffer.from);
-                  const currentKey = `generated/${uuidv4()}.png`;
+                  currentKey = `generated/${uuidv4()}.png`;
                   await R2.upload({
                     Bucket: r2Bucket,
                     Key: currentKey,
@@ -146,6 +175,31 @@ export const GET = async (req: Request) => {
                 } catch (r2Err) {
                   console.warn('[Bailian] R2 upload error, keeping OSS URL:', r2Err);
                 }
+              }
+
+              // Output Gate: Content Safety scan on generated image (Fail-Closed)
+              const outputSafety = await scanImageSafety(finalUrl);
+              if (!outputSafety.safe) {
+                console.warn(`[ContentSafety] Bailian output blocked for uid ${uid}: ${outputSafety.categories?.join(', ')}`);
+                await recordSafetyBlock({
+                  userId: data.user_id,
+                  endpoint: '/api/works/getResultInfo',
+                  action: outputSafety.action,
+                  categories: outputSafety.categories,
+                  taskId: outputSafety.taskId,
+                }).catch(() => {});
+                if (currentKey && r2Bucket && process.env.R2_ACCOUNT_ID) {
+                  await R2.deleteObject({ Bucket: r2Bucket, Key: currentKey }).promise().catch(() => {});
+                }
+                const blockMsg = "The generated image violated content safety guidelines and was blocked.";
+                await db.query(
+                  'UPDATE works SET output_url = $1, status = 2, revised_text = $2, updated_at = NOW() WHERE uid = $3',
+                  [JSON.stringify([]), blockMsg, uid]
+                );
+                data.status = 2;
+                data.message = blockMsg;
+                data.output_url = JSON.stringify([]);
+                return Response.json(result);
               }
 
               if (data.is_public) {
@@ -251,6 +305,78 @@ export const GET = async (req: Request) => {
   result.uid = data.uid;
   result.revised_text = data.revised_text;
   result.message = data.message || '';
+
+  // --- Server-Side Progressive Slow-Queue Time-Lock Engine ---
+  if (data.status === 1) {
+    let isPaidCustomer = false;
+    if (userId && userId !== 'guest' && userId !== 'undefined') {
+      try {
+        const { checkSubscribe } = await import('~/servers/subscribe');
+        const isSub = await checkSubscribe(userId);
+        if (isSub) {
+          isPaidCustomer = true;
+        } else {
+          const orderRes = await db.query(
+            "SELECT id FROM payment_orders WHERE user_id = $1 AND status IN ('completed', 'paid', 'success') LIMIT 1",
+            [userId]
+          );
+          if (orderRes.rows.length > 0) {
+            isPaidCustomer = true;
+          }
+        }
+      } catch (checkErr) {
+        // Fallback gracefully on query warning
+      }
+    }
+
+    if (!isPaidCustomer) {
+      // Free / Organic user: calculate progressive delay
+      let userCompletedCount = 1;
+      if (userId && userId !== 'guest' && userId !== 'undefined') {
+        try {
+          const countRes = await db.query(
+            "SELECT count(*) as total FROM works WHERE user_id = $1 AND status = 1",
+            [userId]
+          );
+          userCompletedCount = parseInt(countRes.rows[0]?.total || '1', 10);
+        } catch {}
+      }
+
+      // 1st generation: 0s extra delay (Immediate Aha Moment!)
+      // 2nd generation: 20s target delay
+      // 3rd generation and beyond: 35s ~ 45s progressive target delay
+      let targetDelaySeconds = 0;
+      if (userCompletedCount === 2) {
+        targetDelaySeconds = 20;
+      } else if (userCompletedCount >= 3) {
+        targetDelaySeconds = Math.min(45, 25 + (userCompletedCount - 2) * 10);
+      }
+
+      if (targetDelaySeconds > 0 && data.created_at) {
+        const createdTime = new Date(data.created_at).getTime();
+        const elapsedSeconds = Math.max(0, (Date.now() - createdTime) / 1000);
+
+        if (elapsedSeconds < targetDelaySeconds) {
+          // Still in artificial delay window: hold output and report Eco Queue status
+          const remainingSec = Math.max(1, Math.round(targetDelaySeconds - elapsedSeconds));
+          const queuePosition = Math.max(1, Math.ceil(remainingSec / 7));
+
+          return Response.json({
+            ...result,
+            status: 0, // Keep in progress for frontend and scrapers
+            output_url: [],
+            is_eco_queue: true,
+            queue_position: queuePosition,
+            elapsed_seconds: Number(elapsedSeconds.toFixed(1)),
+            target_seconds: targetDelaySeconds,
+            remaining_seconds: remainingSec,
+            can_upgrade_turbo: true,
+            queue_stage: elapsedSeconds < 8 ? 'queue' : elapsedSeconds < targetDelaySeconds - 6 ? 'sampling' : 'upscaling',
+          });
+        }
+      }
+    }
+  }
 
   return Response.json(result);
 };

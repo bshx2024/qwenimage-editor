@@ -3,12 +3,26 @@ import {createOrRetrieveCustomer} from '~/libs/handle-stripe';
 import {getURL} from '~/libs/helpers';
 import Stripe from 'stripe';
 import {getDb} from "~/libs/db";
+import {extractClientIp, isUserOrIpBanned} from "~/servers/moderation";
 
 export async function POST(req: Request) {
   const db = getDb();
   if (req.method === 'POST') {
     // 1. Destructure the price and quantity from the POST body
     const {price, quantity = 1, metadata = {}, redirectUrl, user_id} = await req.json();
+    const clientIp = extractClientIp(req);
+
+    // 1.5 Consecutive Violation Ban Check (block banned users/IPs from checkout)
+    const banStatus = await isUserOrIpBanned({ userId: user_id, ip: clientIp });
+    if (banStatus.banned) {
+      return new Response(
+        JSON.stringify({
+          error: 'ACCOUNT_BANNED',
+          message: banStatus.reason || 'Your account or IP has been suspended due to repeated content safety violations.',
+        }),
+        { status: 403 }
+      );
+    }
 
     try {
       // 2. select user

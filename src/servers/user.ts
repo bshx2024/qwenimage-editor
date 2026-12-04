@@ -50,7 +50,7 @@ export const checkAndSaveUser = async (
       const freeTimes = grantBonus
         ? (process.env.FREE_TIMES !== undefined && process.env.FREE_TIMES !== ''
             ? Number(process.env.FREE_TIMES)
-            : 1)
+            : 2)
         : 0;
 
       let userCountry = env?.country || '';
@@ -168,7 +168,7 @@ export const checkAndSaveUser = async (
       try {
         const configuredBonus = process.env.FREE_TIMES !== undefined && process.env.FREE_TIMES !== ''
           ? Number(process.env.FREE_TIMES)
-          : 1;
+          : 2;
         if (configuredBonus > 0 && user.user_id) {
           const availRes = await db.query(
             'SELECT available_times FROM user_available WHERE user_id = $1 LIMIT 1',

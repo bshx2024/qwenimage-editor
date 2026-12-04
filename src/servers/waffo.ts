@@ -1,5 +1,6 @@
 import { getDb } from '~/libs/db';
 import { WAFFO_PLANS } from '~/configs/waffoConfig';
+import { recordFunnelStep } from '~/libs/paymentFunnel';
 
 let paymentOrdersTableEnsured = false;
 
@@ -109,6 +110,17 @@ export async function handleWaffoOrderCompleted(payload: any): Promise<{ success
     if (userId) {
       await addCreditsToUser(userId, credits);
     }
+
+    // 3. Telemetry: record order_completed in payment funnel
+    recordFunnelStep({
+      step: 'order_completed',
+      userId,
+      userEmail,
+      planId,
+      amount,
+      source: 'waffo_webhook',
+      meta: { orderId, creditsAdded: credits }
+    }).catch((err) => console.warn('funnel record order_completed err:', err));
 
     return { success: true, creditsAdded: credits };
   } catch (err: any) {

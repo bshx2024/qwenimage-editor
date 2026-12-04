@@ -20,10 +20,12 @@ export interface SeeApiModerationResult {
  * - Endpoint: 'image-moderation'
  * - Provider: 'seeapi'
  * - Supports: Public HTTPS URLs AND Base64 Data URLs (data:image/png;base64,... or data:image/jpeg;base64,...)
- * - Threshold: 0.01 - 0.99 (default: 0.5)
+ * - Threshold: 0.01 - 0.99 (default: 0.32)
  * - strict_special_care: boolean (default: true)
  * - Dimensions: 256–8192px, 78,400–32,000,000 pixels
  */
+export const DEFAULT_SEEAPI_THRESHOLD = 0.32;
+
 export async function scanImageWithSeeApi(
   imageUrl: string,
   options?: {
@@ -53,13 +55,13 @@ export async function scanImageWithSeeApi(
     '';
 
   if (!apiKey) {
-    console.warn('[SeeAPI] No SEEAPI_API_KEY configured; skipping image moderation.');
+    console.error('[SeeAPI] No SEEAPI_API_KEY configured; blocking image (Fail-Closed).');
     return {
-      safe: true,
+      safe: false,
       flagged: false,
-      action: 'skipped',
-      categories: [],
-      message: 'Moderation skipped: SEEAPI_API_KEY is not configured.',
+      action: 'block',
+      categories: ['moderation_unavailable'],
+      message: 'Image moderation blocked: SEEAPI_API_KEY is not configured.',
     };
   }
 
@@ -68,17 +70,17 @@ export async function scanImageWithSeeApi(
   const isDataUrl = cleanUrl.startsWith('data:image/');
 
   if (!isHttpUrl && !isDataUrl) {
-    console.warn('[SeeAPI] Image is neither HTTP/HTTPS URL nor Base64 Data URL:', cleanUrl.slice(0, 50));
+    console.warn('[SeeAPI] Image is neither HTTP/HTTPS URL nor Base64 Data URL (Fail-Closed):', cleanUrl.slice(0, 50));
     return {
-      safe: true,
+      safe: false,
       flagged: false,
-      action: 'skipped',
-      categories: [],
-      message: 'Skipped: Unsupported image format.',
+      action: 'block',
+      categories: ['invalid_image_format'],
+      message: 'Blocked: Unsupported image format.',
     };
   }
 
-  const threshold = options?.threshold ?? 0.5;
+  const threshold = options?.threshold ?? DEFAULT_SEEAPI_THRESHOLD;
   const strictSpecialCare = options?.strictSpecialCare ?? true;
   const maxWaitMs = options?.maxWaitMs || 10000; // 10s default max wait
   const pollIntervalMs = options?.pollIntervalMs || 1000;
@@ -109,24 +111,25 @@ export async function scanImageWithSeeApi(
     const initData = await postRes.json().catch(() => ({}));
 
     if (!postRes.ok) {
-      console.error('[SeeAPI] Initiate task failed:', postRes.status, initData);
+      console.error('[SeeAPI] Initiate task failed (Fail-Closed):', postRes.status, initData);
       return {
-        safe: true,
+        safe: false,
         flagged: false,
-        action: 'skipped',
-        categories: [],
+        action: 'block',
+        categories: ['moderation_api_error'],
         message: `SeeAPI request failed: ${initData?.error?.message || postRes.statusText}`,
       };
     }
 
     const taskId = initData.id;
     if (!taskId) {
-      console.warn('[SeeAPI] No taskId returned:', initData);
+      console.warn('[SeeAPI] No taskId returned (Fail-Closed):', initData);
       return {
-        safe: true,
+        safe: false,
         flagged: false,
-        action: 'skipped',
-        categories: [],
+        action: 'block',
+        categories: ['moderation_no_task_id'],
+        message: 'Image moderation blocked: SeeAPI did not return a taskId.',
       };
     }
 
@@ -168,48 +171,48 @@ export async function scanImageWithSeeApi(
 
       if (pollData.status === 'failed') {
         const errorCode = pollData.error?.code;
-        // If image dimensions are too small or irregular, fail open to avoid blocking harmless small icons
+        // Fail-Closed on invalid dimensions (<256px or >8192px) to prevent filter evasion
         if (errorCode === 'IMAGE_DIMENSIONS_INVALID') {
-          console.warn('[SeeAPI] Image dimensions outside supported range (256-8192px), bypassed safely.');
+          console.warn('[SeeAPI] Image dimensions outside supported range (256-8192px), blocked (Fail-Closed).');
           return {
-            safe: true,
+            safe: false,
             flagged: false,
-            action: 'skipped',
+            action: 'block',
             taskId,
-            message: 'Image dimensions outside model bounds, bypassed.',
-            categories: [],
+            message: 'Image dimensions outside supported range (256-8192px); blocked for safety.',
+            categories: ['image_dimensions_invalid'],
           };
         }
 
-        console.warn('[SeeAPI] Task failed:', pollData.error);
+        console.warn('[SeeAPI] Task failed (Fail-Closed):', pollData.error);
         return {
-          safe: true,
+          safe: false,
           flagged: false,
-          action: 'skipped',
+          action: 'block',
           taskId,
           message: `SeeAPI processing failed: ${pollData.error?.message || 'Unknown error'}`,
-          categories: [],
+          categories: ['moderation_task_failed'],
         };
       }
     }
 
-    // Timeout fallback (fail-open)
-    console.warn(`[SeeAPI] Task ${taskId} timed out after ${maxWaitMs}ms.`);
+    // Timeout fallback (Fail-Closed)
+    console.warn(`[SeeAPI] Task ${taskId} timed out after ${maxWaitMs}ms (Fail-Closed).`);
     return {
-      safe: true,
+      safe: false,
       flagged: false,
-      action: 'skipped',
+      action: 'block',
       taskId,
-      message: 'Moderation timed out, bypassed safely.',
-      categories: [],
+      message: 'Image moderation timed out; blocked for safety.',
+      categories: ['moderation_timeout'],
     };
   } catch (err: any) {
-    console.error('[SeeAPI] Execution error:', err);
+    console.error('[SeeAPI] Execution error (Fail-Closed):', err);
     return {
-      safe: true,
+      safe: false,
       flagged: false,
-      action: 'skipped',
-      categories: [],
+      action: 'block',
+      categories: ['moderation_error'],
       message: `SeeAPI execution error: ${err?.message}`,
     };
   }

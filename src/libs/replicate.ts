@@ -21,6 +21,7 @@ export const getQwenEditInput = async (imageUrl: string, textStr: string, checkS
     go_fast: true,
     output_format: "webp",
     output_quality: checkSubscribeStatus ? 95 : 85,
+    disable_safety_checker: false,
   };
 };
 
@@ -45,6 +46,7 @@ export const getQwenGeneratorInput = async (
     height,
     output_format: "webp",
     output_quality: checkSubscribeStatus ? 95 : 85,
+    disable_safety_checker: false,
     negative_prompt:
       "NSFW, nudity, low quality, bad anatomy, deformed limbs, blurry, distorted text, violence",
   };

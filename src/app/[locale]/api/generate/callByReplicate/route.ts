@@ -1,6 +1,8 @@
 import { R2, r2Bucket, storageURL } from "~/libs/R2";
 import { getDb } from "~/libs/db";
 import { countSticker } from "~/servers/keyValue";
+import { scanImageSafety } from "~/servers/contentSafety";
+import { recordSafetyBlock } from "~/servers/moderation";
 import { v4 as uuidv4 } from "uuid";
 
 export const POST = async (req: Request) => {
@@ -39,10 +41,12 @@ export const POST = async (req: Request) => {
     }
 
     const output_urls: string[] = [];
+    const uploadedKeys: string[] = [];
 
     for (let i = 0; i < rawList.length; i++) {
       const url = rawList[i];
       let finalUrl = url;
+      let currentKey = "";
 
       if (r2Bucket && process.env.R2_ACCOUNT_ID) {
         try {
@@ -50,7 +54,7 @@ export const POST = async (req: Request) => {
             .then((v) => v.arrayBuffer())
             .then(Buffer.from);
 
-          const currentKey = `generated/${uuidv4()}.png`;
+          currentKey = `generated/${uuidv4()}.png`;
           await R2.upload({
             Bucket: r2Bucket,
             Key: currentKey,
@@ -59,9 +63,40 @@ export const POST = async (req: Request) => {
           }).promise();
 
           finalUrl = `${storageURL}/${currentKey}`;
+          uploadedKeys.push(currentKey);
         } catch (r2Err) {
           console.warn("R2 transfer failed, using direct URL:", r2Err);
         }
+      }
+
+      // Output Gate: Synchronously verify generated image via SeeAPI (Fail-Closed) before marking status=1
+      const outputSafety = await scanImageSafety(finalUrl);
+      if (!outputSafety.safe) {
+        console.warn(`[ContentSafety] Replicate output blocked for uid ${uid}: ${outputSafety.categories?.join(", ")}`);
+        for (const k of uploadedKeys) {
+          if (r2Bucket && process.env.R2_ACCOUNT_ID) {
+            await R2.deleteObject({ Bucket: r2Bucket, Key: k }).promise().catch(() => {});
+          }
+        }
+        try {
+          const db = getDb();
+          const workRes = await db.query("SELECT user_id FROM works WHERE uid=$1", [uid]);
+          const workUserId = workRes.rows[0]?.user_id || "";
+          await recordSafetyBlock({
+            userId: workUserId,
+            endpoint: "/api/generate/callByReplicate",
+            action: outputSafety.action,
+            categories: outputSafety.categories,
+            taskId: outputSafety.taskId,
+          }).catch(() => {});
+          await db.query(
+            "update works set output_url=$1, status=$2, revised_text=$3, updated_at=now() where uid=$4",
+            [JSON.stringify([]), 2, "The generated image violated content safety guidelines and was blocked.", uid]
+          );
+        } catch (dbErr) {
+          console.warn("DB update failed on blocked output in callByReplicate:", dbErr);
+        }
+        return Response.json({ msg: 200, uid, status: "blocked" });
       }
 
       output_urls.push(finalUrl);

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { userId, userEmail, useCase, priority, source } = body;
+    const { userId, userEmail, useCase, priority, source, voicePrompt } = body;
 
     if (!userId || !useCase) {
       return NextResponse.json({ ok: false, error: 'Missing userId or useCase' }, { status: 400 });
@@ -17,7 +17,8 @@ export async function POST(req: NextRequest) {
       userEmail || '',
       useCase,
       priority || '',
-      source || 'welcome_modal'
+      source || 'welcome_modal',
+      voicePrompt || ''
     );
 
     return NextResponse.json({ ok: success });

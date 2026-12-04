@@ -4,6 +4,14 @@ import { getDb } from "~/libs/db";
 import { checkUserTimes, countDownUserTimes, refundUserTimes, markWorkFailedAndRefund } from "~/servers/manageUserTimes";
 import { checkSubscribe } from "~/servers/subscribe";
 import { inspectSensitiveInputText } from "~/servers/checkInput";
+import { scanPromptSafety, scanImageSafety } from "~/servers/contentSafety";
+import { getUserById } from "~/servers/user";
+import {
+  extractClientIp,
+  isUserOrIpBanned,
+  recordSafetyAllow,
+  recordSafetyBlock,
+} from "~/servers/moderation";
 
 /**
  * Dynamically resolves Ark API Key and configuration with multi-layer fallbacks
@@ -75,17 +83,65 @@ export async function POST(req: NextRequest) {
       model = "doubao-seedance-2-0-260128";
     }
 
+    const clientIp = extractClientIp(req) || "127.0.0.1";
+
     if (!prompt) {
       return NextResponse.json({ error: "Missing required prompt" }, { status: 400 });
     }
 
-    // Safety Guard: Check prohibited & NSFW sensitive words
+    // 1. Strict Authentication Check (no guest / anonymous video generation)
+    if (!userId || userId === "guest" || userId === "undefined" || userId === "null") {
+      return NextResponse.json(
+        {
+          error: "LOGIN_REQUIRED",
+          status: 601,
+          message: "Please sign in to generate cinematic AI videos with Seedance 2.5.",
+        },
+        { status: 401 }
+      );
+    }
+
+    const userRecord = await getUserById(userId);
+    if (!userRecord?.email) {
+      return NextResponse.json(
+        {
+          error: "LOGIN_REQUIRED",
+          status: 601,
+          message: "Please sign in to generate cinematic AI videos with Seedance 2.5.",
+        },
+        { status: 401 }
+      );
+    }
+
+    // 2. Consecutive Violation Ban Check
+    const banStatus = await isUserOrIpBanned({ userId, ip: clientIp });
+    if (banStatus.banned) {
+      return NextResponse.json(
+        {
+          error: "ACCOUNT_BANNED",
+          status: 403,
+          safetyBlock: true,
+          message: banStatus.reason || "Your account or IP has been suspended due to repeated content safety violations.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // 3. Safety Guard: Local sensitive words + Waffo Prompt Screening
     const checkSensitive = await inspectSensitiveInputText(prompt);
     if (!checkSensitive.isSafe) {
+      await recordSafetyBlock({
+        userId,
+        ip: clientIp,
+        endpoint: "/api/video/seedance",
+        action: "block",
+        categories: [checkSensitive.matchedWord || "sensitive_keyword"],
+      }).catch(() => {});
       return NextResponse.json(
         {
           error: "RESTRICTED_CONTENT",
           status: 400,
+          safetyBlock: true,
           message: "Prompt contains prohibited or sensitive NSFW content and cannot be generated.",
           matchedReason: checkSensitive.reason,
         },
@@ -93,7 +149,69 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const promptSafety = await scanPromptSafety(prompt, body.locale || "en");
+    if (!promptSafety.safe) {
+      await recordSafetyBlock({
+        userId,
+        ip: clientIp,
+        endpoint: "/api/video/seedance",
+        action: promptSafety.action,
+        categories: promptSafety.matchedCategories || [promptSafety.reasonCode || "prompt_blocked"],
+        taskId: promptSafety.requestId,
+      }).catch(() => {});
+      return NextResponse.json(
+        {
+          error: "RESTRICTED_CONTENT",
+          status: 400,
+          safetyBlock: true,
+          message: promptSafety.message || "Prompt contains restricted content and cannot be generated.",
+          reasonCode: promptSafety.reasonCode,
+        },
+        { status: 400 }
+      );
+    }
+
+    // 4. Resolve & Scan Input Image (if provided) before deducting credits or dispatching
+    let finalImageUrl = imageUrl;
+    if (imageUrl) {
+      if (imageUrl.startsWith("/")) {
+        finalImageUrl = `https://www.qwenimage-editor.com${imageUrl}`;
+      } else if (imageUrl.includes("localhost") || imageUrl.includes("127.0.0.1")) {
+        try {
+          const parsed = new URL(imageUrl);
+          finalImageUrl = `https://www.qwenimage-editor.com${parsed.pathname}`;
+        } catch {
+          finalImageUrl = imageUrl;
+        }
+      }
+
+      const imageSafety = await scanImageSafety(finalImageUrl, body.locale || "en");
+      if (!imageSafety.safe) {
+        await recordSafetyBlock({
+          userId,
+          ip: clientIp,
+          endpoint: "/api/video/seedance",
+          action: imageSafety.action,
+          categories: imageSafety.categories,
+          taskId: imageSafety.taskId,
+        }).catch(() => {});
+        return NextResponse.json(
+          {
+            error: "RESTRICTED_CONTENT",
+            status: 400,
+            safetyBlock: true,
+            message: imageSafety.message || "Input image contains prohibited or NSFW content and was blocked.",
+            categories: imageSafety.categories,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
+    await recordSafetyAllow({ userId, ip: clientIp }).catch(() => {});
+
     const durSec = Number(duration) === 10 ? 10 : 5;
+
     const isMotionMimic = Boolean(videoUrl);
 
     // Tiered credit cost calculation aligned with positive margins (>60% gross profit)
@@ -109,18 +227,6 @@ export async function POST(req: NextRequest) {
       } else {
         creditCost = resolution === "1080p" ? 75 : resolution === "480p" ? 45 : 55;
       }
-    }
-
-    // 1. Check Authentication & User Credits (Anti-Abuse Guard)
-    if (!userId || userId === "guest" || userId === "undefined") {
-      return NextResponse.json(
-        {
-          error: "LOGIN_REQUIRED",
-          status: 601,
-          message: "Please sign in to generate cinematic AI videos with Seedance 2.5.",
-        },
-        { status: 401 }
-      );
     }
 
     isSubscribed = await checkSubscribe(userId).catch(() => false);
@@ -150,7 +256,7 @@ export async function POST(req: NextRequest) {
       await db.query(
         `INSERT INTO works (uid, input_text, output_url, is_public, status, user_id, revised_text, is_origin, origin_language, current_language, input_image_url, task_type)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
-        [workUid, prompt, "", 1, 0, userId, resolution, 1, "en", "en", imageUrl || "", isMotionMimic ? "video_motion_mimic" : "video_seedance_2_5"]
+        [workUid, prompt, "", false, 0, userId, resolution, 1, "en", "en", imageUrl || "", isMotionMimic ? "video_motion_mimic" : "video_seedance_2_5"]
       );
     } catch (dbErr: any) {
       console.warn("Works DB insert notice:", dbErr?.message);
@@ -171,22 +277,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Resolve Image-to-Video input asset (ensure accessible public HTTPS URL for Volcengine Ark)
-    let finalImageUrl = imageUrl;
-    if (imageUrl) {
-      if (imageUrl.startsWith("/")) {
-        finalImageUrl = `https://www.qwenimage-editor.com${imageUrl}`;
-      } else if (imageUrl.includes("localhost") || imageUrl.includes("127.0.0.1")) {
-        try {
-          const parsed = new URL(imageUrl);
-          finalImageUrl = `https://www.qwenimage-editor.com${parsed.pathname}`;
-        } catch {
-          finalImageUrl = imageUrl;
-        }
-      }
-    }
-
-    // Build content payload for Volcengine Ark Video Generation
+    // 4. Build content payload for Volcengine Ark Video Generation
     const contentPayload: Array<{
       type: string;
       text?: string;
@@ -235,10 +326,10 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify(arkBody),
     });
 
-    // If Ark flags real person face privacy on the input image, gracefully fall back to full prompt T2V
+    // If Ark flags real person face privacy (not SensitiveContentDetected) on the input image, fall back to T2V
     if (!arkResponse.ok && finalImageUrl) {
       const initialErr = await arkResponse.text();
-      if (initialErr.includes("SensitiveContentDetected") || initialErr.includes("real person")) {
+      if (initialErr.includes("real person") && !initialErr.includes("SensitiveContentDetected")) {
         console.warn("[Ark Seedance Note] Privacy filter flagged input image, falling back to pure text-to-video generation...");
         arkResponse = await fetch(`${arkConfig.baseUrl}/contents/generations/tasks`, {
           method: "POST",

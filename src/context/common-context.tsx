@@ -24,11 +24,13 @@ export const CommonProvider = ({
   const [showLoadingModal, setShowLoadingModal] = useState(false);
   const [showGeneratingModal, setShowGeneratingModal] = useState(false);
   const [showPricingModal, setShowPricingModal] = useState(false);
+  const [generatingQueueInfo, setGeneratingQueueInfo] = useState<any>(null);
 
   // Automatically dismiss blocking loading modals when page route changes
   useEffect(() => {
     setShowLoadingModal(false);
     setShowGeneratingModal(false);
+    setGeneratingQueueInfo(null);
   }, [pathname]);
 
 
@@ -107,6 +109,8 @@ export const CommonProvider = ({
         setShowLoadingModal,
         showGeneratingModal,
         setShowGeneratingModal,
+        generatingQueueInfo,
+        setGeneratingQueueInfo,
         showPricingModal,
         setShowPricingModal,
         commonText,
